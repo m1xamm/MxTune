@@ -215,7 +215,7 @@ details[open]::details-content { height: auto }
 
 :root { scroll-padding-top: 104px; --top: env(safe-area-inset-top, 0px) }
 body { padding-top: calc(80px + var(--top)) }
-header.wrap { position: fixed; top: 0; left: 0; right: 0; z-index: 10; width: min(94%, 800px); height: calc(80px + var(--top)); padding: var(--top) 16px 0; background: var(--panel); border-radius: 0 0 32px 32px }
+header.wrap { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: calc(80px + var(--top)); padding: var(--top) 16px 0; background: var(--panel); border-radius: 0 0 32px 32px }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   header.wrap {
     background: color-mix(in srgb, var(--panel) 68%, transparent);
@@ -245,12 +245,12 @@ summary:after { display: grid; place-items: center; width: 40px; height: 40px; f
 details[open] summary:after { background: var(--accent); color: var(--ink); border-radius: 12px; transform: rotate(135deg) }
 footer.wrap { background: var(--panel); border-radius: 32px 32px 0 0; padding: 20px 28px calc(20px + env(safe-area-inset-bottom, 0px)) }
 @media(max-width:850px) {
-  header.wrap { height: calc(72px + var(--top)) }
+  header.wrap { width: 100%; height: calc(72px + var(--top)) }
   body { padding-top: calc(72px + var(--top)) }
   :root { scroll-padding-top: calc(88px + var(--top)) }
 }
 @media(max-width:560px) {
-  header.wrap { width: calc(100% - 24px); padding-inline: 12px; border-radius: 0 0 28px 28px }
+  header.wrap { padding-inline: 12px; border-radius: 0 0 28px 28px }
   footer.wrap { padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0 }
   .shapes { opacity: .75 }
 }
