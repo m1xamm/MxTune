@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121410">
+  <meta name="description" content="MxTune — локальный музыкальный плеер для Android. Настройте цвет плеера и посмотрите скриншоты до установки.">
+  <title>MxTune — музыкальный плеер для Android</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="tones.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="brand" viewBox="0 0 387 387"><path fill-rule="evenodd" d="M151.284 30.7488C175.327 9.26456 211.672 9.26456 235.716 30.7488L237.578 32.4128C248.279 41.9749 261.91 47.6205 276.238 48.4263L278.731 48.5664C310.924 50.3763 336.624 76.0755 338.433 108.269L338.574 110.762C339.379 125.09 345.025 138.721 354.586 149.422L356.252 151.284C377.736 175.328 377.736 211.672 356.252 235.716L354.586 237.578C345.025 248.279 339.379 261.91 338.574 276.238L338.433 278.731C336.624 310.925 310.924 336.624 278.731 338.434L276.238 338.574C261.91 339.379 248.279 345.025 237.578 354.586L235.716 356.253C211.672 377.736 175.327 377.736 151.284 356.253L149.422 354.586C138.72 345.025 125.09 339.379 110.762 338.574L108.268 338.434C76.0753 336.624 50.376 310.925 48.5662 278.731L48.426 276.238C47.6203 261.91 41.9746 248.279 32.4126 237.578L30.7486 235.716C9.26431 211.672 9.26431 175.328 30.7486 151.284L32.4126 149.422C41.9746 138.721 47.6203 125.09 48.426 110.762L48.5662 108.269C50.376 76.0755 76.0753 50.3763 108.268 48.5664L110.762 48.4263C125.09 47.6205 138.72 41.9749 149.422 32.4128L151.284 30.7488Z M194.175 113.949V211.495C183.45 205.334 170.215 202.938 156.181 207.844C140.893 213.32 129.141 226.897 126.403 242.869C125.137 250.056 125.61 257.442 127.782 264.408C129.955 271.375 133.764 277.72 138.891 282.914C144.018 288.107 150.313 291.998 157.251 294.261C164.19 296.524 171.569 297.093 178.772 295.92C201.134 292.384 216.994 271.848 216.994 249.144V136.767H239.812C252.363 136.767 262.631 126.499 262.631 113.949C262.631 101.4 252.363 91.1317 239.812 91.1317H216.994C204.443 91.1317 194.175 101.4 194.175 113.949Z"/></symbol>
+    <symbol id="download" viewBox="0 0 960 960"><path transform="translate(0 960)" d="M465-339.5q-7-2.5-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5q-8 0-15-2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z"/></symbol>
+    <symbol id="refresh" viewBox="0 0 960 960"><path d="M480,800Q346,800 253,707Q160,614 160,480Q160,346 253,253Q346,160 480,160Q549,160 612,188.5Q675,217 720,270L720,200Q720,183 731.5,171.5Q743,160 760,160Q777,160 788.5,171.5Q800,183 800,200L800,400Q800,417 788.5,428.5Q777,440 760,440L560,440Q543,440 531.5,428.5Q520,417 520,400Q520,383 531.5,371.5Q543,360 560,360L688,360Q656,304 600.5,272Q545,240 480,240Q380,240 310,310Q240,380 240,480Q240,580 310,650Q380,720 480,720Q548,720 604.5,685.5Q661,651 692,593Q700,579 714.5,573.5Q729,568 744,573Q760,578 767,594Q774,610 766,624Q725,704 649,752Q573,800 480,800Z"/></symbol>
+    <symbol id="palette" viewBox="0 0 960 960"><path transform="translate(0 960)" d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80ZM303-457q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm120-160q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm200 0q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm120 160q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Z"/></symbol>
+    <symbol id="close" viewBox="0 0 960 960"><path transform="translate(0 960)" d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></symbol>
+    <symbol id="open_in_new" viewBox="0 0 960 960"><path transform="translate(0 960)" d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h560v-240q0-17 11.5-28.5T800-480q17 0 28.5 11.5T840-440v240q0 33-23.5 56.5T760-120H200Zm560-584L416-360q-11 11-28 11t-28-11q-11-11-11-28t11-28l344-344H600q-17 0-28.5-11.5T560-800q0-17 11.5-28.5T600-840h200q17 0 28.5 11.5T840-800v200q0 17-11.5 28.5T800-560q-17 0-28.5-11.5T760-600v-104Z"/></symbol>
+    <symbol id="language" viewBox="0 0 960 960"><path transform="translate(0 960)" d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v1m0 18v1M2 12h1m18 0h1M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="star" viewBox="0 0 64 64"><path d="M30 3Q32-2 34 3C38 21 43 26 61 30Q66 32 61 34C43 38 38 43 34 61Q32 66 30 61C26 43 21 38 3 34Q-2 32 3 30C21 26 26 21 30 3Z"/></symbol>
+    <filter id="tint" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+<header class="wrap">
+  <a class="logo" href="#top"><svg><use href="#brand"/></svg>MxTune</a>
+  <nav>
+    <a href="#player" data-en="Player">Плеер</a>
+    <a href="#screens" data-en="Screenshots">Скриншоты</a>
+    <a href="#faq" data-en="FAQ">Вопросы</a>
+  </nav>
+  <div class="tools">
+    <button class="language" aria-label="Switch to English" title="Switch to English"><svg><use href="#language"/></svg><span>RU</span></button>
+    <a class="github" href="https://github.com/m1xamm/MxTune" title="GitHub"><svg><use href="#github"/></svg>GitHub</a>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" id="player">
+    <div class="intro">
+      <h1>MxTune<svg class="wave" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 30v1M20 19v22M35 7v46M50 18v24M65 12v36M80 23v14M95 29v2"/></svg></h1>
+      <p data-en="A local music player for Android.">Локальный музыкальный плеер для Android.</p>
+      <p data-en="No ads, subscriptions or accounts.">Без рекламы, подписок и аккаунтов.</p>
+      <div class="download">
+        <a class="cta" href="https://github.com/m1xamm/MxTune/releases/latest"><svg><use href="#download"/></svg><span data-en="Download APK">Скачать APK</span></a>
+        <span>Android 8.0+</span>
+      </div>
+    </div>
+    <div class="stage">
+      <svg class="orbit" viewBox="-20 0 760 700" aria-hidden="true"></svg>
+      <svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg>
+      <svg class="spark s3"><use href="#star"/></svg>
+      <button class="device left" data-open="stats"><img src="images/stats.png" alt=""></button>
+      <button class="device right" data-open="sound"><img src="images/sound.png" alt=""></button>
+      <button class="device front" data-open="player"><span class="preview"><img class="screen" src="images/player.png" alt=""><img class="cover" src="images/cover.webp" fetchpriority="high" alt=""></span></button>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 data-en="Try a new color">Настройте цвет</h2>
+        <button class="reset"><svg><use href="#refresh"/></svg><span data-en="Reset">Сбросить</span></button>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <div class="label"><label for="hue"><svg><use href="#palette"/></svg><span data-en="Hue">Оттенок</span></label><output for="hue">126°</output></div>
+          <div class="range"><i></i><b></b><input id="hue" type="range" max="359" value="126"></div>
+        </div>
+        <div class="control">
+          <div class="label"><label for="brightness"><svg><use href="#sun"/></svg><span data-en="Brightness">Яркость</span></label><output for="brightness">60%</output></div>
+          <div class="range"><i></i><b></b><input id="brightness" type="range" max="100" value="60"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="screens" class="wrap">
+    <div class="heading">
+      <h2 data-en="Screenshots">Скриншоты</h2>
+      <div class="tools">
+        <span id="counter" aria-live="polite"></span>
+        <button class="prev"><svg><use href="#arrow"/></svg></button>
+        <button class="next"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="rail"></div>
+  </section>
+  <section id="faq" class="wrap">
+    <h2 data-en="FAQ">Вопросы</h2>
+    <div class="questions">
+      <details>
+        <summary data-en="How do I install MxTune?">Как установить MxTune?</summary>
+        <p data-en="Choose Download APK to open the latest release on GitHub. Under Assets, download the .apk file and open it on your Android device.">Кнопка «Скачать APK» откроет последний релиз на GitHub. В разделе Assets скачайте файл с расширением .apk и откройте его на устройстве с Android.</p>
+      </details>
+      <details>
+        <summary data-en="Where does the music come from?">Откуда берётся музыка?</summary>
+        <p data-en="MxTune plays audio files stored on your device. Allow audio access or choose a folder in Settings → Library. You can listen offline.">MxTune воспроизводит файлы с вашего устройства. Разрешите доступ к аудио или выберите папку в разделе «Настройки → Медиатека». Для прослушивания интернет не нужен.</p>
+      </details>
+      <details>
+        <summary data-en="Why are some tracks missing?">Почему видны не все треки?</summary>
+        <p data-en="In Settings → Library, check the excluded folders and minimum track length. Short tracks may be filtered out.">В разделе «Настройки → Медиатека» проверьте исключённые папки и минимальную длительность трека. Если пропали короткие записи, уменьшите порог.</p>
+      </details>
+      <details>
+        <summary data-en="How do I share a playlist?">Как поделиться плейлистом?</summary>
+        <p data-en="Open a playlist and tap Share. Send the link and keep your phone online while the recipient listens or saves the tracks.">Откройте плейлист, нажмите «Поделиться» и отправьте ссылку. Пока получатель слушает или скачивает треки, оставьте телефон подключённым к интернету.</p>
+      </details>
+      <details>
+        <summary data-en="How do I move to a new phone?">Как перенести медиатеку на новый телефон?</summary>
+        <p data-en="Create a backup in Settings → Backup. Copy the .mxtune file and the audio files separately to the new device, then restore from the backup.">Создайте копию в разделе «Настройки → Резервная копия». Перенесите на новый телефон файл .mxtune и отдельно сами аудиофайлы, затем восстановите данные из копии.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="logo" href="#top"><svg><use href="#brand"/></svg>MxTune</a>
+  <a href="https://github.com/m1xamm/MxTune"><span data-en="Source code">Исходный код</span><svg><use href="#open_in_new"/></svg></a>
+</footer>
+<dialog aria-labelledby="caption">
+  <div class="viewer">
+    <div class="viewer-bar"><span id="caption"></span><button class="close" autofocus><svg><use href="#close"/></svg></button></div>
+    <div class="photo"></div>
+    <div class="viewer-nav"><button class="prev"><svg><use href="#arrow"/></svg></button><output></output><button class="next"><svg><use href="#arrow"/></svg></button></div>
+  </div>
+</dialog>
+</body>
+</html>
