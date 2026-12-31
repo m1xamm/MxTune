@@ -22,9 +22,8 @@
   --bg: color-mix(in srgb, var(--low) 60%, #101010);
   --panel: color-mix(in srgb, var(--surface) 75%, #222);
   --ease: cubic-bezier(.2,0,0,1);
-  --gutter: max(5vw, (100vw - 1256px)/2);
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scrollbar-gutter: stable;
 }
 * { box-sizing: border-box }
 body { margin: 0; font: 500 16px/1.5 Nunito, sans-serif; font-optical-sizing: none; background: var(--bg); color: var(--text); overflow-x: clip }
@@ -39,7 +38,6 @@ button,a { display: inline-flex; align-items: center; justify-content: center; g
 button:focus-visible,a:focus-visible,summary:focus-visible,.range:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px }
 header,footer,.heading,.tools,nav,.download,.label,label,.panel-head,.viewer-bar,.viewer-nav { display: flex; align-items: center }
 header,footer,.heading,.label,.panel-head,.viewer-bar { justify-content: space-between }
-header { height: 96px; position: relative; z-index: 2 }
 .logo { gap: 10px; font-size: 24px; font-weight: 740; letter-spacing: -.038em }
 .logo svg { width: 42px; height: 42px; color: var(--accent) }
 nav { gap: 32px; color: var(--muted); font-size: 15px }
@@ -52,14 +50,12 @@ header .tools { font-size: 15px; font-weight: 590 }
 .language svg,.reset svg,footer a:last-child svg { width: 20px; height: 20px }
 .github,.tools button:not(.language),.viewer button { background: var(--panel) }
 .tools :is(button,a):hover,.viewer button:hover { background: var(--high) }
-.tools :is(button,a):active,.viewer button:active,.cta:active { border-radius: 12px; transform: scale(.97) }
-.hero { display: grid; grid-template-columns: 40% 58%; gap: 0 2%; align-items: center; padding-block: clamp(28px,4vw,68px) clamp(64px,6vw,100px); position: relative }
+.hero { display: grid; grid-template-columns: 40% 58%; gap: 0 2%; align-items: center; padding-block: clamp(32px,4vw,64px) clamp(64px,6vw,100px); position: relative }
 .intro { align-self: end }
 h1 { font-size: clamp(72px,7.35vw,106px); font-weight: 755; letter-spacing: -.043em; line-height: 1; margin: 0 0 24px -.05em; display: flex; align-items: center; gap: .21em }
-.wave { color: var(--accent); width: .92em; height: .6em; fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; margin-top: .09em }
 .intro p { color: var(--muted); font-weight: 430; letter-spacing: -.023em; font-size: clamp(16px,1.4vw,20px); line-height: 1.55; text-wrap: balance }
-.download { gap: 20px; color: var(--muted); font-size: 14px; margin-top: 30px }
-.cta { background: var(--accent); color: var(--ink); border-radius: 32px; height: 60px; padding: 0 26px; font-size: 18px; font-weight: 660; gap: 10px; letter-spacing: -.02em }
+.download { gap: 20px; white-space: nowrap; color: var(--muted); font-size: 14px; margin-top: 30px }
+.cta { background: var(--accent); color: var(--ink); border-radius: 32px; height: 64px; padding: 0 30px; flex: none; white-space: nowrap; font-size: 18px; font-weight: 660; gap: 10px; letter-spacing: -.02em }
 .cta:hover { background: color-mix(in srgb,var(--accent) 85%,white) }
 .cta svg { width: 26px; height: 26px }
 .stage { position: relative; grid-column: 2; grid-row: 1/3; width: 100%; aspect-ratio: 1.08; isolation: isolate }
@@ -68,11 +64,11 @@ h1 { font-size: clamp(72px,7.35vw,106px); font-weight: 755; letter-spacing: -.04
 .s1 { left: 14%; top: .5% }
 .s2 { left: 10%; top: 7%; width: 3% }
 .s3 { right: 9%; bottom: 5%; width: 5% }
-.device { display: block; position: absolute; border-radius: 14% / 7%; overflow: hidden; background: #0b0c0b; padding: .75%; box-shadow: 0 16px 32px #0005,0 0 0 1px #ffffff28; width: 33%; top: 11%; transform: rotate(var(--angle)); transition-duration: .45s }
+.device { display: block; position: absolute; border-radius: 14% / 7%; overflow: hidden; background: var(--high); padding: .75%; width: 33%; top: 11%; transform: rotate(var(--angle)); transition-duration: .45s }
 .device>img,.preview { display: block; border-radius: 12.5% / 5.625%; overflow: hidden }
 .left { --angle: -11deg; left: 6.5% }
 .right { --angle: 11deg; right: 6.5% }
-.front { width: 42%; left: 29%; top: 1%; box-shadow: 0 24px 46px #0009,0 0 0 1px #ffffff35 }
+.front { width: 42%; left: 29%; top: 1% }
 .preview { position: relative; width: 100%; aspect-ratio: 720 / 1600; isolation: isolate }
 .screen { filter: url(#tint) }
 .cover { position: absolute; left: 6.667%; top: 15.25%; width: 86.666%; border-radius: 9% }
@@ -114,20 +110,26 @@ h2 { font-size: clamp(36px,4vw,58px); letter-spacing: -.035em; line-height: 1.1;
 .prev svg { transform: rotate(180deg) }
 #counter { margin-right: 14px }
 .tools button:disabled { opacity: .38; cursor: default }
-.rail { display: flex; gap: 16px; margin-inline: calc(-1*var(--gutter)); padding: 8px var(--gutter); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-inline: contain }
-.rail::-webkit-scrollbar { display: none }
-.shot { flex: 0 0 clamp(204px,18.6vw,266px); min-width: 0; display: block; text-align: left; scroll-snap-align: start; border-radius: 28px 28px 4px 4px; letter-spacing: -.02em }
-.shot>img,.shot .preview,.photo>img,.photo>.preview { aspect-ratio: 720 / 1600; border-radius: 28px; transition: border-radius .35s var(--ease) }
-.shot:hover { color: var(--accent) }
-.shot:hover>img,.shot:hover .preview { border-radius: 16px }
-.shot .title { display: block; margin: 14px 6px 0 }
-#faq { display: grid; grid-template-columns: 34% 1fr; margin-block: clamp(75px,9vw,144px); gap: 24px }
-summary { min-height: 74px; padding: 18px 26px; display: flex; align-items: center; justify-content: space-between; gap: 18px; list-style: none; letter-spacing: -.02em; font-size: 18px; border-radius: inherit }
+.rail { position: relative; height: calc(var(--large) * 1600 / 720 + 56px); overflow: clip; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none }
+.shot { position: absolute; top: 8px; left: 0; display: block; overflow: hidden; cursor: grab; letter-spacing: -.02em; transition: color .2s }
+.shot[hidden] { display: none }
+.mask { display: block; overflow: hidden; border-radius: 28px; transition: border-radius .3s var(--ease); pointer-events: none }
+.mask>img,.mask>.preview { width: var(--large); aspect-ratio: 720 / 1600; border-radius: 0 }
+.shot .title { display: block; width: var(--large); padding-top: 10px; line-height: 24px; white-space: nowrap; opacity: var(--caption); font-size: clamp(14px,1.3vw,16px) }
+.rail.dragging,.rail.dragging .shot { cursor: grabbing }
+@media (hover:hover) {
+  .shot:hover { color: var(--accent) }
+  .shot:hover .mask { border-radius: 20px }
+}
+.shot:is(.pressed,:active) .mask { border-radius: 16px }
+#faq { margin-block: clamp(52px,6vw,92px) clamp(64px,7vw,104px) }
+#faq h2 { margin-bottom: 32px }
+summary { min-height: 72px; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; list-style: none; letter-spacing: -.02em; font-size: 18px; border-radius: inherit }
 summary::-webkit-details-marker { display: none }
 summary:after { content: "+"; font-size: 28px; line-height: 1; color: var(--accent); font-weight: 400; transition: transform .3s var(--ease) }
 details[open] summary:after { transform: rotate(45deg) }
 details[open],details:hover { background: color-mix(in srgb,var(--panel) 60%,var(--high)) }
-details p { line-height: 1.65; padding: 0 52px 24px 26px; font-weight: 430; color: var(--muted) }
+details p { max-width: 82ch; line-height: 1.65; padding: 0 24px 24px; font-weight: 430; color: var(--muted) }
 footer { padding: 0 0 40px; color: var(--muted); font-size: 15px }
 html:has(dialog[open]) { overflow: hidden }
 dialog { border: none; color: var(--text); padding: 0; background: none; overflow: visible; max-width: 100vw; max-height: 100dvh }
@@ -136,7 +138,7 @@ dialog::backdrop { background: #070907de; backdrop-filter: blur(16px) }
 .viewer-bar { padding-left: 6px }
 .viewer-nav { justify-content: center; gap: 24px }
 .photo { width: min(100%, (100dvh - 144px)*.45); margin: auto; touch-action: pan-y pinch-zoom }
-.photo>img,.photo>.preview { width: 100%; border-radius: 12% / 6% }
+.photo>img,.photo>.preview { aspect-ratio: 720 / 1600; width: 100%; border-radius: 12% / 6% }
 .viewer output { min-width: 64px; text-align: center; color: var(--text) }
 @media(max-width:1100px) {
   .hero { grid-template-columns: 43% 55% }
@@ -148,7 +150,6 @@ dialog::backdrop { background: #070907de; backdrop-filter: blur(16px) }
 }
 @media(max-width:850px) {
   nav { display: none }
-  header { height: 76px }
   .hero { grid-template-columns: 100%; padding-block: 28px 72px; justify-items: center }
   .intro { text-align: center }
   h1 { font-size: clamp(58px,15vw,94px); justify-content: center; margin-bottom: 16px }
@@ -156,18 +157,16 @@ dialog::backdrop { background: #070907de; backdrop-filter: blur(16px) }
   .download { justify-content: center; margin-top: 22px; gap: 14px; font-size: 13px }
   .stage { grid-column: 1; grid-row: 2; width: min(100%,548px); margin-top: 38px }
   .panel { width: 100%; max-width: 500px; margin-top: 14px }
-  #faq { grid-template-columns: 100% }
-  .heading { margin-bottom: 16px }
-  .shot { flex-basis: min(60vw,254px) }
-  .rail { gap: 12px }
-  summary { font-size: 16px; padding: 16px 20px; min-height: 64px }
-  details p { font-size: 15px; padding: 0 20px 20px }
+  #faq h2,.heading { margin-bottom: 16px }
+  summary { font-size: 16px; padding: 12px 16px; min-height: 64px }
+  details p { font-size: 15px; padding: 0 16px 20px }
 }
 @media(max-width:560px) {
   .logo { font-size: 21px; gap: 6px }
   .logo svg { width: 36px; height: 36px }
   .github { font-size: 0; padding: 0; width: 48px; gap: 0 }
   .tools { gap: 4px }
+  .shot .title { font-size: 15px }
   .hero { padding-top: 22px }
   .stage { width: 100%; margin-top: 26px; aspect-ratio: .95 }
   .front { width: 48%; left: 26% }
@@ -194,19 +193,71 @@ dialog::backdrop { background: #070907de; backdrop-filter: blur(16px) }
 }
 nav a,.reset { border-radius: 28px; padding-inline: 12px }
 nav { gap: 8px }
-.reset { margin-right: -10px }
-:is(.tools,nav,.viewer,.download,.panel-head) :is(button:not(:disabled),a):is(:active,.pressed) {
-  border-radius: 12px;
-  transform: scaleX(1.1);
-  background: var(--high);
-}
-.download .cta:is(:active,.pressed) { background: var(--accent); border-radius: 16px }
-:is(.tools,nav,.download,.viewer-nav) :is(.pressed,:active):is(button,a) + :is(button,a,span,output) { transform: translateX(7px) }
-:is(.tools,nav,.viewer-nav) :is(button,a,span,output):has(+ :is(button,a):is(.pressed,:active)) { transform: translateX(-7px) }
+.reset { padding-right: 0; white-space: nowrap }
 .download>span,.viewer-nav output,#counter { transition: transform .32s var(--ease) }
-details { transition: border-radius .3s var(--ease), padding .3s var(--ease) }
-details:has(summary:is(.pressed,:active)) { border-radius: 20px; padding-block: 5px }
-.shot:is(.pressed,:active)>:first-child { border-radius: 12px }
-.device:is(.pressed,:active) { border-radius: 9% / 4.5%; scale: .98 }
-.device { transition-property: transform,scale,border-radius }
+details { transition: background .25s, border-radius .3s var(--ease) }
+details:has(summary:is(.pressed,:active)) { border-radius: 16px }
+.device:is(.pressed,:active) { border-radius: 9% / 4.5% }
 .photo img { pointer-events: none }
+
+.logo svg { transition: rotate .5s var(--ease) }
+.logo:hover svg { rotate: -14deg }
+.spark { pointer-events: auto; cursor: pointer; transition: rotate .7s var(--ease) }
+.spark:hover { rotate: 45deg }
+.orbit { transition: rotate .6s var(--ease) }
+.cta svg { transition: translate .25s var(--ease) }
+.cta:hover svg { translate: 0 3px }
+:root { interpolate-size: allow-keywords }
+details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete }
+details[open]::details-content { height: auto }
+::view-transition-group(shot) { animation-duration: .42s; animation-timing-function: var(--ease) }
+::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; border-radius: 28px; overflow: clip }
+
+:root { scroll-padding-top: 104px; --top: env(safe-area-inset-top, 0px) }
+body { padding-top: calc(80px + var(--top)) }
+header.wrap { position: fixed; top: 0; left: 0; right: 0; z-index: 10; width: min(94%, 800px); height: calc(80px + var(--top)); padding: var(--top) 16px 0; background: var(--panel); border-radius: 0 0 32px 32px }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.wrap {
+    background: color-mix(in srgb, var(--panel) 68%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
+}
+header .logo { margin-left: 4px }
+header nav, header .tools { gap: 2px }
+header :is(nav a, .tools > *) { height: 48px; flex: none; white-space: nowrap; background: color-mix(in srgb, var(--high) 82%, transparent); color: var(--text); border-radius: 4px }
+header nav a { padding: 0 16px }
+header :is(nav, .tools) > :first-child { border-radius: 24px 4px 4px 24px }
+header :is(nav, .tools) > :last-child { border-radius: 4px 24px 24px 4px }
+header :is(nav a, .tools > *):hover { background: color-mix(in srgb, var(--high) 82%, var(--accent)); color: var(--text) }
+header.wrap nav a.here { background: var(--accent); color: var(--ink); border-radius: 24px }
+header.wrap :is(nav a, .tools > *):is(.pressed, :active), .heading button:is(.pressed, :active):not(:disabled), .viewer button:is(.pressed, :active), .reset:is(.pressed, :active), .download .cta:is(.pressed, :active) { border-radius: 12px }
+button.squish, a.squish { transition: width .26s var(--ease), border-radius .22s var(--ease), background .2s, color .2s; overflow: hidden }
+
+.shapes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+.shapes path { fill: color-mix(in srgb, var(--high) 25%, var(--bg)) }
+.shapes path:nth-child(odd) { fill: color-mix(in srgb, var(--accent) 5%, var(--bg)) }
+body.over { cursor: grab }
+body.holding, body.holding * { cursor: grabbing; user-select: none }
+
+#counter:not(:empty) { background: var(--panel); border-radius: 24px; padding: 12px 18px; margin-right: 8px }
+summary:after { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--high); transition: transform .3s var(--ease), border-radius .3s var(--ease), background .2s, color .2s }
+details[open] summary:after { background: var(--accent); color: var(--ink); border-radius: 12px; transform: rotate(135deg) }
+footer.wrap { background: var(--panel); border-radius: 32px 32px 0 0; padding: 20px 28px calc(20px + env(safe-area-inset-bottom, 0px)) }
+@media(max-width:850px) {
+  header.wrap { height: calc(72px + var(--top)) }
+  body { padding-top: calc(72px + var(--top)) }
+  :root { scroll-padding-top: calc(88px + var(--top)) }
+}
+@media(max-width:560px) {
+  header.wrap { width: calc(100% - 24px); padding-inline: 12px; border-radius: 0 0 28px 28px }
+  footer.wrap { padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0 }
+  .shapes { opacity: .75 }
+}
+@media(max-width:360px) {
+  .heading h2 { font-size: 26px }
+  .logo { font-size: 19px }
+  footer .logo svg { width: 30px; height: 30px }
+  .panel h2 { font-size: 16px }
+  .download .cta { padding-inline: 12px }
+}

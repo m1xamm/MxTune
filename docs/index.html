@@ -46,7 +46,7 @@
 <main>
   <section class="hero wrap" id="player">
     <div class="intro">
-      <h1>MxTune<svg class="wave" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 30v1M20 19v22M35 7v46M50 18v24M65 12v36M80 23v14M95 29v2"/></svg></h1>
+      <h1>MxTune</h1>
       <p data-en="A local music player for Android.">Локальный музыкальный плеер для Android.</p>
       <p data-en="No ads, subscriptions or accounts.">Без рекламы, подписок и аккаунтов.</p>
       <div class="download">
@@ -81,14 +81,14 @@
   </section>
   <section id="screens" class="wrap">
     <div class="heading">
-      <h2 data-en="Screenshots">Скриншоты</h2>
+      <h2 id="screens-heading" data-en="Screenshots">Скриншоты</h2>
       <div class="tools">
         <span id="counter" aria-live="polite"></span>
         <button class="prev"><svg><use href="#arrow"/></svg></button>
         <button class="next"><svg><use href="#arrow"/></svg></button>
       </div>
     </div>
-    <div class="rail"></div>
+    <div class="rail" role="group" aria-labelledby="screens-heading"></div>
   </section>
   <section id="faq" class="wrap">
     <h2 data-en="FAQ">Вопросы</h2>
