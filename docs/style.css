@@ -27,6 +27,7 @@
 }
 * { box-sizing: border-box }
 body { margin: 0; font: 500 16px/1.5 Nunito, sans-serif; font-optical-sizing: none; background: var(--bg); color: var(--text); overflow-x: clip }
+main { overflow-x: clip }
 ::selection { background: var(--accent); color: var(--ink) }
 .wrap { width: min(90%,1256px); margin-inline: auto }
 .defs { position: absolute; width: 0; height: 0; pointer-events: none }
