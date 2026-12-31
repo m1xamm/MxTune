@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">درباره برنامه</string>
+    <string name="about_summary">نسخه و مجوزها</string>
+    <string name="about_free">رایگان</string>
+    <string name="about_open">متن‌باز</string>
+    <string name="about_support">حمایت در GitHub</string>
+    <string name="about_source">کد منبع</string>
+    <string name="about_credits">مجوزها و پدیدآورندگان</string>
+    <string name="about_licenses">مجوزها</string>
+    <string name="about_components">کتابخانه‌ها، قلم‌ها و نمادها</string>
+    <string name="about_soon">به‌زودی</string>
+    <string name="about_fonts_icons">قلم‌ها و نمادها</string>
+    <string name="about_libraries">کتابخانه‌ها</string>
+    <string name="about_link_error">پیوند باز نشد</string>
+    <string name="about_check_updates">بررسی به‌روزرسانی‌ها</string>
+    <string name="about_report">گزارش مشکل</string>
+    <string name="update_checking">در حال بررسی…</string>
+    <string name="update_current">آخرین نسخه نصب است</string>
+    <string name="update_no_releases">هنوز نسخه‌ای منتشر نشده</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی‌ها ناموفق بود</string>
+    <string name="update_apk_missing">APK مناسبی در این انتشار نیست</string>
+    <string name="update_available">نسخه %1$s موجود است · %2$s</string>
+    <string name="update_download">به‌روزرسانی</string>
+    <string name="update_downloading">در حال دانلود · %1$d%%</string>
+    <string name="update_failed">دانلود به‌روزرسانی ناموفق بود</string>
+    <string name="update_invalid">APK از بررسی عبور نکرد</string>
+    <string name="update_install">نصب</string>
+    <string name="update_install_failed">باز کردن نصب‌کننده ممکن نشد</string>
+    <string name="update_permission">در تنظیمات Android به MxTune اجازه نصب به‌روزرسانی‌ها را بدهید.</string>
+</resources>

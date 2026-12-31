@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Dil</string>
+    <string name="language_system">Sistem dili</string>
+    <string name="language_search_hint">Dil ara</string>
+    <string name="language_zh_cn">Çince (Basitleştirilmiş)</string>
+    <string name="language_zh_tw">Çince (Geleneksel)</string>
+</resources>

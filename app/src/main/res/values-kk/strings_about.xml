@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Қолданба туралы</string>
+    <string name="about_summary">Нұсқа және лицензиялар</string>
+    <string name="about_free">Тегін</string>
+    <string name="about_open">Ашық код</string>
+    <string name="about_support">GitHub-та қолдау</string>
+    <string name="about_source">Бастапқы код</string>
+    <string name="about_credits">Лицензиялар мен авторлар</string>
+    <string name="about_licenses">Лицензиялар</string>
+    <string name="about_components">Кітапханалар, қаріптер және белгішелер</string>
+    <string name="about_soon">Жақында</string>
+    <string name="about_fonts_icons">Қаріптер мен белгішелер</string>
+    <string name="about_libraries">Кітапханалар</string>
+    <string name="about_link_error">Сілтемені ашу мүмкін болмады</string>
+    <string name="about_check_updates">Жаңартуларды тексеру</string>
+    <string name="about_report">Мәселе туралы хабарлау</string>
+    <string name="update_checking">Тексерілуде…</string>
+    <string name="update_current">Соңғы нұсқа орнатылған</string>
+    <string name="update_no_releases">Әлі жарияланған нұсқалар жоқ</string>
+    <string name="update_check_failed">Жаңартуларды тексеру мүмкін болмады</string>
+    <string name="update_apk_missing">Шығарылымда сәйкес APK жоқ</string>
+    <string name="update_available">%1$s нұсқасы қолжетімді · %2$s</string>
+    <string name="update_download">Жаңарту</string>
+    <string name="update_downloading">Жүктелуде · %1$d%%</string>
+    <string name="update_failed">Жаңартуды жүктеу мүмкін болмады</string>
+    <string name="update_invalid">APK тексеруден өтпеді</string>
+    <string name="update_install">Орнату</string>
+    <string name="update_install_failed">Орнатқышты ашу мүмкін болмады</string>
+    <string name="update_permission">Android баптауларында MxTune қолданбасына жаңартуларды орнатуға рұқсат беріңіз.</string>
+</resources>

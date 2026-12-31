@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 156" fill="none">
+  <defs>
+    <path id="note" d="M-6-12Q-6-15-3-16L17-20Q20-20 20-17V8a8 7 0 1 1-5-6V-10L-1-7V13a8 7 0 1 1-5-6Z"/>
+    <path id="wave" d="M0 0q8-11 16 0t16 0 16 0 16 0" stroke="#74aaa5" stroke-linecap="round" stroke-width="5"/>
+    <path id="arc" d="M-39-14A42 42 0 0 1-10-41M-31-10A33 33 0 0 1-9-32M-23-7A24 24 0 0 1-7-23" stroke="#4a7774" stroke-width="2.8" stroke-linecap="round"/>
+    <g id="track">
+      <rect width="21" height="21" rx="7" fill="#a6e9df"/>
+      <rect x="29" y="3" width="49" height="6" rx="3" fill="#e1f8f4"/>
+      <rect x="29" y="13" width="31" height="4" rx="2" fill="#74aaa5"/>
+    </g>
+  </defs>
+  <use href="#wave" x="9" y="78"/>
+  <use href="#wave" x="759" y="78"/>
+  <path d="M171 82C261 163 277-13 367 75S547 174 596 88Q633 24 679 82" stroke="#4a7774" stroke-linecap="round" stroke-dasharray="2 11" stroke-width="5"/>
+  <g transform="translate(156 78) rotate(-9)">
+    <path fill="#4a7774" d="M-60 30V-32Q-60-49-43-49H-14Q-8-49-3-43L4-36H43Q60-36 60-19V30Q60 46 44 46H-44Q-60 46-60 30"/>
+    <rect x="-45" y="-37" width="87" height="71" rx="12" transform="rotate(13)" fill="#74aaa5"/>
+    <rect x="-37" y="-45" width="77" height="80" rx="12" transform="rotate(22)" fill="#e1f8f4"/>
+    <path d="M-60-10Q-60-22-48-22H48Q60-22 60-10V28Q60 46 42 46H-42Q-60 46-60 28Z" fill="#a6e9df"/>
+    <use href="#note" fill="#2e514f" transform="translate(0 13) rotate(9) scale(.9)"/>
+  </g>
+  <g transform="translate(416 78)">
+    <circle r="69" fill="#4a7774"/>
+    <circle r="62" fill="#203e3d"/>
+    <circle r="52" stroke="#315957" stroke-width="2"/>
+    <use href="#arc"/>
+    <use href="#arc" transform="rotate(180)"/>
+    <circle r="21" fill="#a6e9df"/>
+    <circle r="5" fill="#203e3d"/>
+    <g transform="translate(47 37) rotate(12)">
+      <rect x="-27" y="-27" width="54" height="54" rx="19" fill="#e1f8f4"/>
+      <path d="M-7-10Q-7-15-2-12L12-3Q17 0 12 3L-2 12Q-7 15-7 10Z" fill="#2e514f"/>
+    </g>
+  </g>
+  <g transform="translate(673 77) rotate(9)">
+    <rect x="-50" y="-45" width="111" height="100" rx="22" fill="#4a7774" transform="rotate(-20)"/>
+    <rect x="-55" y="-52" width="111" height="104" rx="21" fill="#2e514f"/>
+    <use href="#track" x="-40" y="-38"/>
+    <use href="#track" x="-40" y="-10"/>
+    <use href="#track" x="-40" y="18"/>
+    <circle cx="42" cy="40" r="24" fill="#a6e9df"/>
+    <path fill="#2e514f" d="M42 52C37 48 28 42 28 35A7.6 7.6 0 0 1 42 31A7.6 7.6 0 0 1 56 35Q56 42 42 52"/>
+  </g>
+</svg>

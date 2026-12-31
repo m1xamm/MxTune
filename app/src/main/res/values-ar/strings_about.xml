@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="about_summary">الإصدار والتراخيص</string>
+    <string name="about_free">مجاني</string>
+    <string name="about_open">مفتوح المصدر</string>
+    <string name="about_support">ادعم على GitHub</string>
+    <string name="about_source">الشيفرة المصدرية</string>
+    <string name="about_credits">التراخيص ونسب المصنفات</string>
+    <string name="about_licenses">التراخيص</string>
+    <string name="about_components">المكتبات والخطوط والأيقونات</string>
+    <string name="about_soon">قريبًا</string>
+    <string name="about_fonts_icons">الخطوط والأيقونات</string>
+    <string name="about_libraries">المكتبات</string>
+    <string name="about_link_error">تعذّر فتح الرابط</string>
+    <string name="about_check_updates">التحقق من التحديثات</string>
+    <string name="about_report">الإبلاغ عن مشكلة</string>
+    <string name="update_checking">جارٍ التحقق…</string>
+    <string name="update_current">أحدث إصدار مثبت</string>
+    <string name="update_no_releases">لا توجد إصدارات منشورة بعد</string>
+    <string name="update_check_failed">تعذّر التحقق من التحديثات</string>
+    <string name="update_apk_missing">لا يوجد APK مناسب في الإصدار</string>
+    <string name="update_available">الإصدار %1$s متاح · %2$s</string>
+    <string name="update_download">تحديث</string>
+    <string name="update_downloading">جارٍ التنزيل · %1$d%%</string>
+    <string name="update_failed">تعذّر تنزيل التحديث</string>
+    <string name="update_invalid">لم يجتز APK التحقق</string>
+    <string name="update_install">تثبيت</string>
+    <string name="update_install_failed">تعذّر فتح برنامج التثبيت</string>
+    <string name="update_permission">اسمح لـ MxTune بتثبيت التحديثات في إعدادات Android.</string>
+</resources>

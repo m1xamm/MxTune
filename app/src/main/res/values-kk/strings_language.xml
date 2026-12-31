@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Тіл</string>
+    <string name="language_system">Жүйе тілі</string>
+    <string name="language_search_hint">Тілді іздеу</string>
+    <string name="language_zh_cn">Қытай тілі (жеңілдетілген)</string>
+    <string name="language_zh_tw">Қытай тілі (дәстүрлі)</string>
+</resources>

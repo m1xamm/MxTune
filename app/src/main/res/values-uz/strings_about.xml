@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Ilova haqida</string>
+    <string name="about_summary">Versiya va litsenziyalar</string>
+    <string name="about_free">Bepul</string>
+    <string name="about_open">Ochiq kod</string>
+    <string name="about_support">GitHub’da qo‘llab-quvvatlash</string>
+    <string name="about_source">Manba kodi</string>
+    <string name="about_credits">Litsenziyalar va mualliflar</string>
+    <string name="about_licenses">Litsenziyalar</string>
+    <string name="about_components">Kutubxonalar, shriftlar va belgilar</string>
+    <string name="about_soon">Tez orada</string>
+    <string name="about_fonts_icons">Shriftlar va belgilar</string>
+    <string name="about_libraries">Kutubxonalar</string>
+    <string name="about_link_error">Havolani ochib bo‘lmadi</string>
+    <string name="about_check_updates">Yangilanishlarni tekshirish</string>
+    <string name="about_report">Muammo haqida xabar berish</string>
+    <string name="update_checking">Tekshirilmoqda…</string>
+    <string name="update_current">Eng so‘nggi versiya o‘rnatilgan</string>
+    <string name="update_no_releases">Hali e’lon qilingan versiyalar yo‘q</string>
+    <string name="update_check_failed">Yangilanishlarni tekshirib bo‘lmadi</string>
+    <string name="update_apk_missing">Relizda mos APK yo‘q</string>
+    <string name="update_available">%1$s versiyasi mavjud · %2$s</string>
+    <string name="update_download">Yangilash</string>
+    <string name="update_downloading">Yuklanmoqda · %1$d%%</string>
+    <string name="update_failed">Yangilanishni yuklab bo‘lmadi</string>
+    <string name="update_invalid">APK tekshiruvdan o‘tmadi</string>
+    <string name="update_install">O‘rnatish</string>
+    <string name="update_install_failed">O‘rnatuvchini ochib bo‘lmadi</string>
+    <string name="update_permission">Android sozlamalarida MxTune ilovasiga yangilanishlarni o‘rnatishga ruxsat bering.</string>
+</resources>

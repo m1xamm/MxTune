@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Γλώσσα</string>
+    <string name="language_system">Γλώσσα συστήματος</string>
+    <string name="language_search_hint">Αναζήτηση γλώσσας</string>
+    <string name="language_zh_cn">Κινεζικά (απλοποιημένα)</string>
+    <string name="language_zh_tw">Κινεζικά (παραδοσιακά)</string>
+</resources>

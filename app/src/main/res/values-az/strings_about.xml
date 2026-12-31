@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Tətbiq haqqında</string>
+    <string name="about_summary">Versiya və lisenziyalar</string>
+    <string name="about_free">Pulsuz</string>
+    <string name="about_open">Açıq mənbə</string>
+    <string name="about_support">GitHub-da dəstəklə</string>
+    <string name="about_source">Mənbə kodu</string>
+    <string name="about_credits">Lisenziyalar və müəlliflər</string>
+    <string name="about_licenses">Lisenziyalar</string>
+    <string name="about_components">Kitabxanalar, şriftlər və ikonlar</string>
+    <string name="about_soon">Tezliklə</string>
+    <string name="about_fonts_icons">Şriftlər və ikonlar</string>
+    <string name="about_libraries">Kitabxanalar</string>
+    <string name="about_link_error">Keçidi açmaq mümkün olmadı</string>
+    <string name="about_check_updates">Yeniləmələri yoxla</string>
+    <string name="about_report">Problem bildir</string>
+    <string name="update_checking">Yoxlanılır…</string>
+    <string name="update_current">Son versiya quraşdırılıb</string>
+    <string name="update_no_releases">Hələ yayımlanmış versiya yoxdur</string>
+    <string name="update_check_failed">Yeniləmələri yoxlamaq mümkün olmadı</string>
+    <string name="update_apk_missing">Buraxılışda uyğun APK yoxdur</string>
+    <string name="update_available">Versiya %1$s mövcuddur · %2$s</string>
+    <string name="update_download">Yenilə</string>
+    <string name="update_downloading">Endirilir · %1$d%%</string>
+    <string name="update_failed">Yeniləməni endirmək mümkün olmadı</string>
+    <string name="update_invalid">APK yoxlamadan keçmədi</string>
+    <string name="update_install">Quraşdır</string>
+    <string name="update_install_failed">Quraşdırıcını açmaq mümkün olmadı</string>
+    <string name="update_permission">Android ayarlarında MxTune-a yeniləmələri quraşdırmağa icazə verin.</string>
+</resources>

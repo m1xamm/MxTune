@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">აპლიკაციის შესახებ</string>
+    <string name="about_summary">ვერსია და ლიცენზიები</string>
+    <string name="about_free">უფასო</string>
+    <string name="about_open">ღია კოდი</string>
+    <string name="about_support">მხარდაჭერა GitHub-ზე</string>
+    <string name="about_source">საწყისი კოდი</string>
+    <string name="about_credits">ლიცენზიები და ავტორები</string>
+    <string name="about_licenses">ლიცენზიები</string>
+    <string name="about_components">ბიბლიოთეკები, შრიფტები და ხატულები</string>
+    <string name="about_soon">მალე</string>
+    <string name="about_fonts_icons">შრიფტები და ხატულები</string>
+    <string name="about_libraries">ბიბლიოთეკები</string>
+    <string name="about_link_error">ბმული ვერ გაიხსნა</string>
+    <string name="about_check_updates">განახლებების შემოწმება</string>
+    <string name="about_report">პრობლემის შეტყობინება</string>
+    <string name="update_checking">მოწმდება…</string>
+    <string name="update_current">უახლესი ვერსია დაყენებულია</string>
+    <string name="update_no_releases">გამოქვეყნებული ვერსიები ჯერ არ არის</string>
+    <string name="update_check_failed">განახლებები ვერ შემოწმდა</string>
+    <string name="update_apk_missing">რელიზში შესაფერისი APK არ არის</string>
+    <string name="update_available">ხელმისაწვდომია ვერსია %1$s · %2$s</string>
+    <string name="update_download">განახლება</string>
+    <string name="update_downloading">იტვირთება · %1$d%%</string>
+    <string name="update_failed">განახლება ვერ ჩამოიტვირთა</string>
+    <string name="update_invalid">APK-მ შემოწმება ვერ გაიარა</string>
+    <string name="update_install">დაყენება</string>
+    <string name="update_install_failed">დაყენების პროგრამა ვერ გაიხსნა</string>
+    <string name="update_permission">Android-ის პარამეტრებში მიეცით MxTune-ს განახლებების დაყენების უფლება.</string>
+</resources>

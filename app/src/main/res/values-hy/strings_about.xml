@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Հավելվածի մասին</string>
+    <string name="about_summary">Տարբերակ և արտոնագրեր</string>
+    <string name="about_free">Անվճար</string>
+    <string name="about_open">Բաց կոդ</string>
+    <string name="about_support">Աջակցել GitHub-ում</string>
+    <string name="about_source">Սկզբնական կոդ</string>
+    <string name="about_credits">Արտոնագրեր և հեղինակներ</string>
+    <string name="about_licenses">Արտոնագրեր</string>
+    <string name="about_components">Գրադարաններ, տառատեսակներ և պատկերակներ</string>
+    <string name="about_soon">Շուտով</string>
+    <string name="about_fonts_icons">Տառատեսակներ և պատկերակներ</string>
+    <string name="about_libraries">Գրադարաններ</string>
+    <string name="about_link_error">Չհաջողվեց բացել հղումը</string>
+    <string name="about_check_updates">Ստուգել թարմացումները</string>
+    <string name="about_report">Հաղորդել խնդրի մասին</string>
+    <string name="update_checking">Ստուգվում է…</string>
+    <string name="update_current">Տեղադրված է վերջին տարբերակը</string>
+    <string name="update_no_releases">Դեռ հրապարակված տարբերակներ չկան</string>
+    <string name="update_check_failed">Չհաջողվեց ստուգել թարմացումները</string>
+    <string name="update_apk_missing">Թողարկման մեջ համապատասխան APK չկա</string>
+    <string name="update_available">Հասանելի է %1$s տարբերակը · %2$s</string>
+    <string name="update_download">Թարմացնել</string>
+    <string name="update_downloading">Ներբեռնում · %1$d%%</string>
+    <string name="update_failed">Չհաջողվեց ներբեռնել թարմացումը</string>
+    <string name="update_invalid">APK-ն չանցավ ստուգումը</string>
+    <string name="update_install">Տեղադրել</string>
+    <string name="update_install_failed">Չհաջողվեց բացել տեղադրիչը</string>
+    <string name="update_permission">Android-ի կարգավորումներում թույլատրեք MxTune-ին տեղադրել թարմացումներ։</string>
+</resources>

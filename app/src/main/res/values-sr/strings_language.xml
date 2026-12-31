@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Језик</string>
+    <string name="language_system">Језик система</string>
+    <string name="language_search_hint">Претражи језике</string>
+    <string name="language_zh_cn">Кинески (поједностављени)</string>
+    <string name="language_zh_tw">Кинески (традиционални)</string>
+</resources>

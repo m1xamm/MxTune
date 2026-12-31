@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">زبان</string>
+    <string name="language_system">زبان سیستم</string>
+    <string name="language_search_hint">جستجوی زبان</string>
+    <string name="language_zh_cn">چینی ساده‌شده</string>
+    <string name="language_zh_tw">چینی سنتی</string>
+</resources>

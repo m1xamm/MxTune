@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">語言</string>
+    <string name="language_system">跟隨系統</string>
+    <string name="language_search_hint">搜尋語言</string>
+    <string name="language_zh_cn">簡體中文（中國）</string>
+    <string name="language_zh_tw">繁體中文（台灣）</string>
+</resources>

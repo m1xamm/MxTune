@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Tietoja sovelluksesta</string>
+    <string name="about_summary">Versio ja lisenssit</string>
+    <string name="about_free">Ilmainen</string>
+    <string name="about_open">Avoin lähdekoodi</string>
+    <string name="about_support">Tue GitHubissa</string>
+    <string name="about_source">Lähdekoodi</string>
+    <string name="about_credits">Lisenssit ja tekijät</string>
+    <string name="about_licenses">Lisenssit</string>
+    <string name="about_components">Kirjastot, fontit ja kuvakkeet</string>
+    <string name="about_soon">Tulossa</string>
+    <string name="about_fonts_icons">Fontit ja kuvakkeet</string>
+    <string name="about_libraries">Kirjastot</string>
+    <string name="about_link_error">Linkkiä ei voitu avata</string>
+    <string name="about_check_updates">Tarkista päivitykset</string>
+    <string name="about_report">Ilmoita ongelmasta</string>
+    <string name="update_checking">Tarkistetaan…</string>
+    <string name="update_current">Uusin versio on asennettu</string>
+    <string name="update_no_releases">Julkaistuja versioita ei vielä ole</string>
+    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa</string>
+    <string name="update_apk_missing">Julkaisussa ei ole sopivaa APK:ta</string>
+    <string name="update_available">Versio %1$s saatavilla · %2$s</string>
+    <string name="update_download">Päivitä</string>
+    <string name="update_downloading">Ladataan · %1$d%%</string>
+    <string name="update_failed">Päivitystä ei voitu ladata</string>
+    <string name="update_invalid">APK ei läpäissyt tarkistusta</string>
+    <string name="update_install">Asenna</string>
+    <string name="update_install_failed">Asennusohjelmaa ei voitu avata</string>
+    <string name="update_permission">Salli MxTunen asentaa päivityksiä Androidin asetuksissa.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Tentang aplikasi</string>
+    <string name="about_summary">Versi dan lisensi</string>
+    <string name="about_free">Gratis</string>
+    <string name="about_open">Sumber terbuka</string>
+    <string name="about_support">Dukung di GitHub</string>
+    <string name="about_source">Kode sumber</string>
+    <string name="about_credits">Lisensi dan kredit</string>
+    <string name="about_licenses">Lisensi</string>
+    <string name="about_components">Pustaka, font, dan ikon</string>
+    <string name="about_soon">Segera hadir</string>
+    <string name="about_fonts_icons">Font dan ikon</string>
+    <string name="about_libraries">Pustaka</string>
+    <string name="about_link_error">Tautan tidak dapat dibuka</string>
+    <string name="about_check_updates">Periksa pembaruan</string>
+    <string name="about_report">Laporkan masalah</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_current">Versi terbaru terpasang</string>
+    <string name="update_no_releases">Belum ada versi yang diterbitkan</string>
+    <string name="update_check_failed">Pembaruan tidak dapat diperiksa</string>
+    <string name="update_apk_missing">Tidak ada APK yang sesuai dalam rilis ini</string>
+    <string name="update_available">Versi %1$s tersedia · %2$s</string>
+    <string name="update_download">Perbarui</string>
+    <string name="update_downloading">Mengunduh · %1$d%%</string>
+    <string name="update_failed">Pembaruan gagal diunduh</string>
+    <string name="update_invalid">APK gagal diverifikasi</string>
+    <string name="update_install">Instal</string>
+    <string name="update_install_failed">Penginstal tidak dapat dibuka</string>
+    <string name="update_permission">Izinkan MxTune memasang pembaruan di pengaturan Android.</string>
+</resources>

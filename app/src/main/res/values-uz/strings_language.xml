@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Til</string>
+    <string name="language_system">Tizim tili</string>
+    <string name="language_search_hint">Til qidirish</string>
+    <string name="language_zh_cn">Xitoycha (soddalashtirilgan)</string>
+    <string name="language_zh_tw">Xitoycha (anʼanaviy)</string>
+</resources>

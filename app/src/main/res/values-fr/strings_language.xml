@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="language_search_hint">Rechercher une langue</string>
+    <string name="language_zh_cn">Chinois simplifié</string>
+    <string name="language_zh_tw">Chinois traditionnel</string>
+</resources>

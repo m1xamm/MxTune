@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">About</string>
+    <string name="about_summary">Version and licenses</string>
+    <string name="about_free">Free</string>
+    <string name="about_open">Open source</string>
+    <string name="about_support">Support on GitHub</string>
+    <string name="about_source">Source code</string>
+    <string name="about_credits">Licenses and credits</string>
+    <string name="about_licenses">Licenses</string>
+    <string name="about_components">Libraries, fonts and icons</string>
+    <string name="about_soon">Coming soon</string>
+    <string name="about_fonts_icons">Fonts and icons</string>
+    <string name="about_libraries">Libraries</string>
+    <string name="about_link_error">Could not open link</string>
+    <string name="about_check_updates">Check for updates</string>
+    <string name="about_report">Report a problem</string>
+    <string name="update_title">Updates</string>
+    <string name="update_version">Version %1$s</string>
+    <string name="update_file_size">APK size</string>
+    <string name="update_available_badge">Update to version %1$s available</string>
+    <string name="update_notes_1_0_0">Local music library, playlists, and favorites. Equalizer, crossfade, and appearance settings.</string>
+    <string name="update_notes_missing">Release notes haven’t been published</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_current">Latest version installed</string>
+    <string name="update_no_releases">No updates available</string>
+    <string name="update_check_failed">Could not check for updates</string>
+    <string name="update_apk_missing">No suitable APK in this release</string>
+    <string name="update_available">Version %1$s available · %2$s</string>
+    <string name="update_download">Download</string>
+    <string name="update_downloading">Downloading · %1$d%%</string>
+    <string name="update_failed">Could not download update</string>
+    <string name="update_invalid">APK failed verification</string>
+    <string name="update_install">Install</string>
+    <string name="update_install_failed">Could not open installer</string>
+    <string name="update_permission">Allow MxTune to install updates in Android settings.</string>
+</resources>

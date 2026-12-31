@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">앱 정보</string>
+    <string name="about_summary">버전 및 라이선스</string>
+    <string name="about_free">무료</string>
+    <string name="about_open">오픈 소스</string>
+    <string name="about_support">GitHub에서 후원</string>
+    <string name="about_source">소스 코드</string>
+    <string name="about_credits">라이선스 및 기여자</string>
+    <string name="about_licenses">라이선스</string>
+    <string name="about_components">라이브러리, 글꼴 및 아이콘</string>
+    <string name="about_soon">곧 공개</string>
+    <string name="about_fonts_icons">글꼴 및 아이콘</string>
+    <string name="about_libraries">라이브러리</string>
+    <string name="about_link_error">링크를 열 수 없습니다</string>
+    <string name="about_check_updates">업데이트 확인</string>
+    <string name="about_report">문제 신고</string>
+    <string name="update_checking">확인 중…</string>
+    <string name="update_current">최신 버전이 설치됨</string>
+    <string name="update_no_releases">아직 게시된 버전이 없습니다</string>
+    <string name="update_check_failed">업데이트를 확인할 수 없습니다</string>
+    <string name="update_apk_missing">릴리스에 적합한 APK가 없습니다</string>
+    <string name="update_available">버전 %1$s 사용 가능 · %2$s</string>
+    <string name="update_download">업데이트</string>
+    <string name="update_downloading">다운로드 중 · %1$d%%</string>
+    <string name="update_failed">업데이트를 다운로드할 수 없습니다</string>
+    <string name="update_invalid">APK 검증에 실패했습니다</string>
+    <string name="update_install">설치</string>
+    <string name="update_install_failed">설치 프로그램을 열 수 없습니다</string>
+    <string name="update_permission">Android 설정에서 MxTune의 업데이트 설치를 허용하세요.</string>
+</resources>

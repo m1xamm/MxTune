@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Az alkalmazásról</string>
+    <string name="about_summary">Verzió és licencek</string>
+    <string name="about_free">Ingyenes</string>
+    <string name="about_open">Nyílt forráskód</string>
+    <string name="about_support">Támogatás GitHubon</string>
+    <string name="about_source">Forráskód</string>
+    <string name="about_credits">Licencek és közreműködők</string>
+    <string name="about_licenses">Licencek</string>
+    <string name="about_components">Könyvtárak, betűkészletek és ikonok</string>
+    <string name="about_soon">Hamarosan</string>
+    <string name="about_fonts_icons">Betűkészletek és ikonok</string>
+    <string name="about_libraries">Könyvtárak</string>
+    <string name="about_link_error">A hivatkozás nem nyitható meg</string>
+    <string name="about_check_updates">Frissítések keresése</string>
+    <string name="about_report">Hiba jelentése</string>
+    <string name="update_checking">Ellenőrzés…</string>
+    <string name="update_current">A legújabb verzió van telepítve</string>
+    <string name="update_no_releases">Még nincs közzétett verzió</string>
+    <string name="update_check_failed">Nem sikerült ellenőrizni a frissítéseket</string>
+    <string name="update_apk_missing">Nincs megfelelő APK a kiadásban</string>
+    <string name="update_available">Elérhető a(z) %1$s verzió · %2$s</string>
+    <string name="update_download">Frissítés</string>
+    <string name="update_downloading">Letöltés · %1$d%%</string>
+    <string name="update_failed">Nem sikerült letölteni a frissítést</string>
+    <string name="update_invalid">Az APK ellenőrzése sikertelen</string>
+    <string name="update_install">Telepítés</string>
+    <string name="update_install_failed">Nem sikerült megnyitni a telepítőt</string>
+    <string name="update_permission">Az Android beállításaiban engedélyezze a frissítések telepítését az MxTune számára.</string>
+</resources>

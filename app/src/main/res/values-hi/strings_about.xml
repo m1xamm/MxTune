@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="about_summary">संस्करण और लाइसेंस</string>
+    <string name="about_free">निःशुल्क</string>
+    <string name="about_open">ओपन सोर्स</string>
+    <string name="about_support">GitHub पर समर्थन दें</string>
+    <string name="about_source">स्रोत कोड</string>
+    <string name="about_credits">लाइसेंस और श्रेय</string>
+    <string name="about_licenses">लाइसेंस</string>
+    <string name="about_components">लाइब्रेरी, फ़ॉन्ट और आइकन</string>
+    <string name="about_soon">जल्द ही</string>
+    <string name="about_fonts_icons">फ़ॉन्ट और आइकन</string>
+    <string name="about_libraries">लाइब्रेरी</string>
+    <string name="about_link_error">लिंक नहीं खुल सका</string>
+    <string name="about_check_updates">अपडेट जाँचें</string>
+    <string name="about_report">समस्या की रिपोर्ट करें</string>
+    <string name="update_checking">जाँच हो रही है…</string>
+    <string name="update_current">नवीनतम संस्करण इंस्टॉल है</string>
+    <string name="update_no_releases">अभी कोई संस्करण प्रकाशित नहीं हुआ</string>
+    <string name="update_check_failed">अपडेट जाँचे नहीं जा सके</string>
+    <string name="update_apk_missing">इस रिलीज़ में उपयुक्त APK नहीं है</string>
+    <string name="update_available">संस्करण %1$s उपलब्ध · %2$s</string>
+    <string name="update_download">अपडेट करें</string>
+    <string name="update_downloading">डाउनलोड हो रहा है · %1$d%%</string>
+    <string name="update_failed">अपडेट डाउनलोड नहीं हो सका</string>
+    <string name="update_invalid">APK सत्यापन में विफल रहा</string>
+    <string name="update_install">इंस्टॉल करें</string>
+    <string name="update_install_failed">इंस्टॉलर नहीं खुल सका</string>
+    <string name="update_permission">Android सेटिंग में MxTune को अपडेट इंस्टॉल करने की अनुमति दें।</string>
+</resources>

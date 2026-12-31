@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">О апликацији</string>
+    <string name="about_summary">Верзија и лиценце</string>
+    <string name="about_free">Бесплатно</string>
+    <string name="about_open">Отворени код</string>
+    <string name="about_support">Подржи на GitHub-у</string>
+    <string name="about_source">Изворни код</string>
+    <string name="about_credits">Лиценце и аутори</string>
+    <string name="about_licenses">Лиценце</string>
+    <string name="about_components">Библиотеке, фонтови и иконе</string>
+    <string name="about_soon">Ускоро</string>
+    <string name="about_fonts_icons">Фонтови и иконе</string>
+    <string name="about_libraries">Библиотеке</string>
+    <string name="about_link_error">Није могуће отворити везу</string>
+    <string name="about_check_updates">Провери ажурирања</string>
+    <string name="about_report">Пријави проблем</string>
+    <string name="update_checking">Провера…</string>
+    <string name="update_current">Најновија верзија је инсталирана</string>
+    <string name="update_no_releases">Још нема објављених верзија</string>
+    <string name="update_check_failed">Провера ажурирања није успела</string>
+    <string name="update_apk_missing">У издању нема одговарајућег APK-а</string>
+    <string name="update_available">Доступна верзија %1$s · %2$s</string>
+    <string name="update_download">Ажурирај</string>
+    <string name="update_downloading">Преузимање · %1$d%%</string>
+    <string name="update_failed">Ажурирање није преузето</string>
+    <string name="update_invalid">APK није прошао проверу</string>
+    <string name="update_install">Инсталирај</string>
+    <string name="update_install_failed">Инсталер није отворен</string>
+    <string name="update_permission">Дозволите MxTune-у да инсталира ажурирања у Android подешавањима.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">O aplikácii</string>
+    <string name="about_summary">Verzia a licencie</string>
+    <string name="about_free">Zadarmo</string>
+    <string name="about_open">Otvorený kód</string>
+    <string name="about_support">Podporiť na GitHube</string>
+    <string name="about_source">Zdrojový kód</string>
+    <string name="about_credits">Licencie a autori</string>
+    <string name="about_licenses">Licencie</string>
+    <string name="about_components">Knižnice, písma a ikony</string>
+    <string name="about_soon">Čoskoro</string>
+    <string name="about_fonts_icons">Písma a ikony</string>
+    <string name="about_libraries">Knižnice</string>
+    <string name="about_link_error">Odkaz sa nepodarilo otvoriť</string>
+    <string name="about_check_updates">Skontrolovať aktualizácie</string>
+    <string name="about_report">Nahlásiť problém</string>
+    <string name="update_checking">Kontrola…</string>
+    <string name="update_current">Je nainštalovaná najnovšia verzia</string>
+    <string name="update_no_releases">Zatiaľ nie sú žiadne vydané verzie</string>
+    <string name="update_check_failed">Aktualizácie sa nepodarilo skontrolovať</string>
+    <string name="update_apk_missing">Vo vydaní nie je vhodné APK</string>
+    <string name="update_available">Dostupná verzia %1$s · %2$s</string>
+    <string name="update_download">Aktualizovať</string>
+    <string name="update_downloading">Sťahovanie · %1$d%%</string>
+    <string name="update_failed">Aktualizáciu sa nepodarilo stiahnuť</string>
+    <string name="update_invalid">APK neprešlo kontrolou</string>
+    <string name="update_install">Nainštalovať</string>
+    <string name="update_install_failed">Inštalátor sa nepodarilo otvoriť</string>
+    <string name="update_permission">V nastaveniach Androidu povoľte aplikácii MxTune inštalovať aktualizácie.</string>
+</resources>

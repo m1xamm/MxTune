@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Giới thiệu</string>
+    <string name="about_summary">Phiên bản và giấy phép</string>
+    <string name="about_free">Miễn phí</string>
+    <string name="about_open">Mã nguồn mở</string>
+    <string name="about_support">Ủng hộ trên GitHub</string>
+    <string name="about_source">Mã nguồn</string>
+    <string name="about_credits">Giấy phép và ghi nhận</string>
+    <string name="about_licenses">Giấy phép</string>
+    <string name="about_components">Thư viện, phông chữ và biểu tượng</string>
+    <string name="about_soon">Sắp ra mắt</string>
+    <string name="about_fonts_icons">Phông chữ và biểu tượng</string>
+    <string name="about_libraries">Thư viện</string>
+    <string name="about_link_error">Không thể mở liên kết</string>
+    <string name="about_check_updates">Kiểm tra cập nhật</string>
+    <string name="about_report">Báo cáo sự cố</string>
+    <string name="update_checking">Đang kiểm tra…</string>
+    <string name="update_current">Đã cài phiên bản mới nhất</string>
+    <string name="update_no_releases">Chưa có phiên bản nào được công bố</string>
+    <string name="update_check_failed">Không thể kiểm tra cập nhật</string>
+    <string name="update_apk_missing">Không có APK phù hợp trong bản phát hành</string>
+    <string name="update_available">Có phiên bản %1$s · %2$s</string>
+    <string name="update_download">Cập nhật</string>
+    <string name="update_downloading">Đang tải · %1$d%%</string>
+    <string name="update_failed">Không thể tải bản cập nhật</string>
+    <string name="update_invalid">APK không vượt qua xác minh</string>
+    <string name="update_install">Cài đặt</string>
+    <string name="update_install_failed">Không thể mở trình cài đặt</string>
+    <string name="update_permission">Cho phép MxTune cài đặt bản cập nhật trong cài đặt Android.</string>
+</resources>

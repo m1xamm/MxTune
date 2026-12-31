@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">言語</string>
+    <string name="language_system">システムのデフォルト</string>
+    <string name="language_search_hint">言語を検索</string>
+    <string name="language_zh_cn">中国語（簡体字）</string>
+    <string name="language_zh_tw">中国語（繁体字）</string>
+</resources>

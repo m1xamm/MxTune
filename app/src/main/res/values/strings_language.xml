@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Язык</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_search_hint">Поиск по языкам</string>
+    <string name="language_system_summary" translatable="false">%1$s · %2$s</string>
+    <string name="language_zh_cn">Китайский (упрощённый)</string>
+    <string name="language_zh_tw">Китайский (традиционный)</string>
+    <string name="language_native_zh_cn" translatable="false">简体中文（中国）</string>
+    <string name="language_native_zh_tw" translatable="false">繁體中文（台灣）</string>
+    <string name="language_native_az" translatable="false">Azərbaycan dili</string>
+    <string name="language_native_id" translatable="false">Bahasa Indonesia</string>
+</resources>

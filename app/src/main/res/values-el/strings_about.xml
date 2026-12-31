@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Σχετικά με την εφαρμογή</string>
+    <string name="about_summary">Έκδοση και άδειες</string>
+    <string name="about_free">Δωρεάν</string>
+    <string name="about_open">Ανοιχτός κώδικας</string>
+    <string name="about_support">Υποστήριξη στο GitHub</string>
+    <string name="about_source">Πηγαίος κώδικας</string>
+    <string name="about_credits">Άδειες και δημιουργοί</string>
+    <string name="about_licenses">Άδειες</string>
+    <string name="about_components">Βιβλιοθήκες, γραμματοσειρές και εικονίδια</string>
+    <string name="about_soon">Σύντομα</string>
+    <string name="about_fonts_icons">Γραμματοσειρές και εικονίδια</string>
+    <string name="about_libraries">Βιβλιοθήκες</string>
+    <string name="about_link_error">Δεν ήταν δυνατή η πρόσβαση στον σύνδεσμο</string>
+    <string name="about_check_updates">Έλεγχος ενημερώσεων</string>
+    <string name="about_report">Αναφορά προβλήματος</string>
+    <string name="update_checking">Έλεγχος…</string>
+    <string name="update_current">Έχει εγκατασταθεί η τελευταία έκδοση</string>
+    <string name="update_no_releases">Δεν υπάρχουν ακόμη δημοσιευμένες εκδόσεις</string>
+    <string name="update_check_failed">Αδυναμία ελέγχου ενημερώσεων</string>
+    <string name="update_apk_missing">Δεν υπάρχει κατάλληλο APK στην έκδοση</string>
+    <string name="update_available">Διαθέσιμη έκδοση %1$s · %2$s</string>
+    <string name="update_download">Ενημέρωση</string>
+    <string name="update_downloading">Λήψη · %1$d%%</string>
+    <string name="update_failed">Αδυναμία λήψης ενημέρωσης</string>
+    <string name="update_invalid">Το APK απέτυχε στον έλεγχο</string>
+    <string name="update_install">Εγκατάσταση</string>
+    <string name="update_install_failed">Αδυναμία ανοίγματος του προγράμματος εγκατάστασης</string>
+    <string name="update_permission">Επιτρέψτε στο MxTune να εγκαθιστά ενημερώσεις στις ρυθμίσεις Android.</string>
+</resources>

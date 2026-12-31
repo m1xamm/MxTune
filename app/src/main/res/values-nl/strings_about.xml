@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Over de app</string>
+    <string name="about_summary">Versie en licenties</string>
+    <string name="about_free">Gratis</string>
+    <string name="about_open">Open source</string>
+    <string name="about_support">Steun op GitHub</string>
+    <string name="about_source">Broncode</string>
+    <string name="about_credits">Licenties en credits</string>
+    <string name="about_licenses">Licenties</string>
+    <string name="about_components">Bibliotheken, lettertypen en pictogrammen</string>
+    <string name="about_soon">Binnenkort</string>
+    <string name="about_fonts_icons">Lettertypen en pictogrammen</string>
+    <string name="about_libraries">Bibliotheken</string>
+    <string name="about_link_error">Link kon niet worden geopend</string>
+    <string name="about_check_updates">Controleren op updates</string>
+    <string name="about_report">Probleem melden</string>
+    <string name="update_checking">Controleren…</string>
+    <string name="update_current">Nieuwste versie geïnstalleerd</string>
+    <string name="update_no_releases">Nog geen versies gepubliceerd</string>
+    <string name="update_check_failed">Kan niet op updates controleren</string>
+    <string name="update_apk_missing">Geen geschikte APK in deze release</string>
+    <string name="update_available">Versie %1$s beschikbaar · %2$s</string>
+    <string name="update_download">Bijwerken</string>
+    <string name="update_downloading">Downloaden · %1$d%%</string>
+    <string name="update_failed">Update kon niet worden gedownload</string>
+    <string name="update_invalid">APK heeft de controle niet doorstaan</string>
+    <string name="update_install">Installeren</string>
+    <string name="update_install_failed">Installatieprogramma kon niet worden geopend</string>
+    <string name="update_permission">Sta MxTune toe updates te installeren in de Android-instellingen.</string>
+</resources>

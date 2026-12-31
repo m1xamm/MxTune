@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">À propos</string>
+    <string name="about_summary">Version et licences</string>
+    <string name="about_free">Gratuit</string>
+    <string name="about_open">Open source</string>
+    <string name="about_support">Soutenir sur GitHub</string>
+    <string name="about_source">Code source</string>
+    <string name="about_credits">Licences et crédits</string>
+    <string name="about_licenses">Licences</string>
+    <string name="about_components">Bibliothèques, polices et icônes</string>
+    <string name="about_soon">Bientôt</string>
+    <string name="about_fonts_icons">Polices et icônes</string>
+    <string name="about_libraries">Bibliothèques</string>
+    <string name="about_link_error">Impossible d’ouvrir le lien</string>
+    <string name="about_check_updates">Rechercher des mises à jour</string>
+    <string name="about_report">Signaler un problème</string>
+    <string name="update_checking">Vérification…</string>
+    <string name="update_current">Dernière version installée</string>
+    <string name="update_no_releases">Aucune version publiée pour le moment</string>
+    <string name="update_check_failed">Impossible de rechercher les mises à jour</string>
+    <string name="update_apk_missing">Aucun APK compatible dans cette version</string>
+    <string name="update_available">Version %1$s disponible · %2$s</string>
+    <string name="update_download">Mettre à jour</string>
+    <string name="update_downloading">Téléchargement · %1$d%%</string>
+    <string name="update_failed">Impossible de télécharger la mise à jour</string>
+    <string name="update_invalid">L’APK a échoué à la vérification</string>
+    <string name="update_install">Installer</string>
+    <string name="update_install_failed">Impossible d’ouvrir le programme d’installation</string>
+    <string name="update_permission">Autorisez MxTune à installer des mises à jour dans les paramètres Android.</string>
+</resources>

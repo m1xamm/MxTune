@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">О приложении</string>
+    <string name="about_summary">Версия и лицензии</string>
+    <string name="about_free">Бесплатно</string>
+    <string name="about_open">Открытый код</string>
+    <string name="about_support">Поддержать на GitHub</string>
+    <string name="about_source">Исходный код</string>
+    <string name="about_credits">Лицензии и авторство</string>
+    <string name="about_licenses">Лицензии</string>
+    <string name="about_components">Библиотеки, шрифты и иконки</string>
+    <string name="about_soon">Скоро</string>
+    <string name="about_fonts_icons">Шрифты и иконки</string>
+    <string name="about_libraries">Библиотеки</string>
+    <string name="about_link_error">Не удалось открыть ссылку</string>
+    <string name="about_check_updates">Проверить обновления</string>
+    <string name="about_report">Сообщить о проблеме</string>
+    <string name="update_title">Обновления</string>
+    <string name="update_version">Версия %1$s</string>
+    <string name="update_file_size">Размер APK</string>
+    <string name="update_available_badge">Доступно обновление до версии %1$s</string>
+    <string name="update_notes_1_0_0">Локальная медиатека, плейлисты и избранное. Эквалайзер, плавные переходы между треками и настройки оформления.</string>
+    <string name="update_notes_missing">Описание версии не опубликовано</string>
+    <string name="update_checking">Проверяем…</string>
+    <string name="update_current">Установлена последняя версия</string>
+    <string name="update_no_releases">Обновлений нет</string>
+    <string name="update_check_failed">Не удалось проверить обновления</string>
+    <string name="update_apk_missing">В релизе нет подходящего APK</string>
+    <string name="update_available">Доступна версия %1$s · %2$s</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_downloading">Скачивание · %1$d%%</string>
+    <string name="update_failed">Не удалось скачать обновление</string>
+    <string name="update_invalid">APK не прошёл проверку</string>
+    <string name="update_install">Установить</string>
+    <string name="update_install_failed">Не удалось открыть установщик</string>
+    <string name="update_permission">Разрешите MxTune устанавливать обновления в настройках Android.</string>
+    <string name="about_material" translatable="false">Material 3 Expressive</string>
+    <string name="about_fdroid" translatable="false">F-Droid</string>
+    <string name="about_source_url" translatable="false">https://github.com/m1xamm/MxTune</string>
+    <string-array name="about_font_credits" translatable="false">
+        <item>Nunito\nThe Nunito Project Authors · SIL OFL 1.1</item>
+        <item>Inter\nRasmus Andersson · SIL OFL 1.1</item>
+        <item>Material Symbols Rounded\nGoogle · Apache 2.0</item>
+    </string-array>
+    <string-array name="about_library_credits" translatable="false">
+        <item>AndroidX · Jetpack\nAndroid Open Source Project · Apache 2.0</item>
+        <item>Jetpack Compose · Material 3\nAndroid Open Source Project · Apache 2.0</item>
+        <item>Media3 · ExoPlayer\nAndroid Open Source Project · Apache 2.0</item>
+        <item>Haze · Blur · Materials\nChris Banes · Apache 2.0</item>
+        <item>MaterialKolor · Material Color Utilities\nJordon de Hoog · Google · MIT / Apache 2.0</item>
+        <item>NewPipe Extractor\nTeam NewPipe · GPL 3.0+</item>
+        <item>jaudiotagger\nPaul Taylor · LGPL 2.1+</item>
+        <item>iroh · iroh-ffi\nn0 · MIT / Apache 2.0</item>
+        <item>ZXing\nZXing Team · Apache 2.0</item>
+        <item>OkHttp · Okio\nSquare · Apache 2.0</item>
+        <item>Public Suffix List\nMozilla · MPL 2.0</item>
+        <item>Kotlin · Coroutines · Serialization\nJetBrains · Apache 2.0</item>
+        <item>Compose Multiplatform · AndroidX\nJetBrains · Apache 2.0</item>
+        <item>Guava · FailureAccess\nGoogle · Apache 2.0</item>
+        <item>Protocol Buffers\nGoogle · BSD 3-Clause</item>
+        <item>Java Native Access\nJNA Contributors · LGPL 2.1+ / Apache 2.0</item>
+        <item>jsoup\nJonathan Hedley · MIT</item>
+        <item>nanojson\nMatt Mastracci · Team NewPipe · Apache 2.0</item>
+        <item>Rhino · Rhino Engine\nMozilla · MPL 2.0</item>
+        <item>JetBrains Annotations\nJetBrains · Apache 2.0</item>
+        <item>JSpecify\nJSpecify · Apache 2.0</item>
+        <item>JSR 305 · FindBugs\nUniversity of Maryland · BSD</item>
+        <item>Poko Annotations\nDrew Hamilton · Apache 2.0</item>
+    </string-array>
+</resources>

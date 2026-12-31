@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Пра праграму</string>
+    <string name="about_summary">Версія і ліцэнзіі</string>
+    <string name="about_free">Бясплатна</string>
+    <string name="about_open">Адкрыты код</string>
+    <string name="about_support">Падтрымаць на GitHub</string>
+    <string name="about_source">Зыходны код</string>
+    <string name="about_credits">Ліцэнзіі і аўтарства</string>
+    <string name="about_licenses">Ліцэнзіі</string>
+    <string name="about_components">Бібліятэкі, шрыфты і значкі</string>
+    <string name="about_soon">Хутка</string>
+    <string name="about_fonts_icons">Шрыфты і значкі</string>
+    <string name="about_libraries">Бібліятэкі</string>
+    <string name="about_link_error">Не ўдалося адкрыць спасылку</string>
+    <string name="about_check_updates">Праверыць абнаўленні</string>
+    <string name="about_report">Паведаміць пра праблему</string>
+    <string name="update_checking">Правяраем…</string>
+    <string name="update_current">Усталявана апошняя версія</string>
+    <string name="update_no_releases">Апублікаваных версій пакуль няма</string>
+    <string name="update_check_failed">Не ўдалося праверыць абнаўленні</string>
+    <string name="update_apk_missing">У выпуску няма прыдатнага APK</string>
+    <string name="update_available">Даступная версія %1$s · %2$s</string>
+    <string name="update_download">Абнавіць</string>
+    <string name="update_downloading">Спампоўванне · %1$d%%</string>
+    <string name="update_failed">Не ўдалося спампаваць абнаўленне</string>
+    <string name="update_invalid">APK не прайшоў праверку</string>
+    <string name="update_install">Усталяваць</string>
+    <string name="update_install_failed">Не ўдалося адкрыць усталёўшчык</string>
+    <string name="update_permission">Дазвольце MxTune усталёўваць абнаўленні ў наладах Android.</string>
+</resources>

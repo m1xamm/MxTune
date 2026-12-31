@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Мова</string>
+    <string name="language_system">Як у сістэме</string>
+    <string name="language_search_hint">Пошук мовы</string>
+    <string name="language_zh_cn">Кітайская (спрошчаная)</string>
+    <string name="language_zh_tw">Кітайская (традыцыйная)</string>
+</resources>

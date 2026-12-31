@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Språk</string>
+    <string name="language_system">Systemspråk</string>
+    <string name="language_search_hint">Sök språk</string>
+    <string name="language_zh_cn">Kinesiska (förenklad)</string>
+    <string name="language_zh_tw">Kinesiska (traditionell)</string>
+</resources>

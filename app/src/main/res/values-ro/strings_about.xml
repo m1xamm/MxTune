@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Despre aplicație</string>
+    <string name="about_summary">Versiune și licențe</string>
+    <string name="about_free">Gratuit</string>
+    <string name="about_open">Cod deschis</string>
+    <string name="about_support">Susține pe GitHub</string>
+    <string name="about_source">Cod sursă</string>
+    <string name="about_credits">Licențe și autori</string>
+    <string name="about_licenses">Licențe</string>
+    <string name="about_components">Biblioteci, fonturi și pictograme</string>
+    <string name="about_soon">În curând</string>
+    <string name="about_fonts_icons">Fonturi și pictograme</string>
+    <string name="about_libraries">Biblioteci</string>
+    <string name="about_link_error">Nu s-a putut deschide linkul</string>
+    <string name="about_check_updates">Caută actualizări</string>
+    <string name="about_report">Raportează o problemă</string>
+    <string name="update_checking">Se verifică…</string>
+    <string name="update_current">Este instalată ultima versiune</string>
+    <string name="update_no_releases">Nu există încă versiuni publicate</string>
+    <string name="update_check_failed">Nu s-au putut verifica actualizările</string>
+    <string name="update_apk_missing">Niciun APK potrivit în această versiune</string>
+    <string name="update_available">Versiunea %1$s disponibilă · %2$s</string>
+    <string name="update_download">Actualizează</string>
+    <string name="update_downloading">Se descarcă · %1$d%%</string>
+    <string name="update_failed">Actualizarea nu a putut fi descărcată</string>
+    <string name="update_invalid">APK-ul nu a trecut verificarea</string>
+    <string name="update_install">Instalează</string>
+    <string name="update_install_failed">Instalatorul nu a putut fi deschis</string>
+    <string name="update_permission">Permite aplicației MxTune să instaleze actualizări în setările Android.</string>
+</resources>

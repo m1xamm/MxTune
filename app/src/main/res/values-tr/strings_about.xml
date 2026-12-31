@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">Uygulama hakkında</string>
+    <string name="about_summary">Sürüm ve lisanslar</string>
+    <string name="about_free">Ücretsiz</string>
+    <string name="about_open">Açık kaynak</string>
+    <string name="about_support">GitHub’da destekle</string>
+    <string name="about_source">Kaynak kodu</string>
+    <string name="about_credits">Lisanslar ve katkılar</string>
+    <string name="about_licenses">Lisanslar</string>
+    <string name="about_components">Kitaplıklar, yazı tipleri ve simgeler</string>
+    <string name="about_soon">Yakında</string>
+    <string name="about_fonts_icons">Yazı tipleri ve simgeler</string>
+    <string name="about_libraries">Kitaplıklar</string>
+    <string name="about_link_error">Bağlantı açılamadı</string>
+    <string name="about_check_updates">Güncellemeleri denetle</string>
+    <string name="about_report">Sorun bildir</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_current">En son sürüm yüklü</string>
+    <string name="update_no_releases">Henüz yayımlanmış sürüm yok</string>
+    <string name="update_check_failed">Güncellemeler denetlenemedi</string>
+    <string name="update_apk_missing">Sürümde uygun APK yok</string>
+    <string name="update_available">%1$s sürümü mevcut · %2$s</string>
+    <string name="update_download">Güncelle</string>
+    <string name="update_downloading">İndiriliyor · %1$d%%</string>
+    <string name="update_failed">Güncelleme indirilemedi</string>
+    <string name="update_invalid">APK doğrulamayı geçemedi</string>
+    <string name="update_install">Yükle</string>
+    <string name="update_install_failed">Yükleyici açılamadı</string>
+    <string name="update_permission">Android ayarlarından MxTune uygulamasına güncelleme yükleme izni verin.</string>
+</resources>

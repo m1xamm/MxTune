@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">भाषा</string>
+    <string name="language_system">सिस्टम की भाषा</string>
+    <string name="language_search_hint">भाषा खोजें</string>
+    <string name="language_zh_cn">चीनी (सरलीकृत)</string>
+    <string name="language_zh_tw">चीनी (पारंपरिक)</string>
+</resources>

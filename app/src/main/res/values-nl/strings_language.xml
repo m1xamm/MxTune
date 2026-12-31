@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Taal</string>
+    <string name="language_system">Systeemtaal</string>
+    <string name="language_search_hint">Taal zoeken</string>
+    <string name="language_zh_cn">Chinees (vereenvoudigd)</string>
+    <string name="language_zh_tw">Chinees (traditioneel)</string>
+</resources>

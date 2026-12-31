@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Jazyk</string>
+    <string name="language_system">Podľa systému</string>
+    <string name="language_search_hint">Hľadať jazyk</string>
+    <string name="language_zh_cn">Čínština (zjednodušená)</string>
+    <string name="language_zh_tw">Čínština (tradičná)</string>
+</resources>
