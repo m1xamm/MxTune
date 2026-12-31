@@ -1,6 +1,6 @@
 <p align="center">
   <picture><img src="assets/banner.png" width="100%" alt="MxTune — a local music player for Android, showing the Now Playing and Home screens"></picture><br>
-  <picture><img src="assets/obtainium.svg" width="31%" alt="Obtainium"></picture><a href="https://github.com/m1xamm/MxTune/releases/latest"><picture><img src="assets/github.svg" width="38%" alt="GitHub Releases"></picture></a><picture><img src="assets/fdroid.svg" width="31%" alt="F-Droid"></picture>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2Fm1xamm%2FMxTune"><picture><img src="assets/obtainium.svg" width="31%" alt="Obtainium"></picture></a><a href="https://github.com/m1xamm/MxTune/releases/latest"><picture><img src="assets/github.svg" width="38%" alt="GitHub Releases"></picture></a><picture><img src="assets/fdroid.svg" width="31%" alt="F-Droid — Coming soon"></picture>
 </p>
 
 <h3 align="center">A local music player for Android</h3>
