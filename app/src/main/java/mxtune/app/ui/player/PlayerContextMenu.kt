@@ -2,6 +2,12 @@ package mxtune.app.ui.player
 
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.wrapContentSize
+import kotlinx.coroutines.CancellationException
+import mxtune.app.player.SleepTimer
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import mxtune.app.theme.motionTween
@@ -59,7 +65,7 @@ import mxtune.app.ui.MxDialog
 import mxtune.app.ui.MxDialogButton
 import kotlin.math.roundToInt
 
-private enum class PlayerMenuPage { Main, Playlists, Details }
+private enum class PlayerMenuPage { Main, Playlists, Details, Sleep }
 
 private val PlayerMenuWidth = 264.dp
 private val MenuButtonCorner = 20.dp
@@ -89,6 +95,18 @@ internal fun PlayerContextMenu(
     val scrimInteraction = remember { MutableInteractionSource() }
     val panelInteraction = remember { MutableInteractionSource() }
     var page by remember { mutableStateOf(PlayerMenuPage.Main) }
+    var expanded by remember { mutableStateOf(false) }
+    var started by remember { mutableStateOf(false) }
+    var initialMinutes by remember { mutableStateOf<Int?>(null) }
+    val expansion = remember { Animatable(0f) }
+    LaunchedEffect(expanded, open) {
+        if (!open) expanded = false
+        expansion.animateTo(if (expanded && open) 1f else 0f, motionTween(430))
+        if (started) {
+            started = false
+            onDismiss()
+        }
+    }
     var playlists by remember { mutableStateOf(emptyList<Playlist>()) }
     var showCreate by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
@@ -103,6 +121,7 @@ internal fun PlayerContextMenu(
     LaunchedEffect(open) {
         if (open) {
             page = PlayerMenuPage.Main
+            initialMinutes = null
             showCreate = false
             newName = ""
         }
@@ -116,8 +135,16 @@ internal fun PlayerContextMenu(
             details = loadTrackDetails(context, current)
         }
     }
-    BackHandler(enabled = open) {
+    BackHandler(enabled = open && !expanded) {
         if (page != PlayerMenuPage.Main) page = PlayerMenuPage.Main else onDismiss()
+    }
+    PredictiveBackHandler(enabled = open && expanded) { events ->
+        try {
+            events.collect { expansion.snapTo(1f - it.progress * 0.75f) }
+            expanded = false
+        } catch (_: CancellationException) {
+            expansion.animateTo(1f, motionTween(220))
+        }
     }
 
     if (!open && morph <= 0.001f) return
@@ -125,7 +152,7 @@ internal fun PlayerContextMenu(
     BoxWithConstraints(modifier.fillMaxSize()) {
         val mainHeight =
             GlassMenuPadding * 2 +
-                (GlassMenuRowHeight * 5 + GlassMenuSeam * 4) +
+                (GlassMenuRowHeight * 6 + GlassMenuSeam * 5) +
                 GlassMenuGap +
                 GlassMenuRowHeight
         val playlistRowCount = if (track != null) playlists.size else 0
@@ -155,6 +182,7 @@ internal fun PlayerContextMenu(
                 PlayerMenuPage.Main -> mainHeight
                 PlayerMenuPage.Playlists -> playlistsHeight
                 PlayerMenuPage.Details -> detailsHeight
+                PlayerMenuPage.Sleep -> sleepMenuHeight(SleepTimer.active)
             }
         val availableHeightPx =
             (constraints.maxHeight - anchorRect.top - with(density) { 12.dp.toPx() })
@@ -168,19 +196,23 @@ internal fun PlayerContextMenu(
                 label = "player-context-menu-height",
             )
         val menuWidthPx = with(density) { PlayerMenuWidth.toPx() }
-        val panelWidthPx = lerp(anchorRect.width, menuWidthPx, morph)
-        val panelHeightPx = lerp(anchorRect.height, animatedHeightPx, morph)
-        val panelLeftPx = anchorRect.right - panelWidthPx
-        val panelTopPx = anchorRect.top
+        val reveal = expansion.value
+        val fullWidth = maxWidth
+        val fullHeight = maxHeight
+        val baseWidth = lerp(anchorRect.width, menuWidthPx, morph)
+        val panelWidthPx = lerp(baseWidth, constraints.maxWidth.toFloat(), reveal)
+        val panelHeightPx = lerp(lerp(anchorRect.height, animatedHeightPx, morph), constraints.maxHeight.toFloat(), reveal)
+        val panelLeftPx = lerp(anchorRect.right - baseWidth, 0f, reveal)
+        val panelTopPx = lerp(anchorRect.top, 0f, reveal)
         val cornerPx =
             with(density) {
                 lerp(MenuButtonCorner.value, GlassMenuCorner.value, morph).dp.toPx()
             }
-        val shape = RoundedCornerShape(with(density) { cornerPx.toDp() })
+        val shape = RoundedCornerShape(with(density) { (cornerPx * (1f - reveal)).toDp() })
         val buttonBackground = scheme.onSurface.copy(alpha = 0.1f)
         val glassBackground = scheme.surface.copy(alpha = GlassMenuGlassAlpha)
-        val background = lerpColor(buttonBackground, glassBackground, morph)
-        val contentAlpha = ((morph - 0.75f) / 0.25f).coerceIn(0f, 1f)
+        val background = lerpColor(lerpColor(buttonBackground, glassBackground, morph), scheme.surface, reveal)
+        val contentAlpha = ((morph - 0.75f) / 0.25f).coerceIn(0f, 1f) * (1f - reveal * 3f).coerceAtLeast(0f)
 
         Box(
             modifier =
@@ -195,7 +227,7 @@ internal fun PlayerContextMenu(
                         interactionSource = scrimInteraction,
                         indication = null,
                         enabled = open,
-                        onClick = onDismiss,
+                        onClick = { if (expanded) expanded = false else onDismiss() },
                     ),
         ) {
             Box(
@@ -208,7 +240,7 @@ internal fun PlayerContextMenu(
                         )
                         .clip(shape)
                         .then(
-                            if (morph > 0.001f) {
+                            if (morph > 0.001f && reveal < 1f) {
                                 Modifier.interfaceGlass(hazeState)
                             } else {
                                 Modifier
@@ -246,6 +278,7 @@ internal fun PlayerContextMenu(
                                         onDetails = {
                                             page = PlayerMenuPage.Details
                                         },
+                                        onSleep = { page = PlayerMenuPage.Sleep },
                                         onOpenSettings = {
                                             onDismiss()
                                             onOpenSettings()
@@ -264,6 +297,14 @@ internal fun PlayerContextMenu(
                                                 onDelete(currentTrack)
                                             }
                                         },
+                                    )
+                                PlayerMenuPage.Sleep ->
+                                    SleepTimerMenu(
+                                        chosen = initialMinutes,
+                                        onChoose = { initialMinutes = it },
+                                        onBack = { page = PlayerMenuPage.Main },
+                                        onDismiss = onDismiss,
+                                        onAdvanced = { expanded = true },
                                     )
                                 PlayerMenuPage.Playlists ->
                                     PlayerMenuPlaylists(
@@ -295,6 +336,22 @@ internal fun PlayerContextMenu(
                                     )
                             }
                         }
+                    }
+                }
+                if (reveal > 0f) {
+                    Box(
+                        Modifier.wrapContentSize(Alignment.TopStart, unbounded = true)
+                            .requiredSize(fullWidth, fullHeight)
+                            .alpha(((reveal - 0.25f) / 0.75f).coerceIn(0f, 1f)),
+                    ) {
+                        SleepTimerScreen(
+                            initialMinutes = initialMinutes,
+                            onBack = { expanded = false },
+                            onStarted = {
+                                started = true
+                                expanded = false
+                            },
+                        )
                     }
                 }
             }
@@ -359,6 +416,7 @@ internal fun PlayerContextMenu(
 @Composable
 private fun PlayerMenuMain(
     track: Track?,
+    onSleep: () -> Unit,
     onShare: () -> Unit,
     onPlaylists: () -> Unit,
     onDetails: () -> Unit,
@@ -367,7 +425,7 @@ private fun PlayerMenuMain(
     onOpenSettings: () -> Unit,
 ) {
     val hasTrack = track != null
-    Column(Modifier.fillMaxSize().padding(GlassMenuPadding)) {
+    Column(Modifier.fillMaxSize().padding(GlassMenuPadding).verticalScroll(rememberScrollState())) {
         Column(verticalArrangement = Arrangement.spacedBy(GlassMenuSeam)) {
             GlassMenuRow(
                 label = stringResource(R.string.playlist_share),
@@ -400,6 +458,14 @@ private fun PlayerMenuMain(
                 last = false,
                 enabled = hasTrack,
                 onClick = onExport,
+            )
+            GlassMenuRow(
+                label = sleepMenuLabel(),
+                iconRes = R.drawable.ic_bedtime,
+                first = false,
+                last = false,
+                selected = SleepTimer.active,
+                onClick = onSleep,
             )
             GlassMenuRow(
                 label = stringResource(R.string.player_settings),

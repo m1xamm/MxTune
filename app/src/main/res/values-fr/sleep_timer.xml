@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Minuteur de sommeil</string>
+    <string name="sleep_track">Fin du morceau</string>
+    <string name="sleep_playlist">Fin de la playlist</string>
+    <string name="sleep_start">Démarrer</string>
+    <string name="sleep_cancel">Annuler le minuteur</string>
+    <string name="sleep_advanced">Paramètres avancés</string>
+    <string name="sleep_finishing">Fin du morceau en cours</string>
+    <string name="sleep_clock">Arrêter à</string>
+    <string name="sleep_fade">Fondu de sortie</string>
+    <string name="sleep_pause">Mettre en pause avec la musique</string>
+    <string name="sleep_finish">Terminer le morceau en cours</string>
+    <string name="sleep_show">Afficher le décompte dans le lecteur</string>
+    <string name="sleep_remember">Mémoriser les réglages</string>
+    <string name="sleep_shake">Secouer pour prolonger</string>
+    <string name="sleep_extension">Prolonger de</string>
+    <string name="sleep_sensitivity">Sensibilité</string>
+    <string name="sleep_low">Faible</string>
+    <string name="sleep_medium">Moyenne</string>
+    <string name="sleep_high">Élevée</string>
+    <string name="sleep_duration_hours">Heures</string>
+    <string name="sleep_duration_minutes">Minutes</string>
+</resources>

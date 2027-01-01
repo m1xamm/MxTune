@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Slaaptimer</string>
+    <string name="sleep_track">Einde van nummer</string>
+    <string name="sleep_playlist">Einde van afspeellijst</string>
+    <string name="sleep_start">Starten</string>
+    <string name="sleep_cancel">Timer annuleren</string>
+    <string name="sleep_advanced">Geavanceerde instellingen</string>
+    <string name="sleep_finishing">Nummer wordt afgespeeld tot het einde</string>
+    <string name="sleep_clock">Stoppen om</string>
+    <string name="sleep_fade">Uitfaden</string>
+    <string name="sleep_pause">Timer met muziek pauzeren</string>
+    <string name="sleep_finish">Huidig nummer afspelen tot het einde</string>
+    <string name="sleep_show">Resterende tijd in speler tonen</string>
+    <string name="sleep_remember">Instellingen onthouden</string>
+    <string name="sleep_shake">Schudden om te verlengen</string>
+    <string name="sleep_extension">Verlengen met</string>
+    <string name="sleep_sensitivity">Gevoeligheid</string>
+    <string name="sleep_low">Laag</string>
+    <string name="sleep_medium">Gemiddeld</string>
+    <string name="sleep_high">Hoog</string>
+    <string name="sleep_duration_hours">Uren</string>
+    <string name="sleep_duration_minutes">Minuten</string>
+</resources>

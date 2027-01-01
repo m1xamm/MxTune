@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Yuxu taymeri</string>
+    <string name="sleep_track">Mahnının sonu</string>
+    <string name="sleep_playlist">Siyahının sonu</string>
+    <string name="sleep_start">Başlat</string>
+    <string name="sleep_cancel">Taymeri ləğv et</string>
+    <string name="sleep_advanced">Əlavə ayarlar</string>
+    <string name="sleep_finishing">Mahnı bitir</string>
+    <string name="sleep_clock">Dayanma vaxtı</string>
+    <string name="sleep_fade">Səsin tədricən azalması</string>
+    <string name="sleep_pause">Musiqi ilə taymeri də dayandır</string>
+    <string name="sleep_finish">Cari mahnını sona qədər çal</string>
+    <string name="sleep_show">Pleyerdə geri sayımı göstər</string>
+    <string name="sleep_remember">Ayarları yadda saxla</string>
+    <string name="sleep_shake">Uzatmaq üçün silkələ</string>
+    <string name="sleep_extension">Əlavə vaxt</string>
+    <string name="sleep_sensitivity">Həssaslıq</string>
+    <string name="sleep_low">Aşağı</string>
+    <string name="sleep_medium">Orta</string>
+    <string name="sleep_high">Yüksək</string>
+    <string name="sleep_duration_hours">Saat</string>
+    <string name="sleep_duration_minutes">Dəqiqə</string>
+</resources>

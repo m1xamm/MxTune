@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Χρονοδιακόπτης ύπνου</string>
+    <string name="sleep_track">Τέλος κομματιού</string>
+    <string name="sleep_playlist">Τέλος λίστας</string>
+    <string name="sleep_start">Έναρξη</string>
+    <string name="sleep_cancel">Ακύρωση χρονοδιακόπτη</string>
+    <string name="sleep_advanced">Σύνθετες ρυθμίσεις</string>
+    <string name="sleep_finishing">Το κομμάτι τελειώνει</string>
+    <string name="sleep_clock">Διακοπή στις</string>
+    <string name="sleep_fade">Σταδιακή μείωση έντασης</string>
+    <string name="sleep_pause">Παύση μαζί με τη μουσική</string>
+    <string name="sleep_finish">Ολοκλήρωση τρέχοντος κομματιού</string>
+    <string name="sleep_show">Αντίστροφη μέτρηση στην αναπαραγωγή</string>
+    <string name="sleep_remember">Απομνημόνευση ρυθμίσεων</string>
+    <string name="sleep_shake">Κούνημα για παράταση</string>
+    <string name="sleep_extension">Παράταση κατά</string>
+    <string name="sleep_sensitivity">Ευαισθησία</string>
+    <string name="sleep_low">Χαμηλή</string>
+    <string name="sleep_medium">Μέτρια</string>
+    <string name="sleep_high">Υψηλή</string>
+    <string name="sleep_duration_hours">Ώρες</string>
+    <string name="sleep_duration_minutes">Λεπτά</string>
+</resources>

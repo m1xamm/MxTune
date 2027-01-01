@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Časovač spánku</string>
+    <string name="sleep_track">Do konca skladby</string>
+    <string name="sleep_playlist">Do konca playlistu</string>
+    <string name="sleep_start">Spustiť</string>
+    <string name="sleep_cancel">Zrušiť časovač</string>
+    <string name="sleep_advanced">Rozšírené nastavenia</string>
+    <string name="sleep_finishing">Skladba dohráva</string>
+    <string name="sleep_clock">Zastaviť o</string>
+    <string name="sleep_fade">Postupné stíšenie</string>
+    <string name="sleep_pause">Pozastaviť časovač s hudbou</string>
+    <string name="sleep_finish">Dohrať aktuálnu skladbu</string>
+    <string name="sleep_show">Zobraziť odpočet v prehrávači</string>
+    <string name="sleep_remember">Zapamätať nastavenia</string>
+    <string name="sleep_shake">Predĺžiť zatrasením</string>
+    <string name="sleep_extension">Predĺžiť o</string>
+    <string name="sleep_sensitivity">Citlivosť</string>
+    <string name="sleep_low">Nízka</string>
+    <string name="sleep_medium">Stredná</string>
+    <string name="sleep_high">Vysoká</string>
+    <string name="sleep_duration_hours">Hodiny</string>
+    <string name="sleep_duration_minutes">Minúty</string>
+</resources>

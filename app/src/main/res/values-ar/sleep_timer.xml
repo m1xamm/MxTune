@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">مؤقت النوم</string>
+    <string name="sleep_track">نهاية المقطع</string>
+    <string name="sleep_playlist">نهاية قائمة التشغيل</string>
+    <string name="sleep_start">بدء</string>
+    <string name="sleep_cancel">إلغاء المؤقت</string>
+    <string name="sleep_advanced">إعدادات متقدمة</string>
+    <string name="sleep_finishing">جارٍ إكمال المقطع</string>
+    <string name="sleep_clock">الإيقاف عند</string>
+    <string name="sleep_fade">تلاشي الصوت</string>
+    <string name="sleep_pause">إيقاف المؤقت مؤقتًا مع الموسيقى</string>
+    <string name="sleep_finish">إكمال المقطع الحالي</string>
+    <string name="sleep_show">عرض العد التنازلي في المشغّل</string>
+    <string name="sleep_remember">تذكّر الإعدادات</string>
+    <string name="sleep_shake">الهز لتمديد الوقت</string>
+    <string name="sleep_extension">تمديد بمقدار</string>
+    <string name="sleep_sensitivity">الحساسية</string>
+    <string name="sleep_low">منخفضة</string>
+    <string name="sleep_medium">متوسطة</string>
+    <string name="sleep_high">عالية</string>
+    <string name="sleep_duration_hours">الساعات</string>
+    <string name="sleep_duration_minutes">الدقائق</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">زمان‌سنج خواب</string>
+    <string name="sleep_track">پایان آهنگ</string>
+    <string name="sleep_playlist">پایان فهرست پخش</string>
+    <string name="sleep_start">شروع</string>
+    <string name="sleep_cancel">لغو زمان‌سنج</string>
+    <string name="sleep_advanced">تنظیمات پیشرفته</string>
+    <string name="sleep_finishing">در حال اتمام آهنگ</string>
+    <string name="sleep_clock">توقف در ساعت</string>
+    <string name="sleep_fade">کاهش تدریجی صدا</string>
+    <string name="sleep_pause">مکث زمان‌سنج همراه با موسیقی</string>
+    <string name="sleep_finish">پخش آهنگ فعلی تا پایان</string>
+    <string name="sleep_show">نمایش شمارش معکوس در پخش‌کننده</string>
+    <string name="sleep_remember">ذخیره تنظیمات</string>
+    <string name="sleep_shake">تکان دادن برای تمدید</string>
+    <string name="sleep_extension">زمان اضافه</string>
+    <string name="sleep_sensitivity">حساسیت</string>
+    <string name="sleep_low">کم</string>
+    <string name="sleep_medium">متوسط</string>
+    <string name="sleep_high">زیاد</string>
+    <string name="sleep_duration_hours">ساعت</string>
+    <string name="sleep_duration_minutes">دقیقه</string>
+</resources>

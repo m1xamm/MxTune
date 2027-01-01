@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Таймер сну</string>
+    <string name="sleep_track">До кінця треку</string>
+    <string name="sleep_playlist">До кінця плейліста</string>
+    <string name="sleep_start">Запустити</string>
+    <string name="sleep_cancel">Скасувати таймер</string>
+    <string name="sleep_advanced">Розширені налаштування</string>
+    <string name="sleep_finishing">Дограємо трек</string>
+    <string name="sleep_clock">До часу</string>
+    <string name="sleep_fade">Згасання</string>
+    <string name="sleep_pause">Призупиняти таймер на паузі</string>
+    <string name="sleep_finish">Дограти трек</string>
+    <string name="sleep_show">Показувати відлік у плеєрі</string>
+    <string name="sleep_remember">Запам’ятовувати налаштування</string>
+    <string name="sleep_shake">Продовжувати струшуванням</string>
+    <string name="sleep_extension">Продовжувати на</string>
+    <string name="sleep_sensitivity">Чутливість</string>
+    <string name="sleep_low">Низька</string>
+    <string name="sleep_medium">Середня</string>
+    <string name="sleep_high">Висока</string>
+    <string name="sleep_duration_hours">Години</string>
+    <string name="sleep_duration_minutes">Хвилини</string>
+</resources>

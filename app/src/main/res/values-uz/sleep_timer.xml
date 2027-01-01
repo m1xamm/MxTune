@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Uyqu taymeri</string>
+    <string name="sleep_track">Trek oxirigacha</string>
+    <string name="sleep_playlist">Pleylist oxirigacha</string>
+    <string name="sleep_start">Boshlash</string>
+    <string name="sleep_cancel">Taymerni bekor qilish</string>
+    <string name="sleep_advanced">Kengaytirilgan sozlamalar</string>
+    <string name="sleep_finishing">Trek tugamoqda</string>
+    <string name="sleep_clock">To‘xtash vaqti</string>
+    <string name="sleep_fade">Ovozni asta pasaytirish</string>
+    <string name="sleep_pause">Musiqa bilan taymerni ham pauza qilish</string>
+    <string name="sleep_finish">Joriy trekni oxirigacha ijro etish</string>
+    <string name="sleep_show">Pleyerda qolgan vaqtni ko‘rsatish</string>
+    <string name="sleep_remember">Sozlamalarni eslab qolish</string>
+    <string name="sleep_shake">Uzaytirish uchun silkiting</string>
+    <string name="sleep_extension">Qo‘shimcha vaqt</string>
+    <string name="sleep_sensitivity">Sezgirlik</string>
+    <string name="sleep_low">Past</string>
+    <string name="sleep_medium">O‘rta</string>
+    <string name="sleep_high">Yuqori</string>
+    <string name="sleep_duration_hours">Soat</string>
+    <string name="sleep_duration_minutes">Daqiqa</string>
+</resources>

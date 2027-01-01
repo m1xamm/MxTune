@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Elalvásidőzítő</string>
+    <string name="sleep_track">A szám végéig</string>
+    <string name="sleep_playlist">A lejátszási lista végéig</string>
+    <string name="sleep_start">Indítás</string>
+    <string name="sleep_cancel">Időzítő törlése</string>
+    <string name="sleep_advanced">Speciális beállítások</string>
+    <string name="sleep_finishing">A szám a végéhez ér</string>
+    <string name="sleep_clock">Leállítás ideje</string>
+    <string name="sleep_fade">Halkítás</string>
+    <string name="sleep_pause">Időzítő szüneteltetése a zenével</string>
+    <string name="sleep_finish">Aktuális szám végigjátszása</string>
+    <string name="sleep_show">Visszaszámlálás a lejátszóban</string>
+    <string name="sleep_remember">Beállítások megjegyzése</string>
+    <string name="sleep_shake">Hosszabbítás rázással</string>
+    <string name="sleep_extension">Hosszabbítás ideje</string>
+    <string name="sleep_sensitivity">Érzékenység</string>
+    <string name="sleep_low">Alacsony</string>
+    <string name="sleep_medium">Közepes</string>
+    <string name="sleep_high">Magas</string>
+    <string name="sleep_duration_hours">Óra</string>
+    <string name="sleep_duration_minutes">Perc</string>
+</resources>

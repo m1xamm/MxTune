@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">スリープタイマー</string>
+    <string name="sleep_track">曲の終了時</string>
+    <string name="sleep_playlist">プレイリストの終了時</string>
+    <string name="sleep_start">開始</string>
+    <string name="sleep_cancel">タイマーを解除</string>
+    <string name="sleep_advanced">詳細設定</string>
+    <string name="sleep_finishing">曲の終了待ち</string>
+    <string name="sleep_clock">停止時刻</string>
+    <string name="sleep_fade">フェードアウト</string>
+    <string name="sleep_pause">音楽と一緒にタイマーも一時停止</string>
+    <string name="sleep_finish">再生中の曲を最後まで再生</string>
+    <string name="sleep_show">プレーヤーに残り時間を表示</string>
+    <string name="sleep_remember">設定を記憶</string>
+    <string name="sleep_shake">振って延長</string>
+    <string name="sleep_extension">延長時間</string>
+    <string name="sleep_sensitivity">感度</string>
+    <string name="sleep_low">低</string>
+    <string name="sleep_medium">中</string>
+    <string name="sleep_high">高</string>
+    <string name="sleep_duration_hours">時間</string>
+    <string name="sleep_duration_minutes">分</string>
+</resources>

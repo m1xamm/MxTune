@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Uniajastin</string>
+    <string name="sleep_track">Kappaleen loppuun</string>
+    <string name="sleep_playlist">Soittolistan loppuun</string>
+    <string name="sleep_start">Käynnistä</string>
+    <string name="sleep_cancel">Peru ajastin</string>
+    <string name="sleep_advanced">Lisäasetukset</string>
+    <string name="sleep_finishing">Kappale soi loppuun</string>
+    <string name="sleep_clock">Pysäytä klo</string>
+    <string name="sleep_fade">Häivytys</string>
+    <string name="sleep_pause">Keskeytä ajastin musiikin mukana</string>
+    <string name="sleep_finish">Soita nykyinen kappale loppuun</string>
+    <string name="sleep_show">Näytä jäljellä oleva aika soittimessa</string>
+    <string name="sleep_remember">Muista asetukset</string>
+    <string name="sleep_shake">Pidennä ravistamalla</string>
+    <string name="sleep_extension">Lisäaika</string>
+    <string name="sleep_sensitivity">Herkkyys</string>
+    <string name="sleep_low">Matala</string>
+    <string name="sleep_medium">Keskitaso</string>
+    <string name="sleep_high">Korkea</string>
+    <string name="sleep_duration_hours">Tunnit</string>
+    <string name="sleep_duration_minutes">Minuutit</string>
+</resources>

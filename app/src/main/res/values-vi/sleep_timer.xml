@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Hẹn giờ ngủ</string>
+    <string name="sleep_track">Hết bài hát</string>
+    <string name="sleep_playlist">Hết danh sách phát</string>
+    <string name="sleep_start">Bắt đầu</string>
+    <string name="sleep_cancel">Hủy hẹn giờ</string>
+    <string name="sleep_advanced">Cài đặt nâng cao</string>
+    <string name="sleep_finishing">Đang phát nốt bài hát</string>
+    <string name="sleep_clock">Dừng lúc</string>
+    <string name="sleep_fade">Giảm dần âm lượng</string>
+    <string name="sleep_pause">Tạm dừng đếm giờ cùng nhạc</string>
+    <string name="sleep_finish">Phát hết bài hiện tại</string>
+    <string name="sleep_show">Hiện đếm ngược trong trình phát</string>
+    <string name="sleep_remember">Ghi nhớ cài đặt</string>
+    <string name="sleep_shake">Lắc để gia hạn</string>
+    <string name="sleep_extension">Gia hạn thêm</string>
+    <string name="sleep_sensitivity">Độ nhạy</string>
+    <string name="sleep_low">Thấp</string>
+    <string name="sleep_medium">Vừa</string>
+    <string name="sleep_high">Cao</string>
+    <string name="sleep_duration_hours">Giờ</string>
+    <string name="sleep_duration_minutes">Phút</string>
+</resources>

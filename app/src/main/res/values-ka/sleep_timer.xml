@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">ძილის ტაიმერი</string>
+    <string name="sleep_track">ტრეკის ბოლომდე</string>
+    <string name="sleep_playlist">პლეილისტის ბოლომდე</string>
+    <string name="sleep_start">დაწყება</string>
+    <string name="sleep_cancel">ტაიმერის გაუქმება</string>
+    <string name="sleep_advanced">დამატებითი პარამეტრები</string>
+    <string name="sleep_finishing">ტრეკი სრულდება</string>
+    <string name="sleep_clock">გაჩერების დრო</string>
+    <string name="sleep_fade">ხმის თანდათან შემცირება</string>
+    <string name="sleep_pause">ტაიმერის შეჩერება მუსიკასთან ერთად</string>
+    <string name="sleep_finish">მიმდინარე ტრეკის ბოლომდე დაკვრა</string>
+    <string name="sleep_show">დარჩენილი დროის ჩვენება დამკვრელში</string>
+    <string name="sleep_remember">პარამეტრების დამახსოვრება</string>
+    <string name="sleep_shake">შეანჯღრიეთ გასახანგრძლივებლად</string>
+    <string name="sleep_extension">დამატებითი დრო</string>
+    <string name="sleep_sensitivity">მგრძნობელობა</string>
+    <string name="sleep_low">დაბალი</string>
+    <string name="sleep_medium">საშუალო</string>
+    <string name="sleep_high">მაღალი</string>
+    <string name="sleep_duration_hours">საათი</string>
+    <string name="sleep_duration_minutes">წუთი</string>
+</resources>

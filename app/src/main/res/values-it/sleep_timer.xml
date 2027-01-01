@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Timer di spegnimento</string>
+    <string name="sleep_track">Fine del brano</string>
+    <string name="sleep_playlist">Fine della playlist</string>
+    <string name="sleep_start">Avvia</string>
+    <string name="sleep_cancel">Annulla timer</string>
+    <string name="sleep_advanced">Impostazioni avanzate</string>
+    <string name="sleep_finishing">Fine del brano in corso</string>
+    <string name="sleep_clock">Interrompi alle</string>
+    <string name="sleep_fade">Dissolvenza in uscita</string>
+    <string name="sleep_pause">Metti in pausa il timer con la musica</string>
+    <string name="sleep_finish">Termina il brano corrente</string>
+    <string name="sleep_show">Mostra il conto alla rovescia nel lettore</string>
+    <string name="sleep_remember">Ricorda le impostazioni</string>
+    <string name="sleep_shake">Scuoti per prolungare</string>
+    <string name="sleep_extension">Prolunga di</string>
+    <string name="sleep_sensitivity">Sensibilità</string>
+    <string name="sleep_low">Bassa</string>
+    <string name="sleep_medium">Media</string>
+    <string name="sleep_high">Alta</string>
+    <string name="sleep_duration_hours">Ore</string>
+    <string name="sleep_duration_minutes">Minuti</string>
+</resources>

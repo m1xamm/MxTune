@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Temporizator de somn</string>
+    <string name="sleep_track">Sfârșitul piesei</string>
+    <string name="sleep_playlist">Sfârșitul listei</string>
+    <string name="sleep_start">Pornește</string>
+    <string name="sleep_cancel">Anulează temporizatorul</string>
+    <string name="sleep_advanced">Setări avansate</string>
+    <string name="sleep_finishing">Piesa se termină</string>
+    <string name="sleep_clock">Oprire la</string>
+    <string name="sleep_fade">Reducere treptată a volumului</string>
+    <string name="sleep_pause">Pune temporizatorul pe pauză odată cu muzica</string>
+    <string name="sleep_finish">Termină piesa curentă</string>
+    <string name="sleep_show">Arată numărătoarea inversă în player</string>
+    <string name="sleep_remember">Memorează setările</string>
+    <string name="sleep_shake">Agită pentru prelungire</string>
+    <string name="sleep_extension">Prelungește cu</string>
+    <string name="sleep_sensitivity">Sensibilitate</string>
+    <string name="sleep_low">Mică</string>
+    <string name="sleep_medium">Medie</string>
+    <string name="sleep_high">Mare</string>
+    <string name="sleep_duration_hours">Ore</string>
+    <string name="sleep_duration_minutes">Minute</string>
+</resources>

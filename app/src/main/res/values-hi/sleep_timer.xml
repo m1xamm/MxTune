@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">स्लीप टाइमर</string>
+    <string name="sleep_track">ट्रैक के अंत तक</string>
+    <string name="sleep_playlist">प्लेलिस्ट के अंत तक</string>
+    <string name="sleep_start">शुरू करें</string>
+    <string name="sleep_cancel">टाइमर रद्द करें</string>
+    <string name="sleep_advanced">बेहतर सेटिंग</string>
+    <string name="sleep_finishing">ट्रैक पूरा हो रहा है</string>
+    <string name="sleep_clock">रोकने का समय</string>
+    <string name="sleep_fade">आवाज़ धीरे-धीरे घटाएँ</string>
+    <string name="sleep_pause">संगीत के साथ टाइमर भी रोकें</string>
+    <string name="sleep_finish">मौजूदा ट्रैक पूरा करें</string>
+    <string name="sleep_show">प्लेयर में उलटी गिनती दिखाएँ</string>
+    <string name="sleep_remember">सेटिंग याद रखें</string>
+    <string name="sleep_shake">समय बढ़ाने के लिए फ़ोन हिलाएँ</string>
+    <string name="sleep_extension">इतना समय बढ़ाएँ</string>
+    <string name="sleep_sensitivity">संवेदनशीलता</string>
+    <string name="sleep_low">कम</string>
+    <string name="sleep_medium">मध्यम</string>
+    <string name="sleep_high">ज़्यादा</string>
+    <string name="sleep_duration_hours">घंटे</string>
+    <string name="sleep_duration_minutes">मिनट</string>
+</resources>

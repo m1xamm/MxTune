@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Uyku zamanlayıcısı</string>
+    <string name="sleep_track">Parça sonunda</string>
+    <string name="sleep_playlist">Çalma listesi sonunda</string>
+    <string name="sleep_start">Başlat</string>
+    <string name="sleep_cancel">Zamanlayıcıyı iptal et</string>
+    <string name="sleep_advanced">Gelişmiş ayarlar</string>
+    <string name="sleep_finishing">Parça bitiyor</string>
+    <string name="sleep_clock">Durdurma saati</string>
+    <string name="sleep_fade">Sesi kademeli azalt</string>
+    <string name="sleep_pause">Müzikle birlikte zamanlayıcıyı duraklat</string>
+    <string name="sleep_finish">Geçerli parçayı bitir</string>
+    <string name="sleep_show">Oynatıcıda geri sayımı göster</string>
+    <string name="sleep_remember">Ayarları hatırla</string>
+    <string name="sleep_shake">Uzatmak için salla</string>
+    <string name="sleep_extension">Uzatma süresi</string>
+    <string name="sleep_sensitivity">Hassasiyet</string>
+    <string name="sleep_low">Düşük</string>
+    <string name="sleep_medium">Orta</string>
+    <string name="sleep_high">Yüksek</string>
+    <string name="sleep_duration_hours">Saat</string>
+    <string name="sleep_duration_minutes">Dakika</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Temporizador de sueño</string>
+    <string name="sleep_track">Fin de la pista</string>
+    <string name="sleep_playlist">Fin de la lista</string>
+    <string name="sleep_start">Iniciar</string>
+    <string name="sleep_cancel">Cancelar temporizador</string>
+    <string name="sleep_advanced">Ajustes avanzados</string>
+    <string name="sleep_finishing">Terminando la pista</string>
+    <string name="sleep_clock">Parar a las</string>
+    <string name="sleep_fade">Fundido de salida</string>
+    <string name="sleep_pause">Pausar el temporizador con la música</string>
+    <string name="sleep_finish">Terminar la pista actual</string>
+    <string name="sleep_show">Mostrar cuenta atrás en el reproductor</string>
+    <string name="sleep_remember">Recordar ajustes</string>
+    <string name="sleep_shake">Agitar para ampliar</string>
+    <string name="sleep_extension">Ampliar en</string>
+    <string name="sleep_sensitivity">Sensibilidad</string>
+    <string name="sleep_low">Baja</string>
+    <string name="sleep_medium">Media</string>
+    <string name="sleep_high">Alta</string>
+    <string name="sleep_duration_hours">Horas</string>
+    <string name="sleep_duration_minutes">Minutos</string>
+</resources>

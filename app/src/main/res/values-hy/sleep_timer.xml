@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Քնի ժամաչափ</string>
+    <string name="sleep_track">Մինչև երգի ավարտը</string>
+    <string name="sleep_playlist">Մինչև երգացանկի ավարտը</string>
+    <string name="sleep_start">Սկսել</string>
+    <string name="sleep_cancel">Չեղարկել ժամաչափը</string>
+    <string name="sleep_advanced">Լրացուցիչ կարգավորումներ</string>
+    <string name="sleep_finishing">Երգն ավարտվում է</string>
+    <string name="sleep_clock">Կանգնեցնել ժամը</string>
+    <string name="sleep_fade">Ձայնի աստիճանական նվազում</string>
+    <string name="sleep_pause">Դադարեցնել ժամաչափը երաժշտության հետ</string>
+    <string name="sleep_finish">Ավարտել ընթացիկ երգը</string>
+    <string name="sleep_show">Ցույց տալ հետհաշվարկը նվագարկիչում</string>
+    <string name="sleep_remember">Հիշել կարգավորումները</string>
+    <string name="sleep_shake">Թափահարել՝ երկարացնելու համար</string>
+    <string name="sleep_extension">Ավելացնել</string>
+    <string name="sleep_sensitivity">Զգայունություն</string>
+    <string name="sleep_low">Ցածր</string>
+    <string name="sleep_medium">Միջին</string>
+    <string name="sleep_high">Բարձր</string>
+    <string name="sleep_duration_hours">Ժամ</string>
+    <string name="sleep_duration_minutes">Րոպե</string>
+</resources>

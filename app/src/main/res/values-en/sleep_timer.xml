@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Sleep timer</string>
+    <string name="sleep_track">End of track</string>
+    <string name="sleep_playlist">End of playlist</string>
+    <string name="sleep_start">Start</string>
+    <string name="sleep_cancel">Cancel timer</string>
+    <string name="sleep_advanced">Advanced settings</string>
+    <string name="sleep_finishing">Finishing track</string>
+    <string name="sleep_clock">Stop at</string>
+    <string name="sleep_fade">Fade out</string>
+    <string name="sleep_pause">Pause timer with music</string>
+    <string name="sleep_finish">Finish current track</string>
+    <string name="sleep_show">Show countdown in player</string>
+    <string name="sleep_remember">Remember settings</string>
+    <string name="sleep_shake">Shake to extend</string>
+    <string name="sleep_extension">Extend by</string>
+    <string name="sleep_sensitivity">Sensitivity</string>
+    <string name="sleep_low">Low</string>
+    <string name="sleep_medium">Medium</string>
+    <string name="sleep_high">High</string>
+    <string name="sleep_duration_hours">Hours</string>
+    <string name="sleep_duration_minutes">Minutes</string>
+</resources>

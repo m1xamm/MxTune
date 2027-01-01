@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">睡眠定时器</string>
+    <string name="sleep_track">当前曲目结束时</string>
+    <string name="sleep_playlist">播放列表结束时</string>
+    <string name="sleep_start">开始</string>
+    <string name="sleep_cancel">取消定时</string>
+    <string name="sleep_advanced">高级设置</string>
+    <string name="sleep_finishing">正在播完当前曲目</string>
+    <string name="sleep_clock">停止时间</string>
+    <string name="sleep_fade">音量淡出</string>
+    <string name="sleep_pause">暂停音乐时暂停计时</string>
+    <string name="sleep_finish">播完当前曲目</string>
+    <string name="sleep_show">在播放器中显示倒计时</string>
+    <string name="sleep_remember">记住设置</string>
+    <string name="sleep_shake">摇一摇延长时间</string>
+    <string name="sleep_extension">延长时长</string>
+    <string name="sleep_sensitivity">灵敏度</string>
+    <string name="sleep_low">低</string>
+    <string name="sleep_medium">中</string>
+    <string name="sleep_high">高</string>
+    <string name="sleep_duration_hours">小时</string>
+    <string name="sleep_duration_minutes">分钟</string>
+</resources>

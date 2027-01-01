@@ -59,6 +59,10 @@ internal class PlaybackTransitions(
     private var overlapLength = 0L
     private var preloadFailed = false
     private var volume = 1f
+    private var sleepGain = 1f
+    private var sleepEnd = false
+    private var sleepWake = false
+    private val outputVolume get() = volume * sleepGain
     private var gain = 1f
     private var ramp: Ramp? = null
     private val update = Runnable { tick() }
@@ -86,6 +90,10 @@ internal class PlaybackTransitions(
     val sessionPlayer: Player get() = SessionPlayer(player)
 
     private val listener = object : Player.Listener {
+        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            if (sleepEnd && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) SleepTimer.cancel()
+        }
+
         override fun onTimelineChanged(timeline: Timeline, reason: Int) {
             if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) discardPreload()
         }
@@ -115,7 +123,7 @@ internal class PlaybackTransitions(
                 ) {
                     ramp = null
                     gain = 1f
-                    player.volume = volume
+                    player.volume = outputVolume
                 }
             }
             if (events.containsAny(
@@ -124,13 +132,22 @@ internal class PlaybackTransitions(
                     Player.EVENT_REPEAT_MODE_CHANGED, Player.EVENT_TIMELINE_CHANGED,
                     Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED, Player.EVENT_PLAYBACK_STATE_CHANGED,
                 )
-            ) schedule()
+            ) {
+                if (sleepEnd && player.playbackState == Player.STATE_ENDED) {
+                    player.pause()
+                    SleepTimer.cancel()
+                } else {
+                    SleepTimer.refresh()
+                }
+                schedule()
+            }
         }
     }
 
     init {
         player.configureMusicOutput(settings.pauseDisconnect, settings.pauseOnDuck)
         player.addListener(listener)
+        SleepTimer.attach(player, ::applySleep)
         headphones.enabled = settings.resumeHeadphones
         scope.launch {
             preferences.collect { value ->
@@ -148,9 +165,27 @@ internal class PlaybackTransitions(
                     endOverlap()
                 }
                 if (!value.smoothPause && ramp != null) setPlaying(ramp?.playing == true)
-                if (previous != value) schedule()
+                if (previous != value) {
+                    SleepTimer.refresh()
+                    schedule()
+                }
             }
         }
+    }
+
+    private fun applySleep(level: Float, stopAtEnd: Boolean) {
+        if (sleepWake != SleepTimer.active) {
+            sleepWake = SleepTimer.active
+            player.setWakeMode(if (sleepWake) C.WAKE_MODE_LOCAL else C.WAKE_MODE_NONE)
+        }
+        if (sleepGain == level && sleepEnd == stopAtEnd) return
+        sleepGain = level
+        if (sleepEnd != stopAtEnd) {
+            sleepEnd = stopAtEnd
+            player.setPauseAtEndOfMediaItems(stopAtEnd)
+            if (stopAtEnd) discardPreload()
+        }
+        schedule()
     }
 
     private fun setPlaying(playing: Boolean) {
@@ -159,7 +194,7 @@ internal class PlaybackTransitions(
             ramp = null
             gain = 1f
             player.playWhenReady = playing
-            if (outgoing == null) player.volume = volume
+            if (outgoing == null) player.volume = outputVolume
             return
         }
         if (playing == (ramp?.playing ?: player.playWhenReady)) return
@@ -197,16 +232,16 @@ internal class PlaybackTransitions(
         if (previous != null) {
             val fraction = (now - overlapStart).toFloat() / overlapLength
             if (fraction < 1f && previous.isPlaying && player.isPlaying) {
-                previous.volume = volume * gain * fadeGain(1f - fraction)
-                player.volume = volume * gain * fadeGain(fraction)
+                previous.volume = outputVolume * gain * fadeGain(1f - fraction)
+                player.volume = outputVolume * gain * fadeGain(fraction)
                 schedule(16L)
                 return
             }
             endOverlap()
         }
-        player.volume = volume * gain
+        player.volume = outputVolume * gain
         if (ramp != null) schedule(16L)
-        else if (settings.crossfade && player.isPlaying && !preloadFailed) checkTransition()
+        else if (!sleepEnd && settings.crossfade && player.isPlaying && !preloadFailed) checkTransition()
     }
 
     private fun checkTransition() {
@@ -262,10 +297,12 @@ internal class PlaybackTransitions(
         outgoing = active
         incoming = null
         active = next
+        sleepWake = false
         active.visualizer.publishing = true
         player.configureMusicOutput(settings.pauseDisconnect, settings.pauseOnDuck)
         player.play()
         player.addListener(listener)
+        SleepTimer.attach(player, ::applySleep)
         switchPlayer(sessionPlayer)
         overlapStart = SystemClock.elapsedRealtime()
         overlapLength = remaining
@@ -282,11 +319,12 @@ internal class PlaybackTransitions(
         val previous = outgoing ?: return
         outgoing = null
         previous.player.volume = 0f
-        player.volume = volume * gain
+        player.volume = outputVolume * gain
         previous.release()
     }
 
     fun release() {
+        SleepTimer.detach()
         scope.cancel()
         headphones.enabled = false
         handler.removeCallbacks(update)

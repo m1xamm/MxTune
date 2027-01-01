@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Insomningstimer</string>
+    <string name="sleep_track">Till låtens slut</string>
+    <string name="sleep_playlist">Till spellistans slut</string>
+    <string name="sleep_start">Starta</string>
+    <string name="sleep_cancel">Avbryt timer</string>
+    <string name="sleep_advanced">Avancerade inställningar</string>
+    <string name="sleep_finishing">Låten spelas klart</string>
+    <string name="sleep_clock">Stoppa kl.</string>
+    <string name="sleep_fade">Uttoning</string>
+    <string name="sleep_pause">Pausa timern med musiken</string>
+    <string name="sleep_finish">Spela klart aktuell låt</string>
+    <string name="sleep_show">Visa nedräkning i spelaren</string>
+    <string name="sleep_remember">Kom ihåg inställningar</string>
+    <string name="sleep_shake">Skaka för att förlänga</string>
+    <string name="sleep_extension">Förläng med</string>
+    <string name="sleep_sensitivity">Känslighet</string>
+    <string name="sleep_low">Låg</string>
+    <string name="sleep_medium">Medel</string>
+    <string name="sleep_high">Hög</string>
+    <string name="sleep_duration_hours">Timmar</string>
+    <string name="sleep_duration_minutes">Minuter</string>
+</resources>

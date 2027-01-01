@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Timer tidur</string>
+    <string name="sleep_track">Akhir lagu</string>
+    <string name="sleep_playlist">Akhir playlist</string>
+    <string name="sleep_start">Mulai</string>
+    <string name="sleep_cancel">Batalkan timer</string>
+    <string name="sleep_advanced">Setelan lanjutan</string>
+    <string name="sleep_finishing">Menyelesaikan lagu</string>
+    <string name="sleep_clock">Berhenti pukul</string>
+    <string name="sleep_fade">Suara memudar</string>
+    <string name="sleep_pause">Jeda timer saat musik dijeda</string>
+    <string name="sleep_finish">Selesaikan lagu saat ini</string>
+    <string name="sleep_show">Tampilkan hitung mundur di pemutar</string>
+    <string name="sleep_remember">Ingat setelan</string>
+    <string name="sleep_shake">Goyangkan untuk menambah waktu</string>
+    <string name="sleep_extension">Tambah waktu</string>
+    <string name="sleep_sensitivity">Sensitivitas</string>
+    <string name="sleep_low">Rendah</string>
+    <string name="sleep_medium">Sedang</string>
+    <string name="sleep_high">Tinggi</string>
+    <string name="sleep_duration_hours">Jam</string>
+    <string name="sleep_duration_minutes">Menit</string>
+</resources>

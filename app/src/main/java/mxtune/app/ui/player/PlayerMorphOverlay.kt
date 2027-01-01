@@ -1782,8 +1782,9 @@ private fun PlayerSubHeader(
             morphOnPress = true,
             modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp),
         )
+        val showTimer = showMore && mxtune.app.player.SleepTimer.active && mxtune.app.player.SleepTimer.settings.showCountdown
         Column(
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp),
+            modifier = Modifier.align(Alignment.Center).padding(start = 56.dp, end = if (showTimer) 144.dp else 56.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -1806,6 +1807,7 @@ private fun PlayerSubHeader(
             }
         }
         if (showMore) {
+            if (showTimer) SleepCountdown(Modifier.align(Alignment.CenterEnd).padding(end = 56.dp))
             val density = LocalDensity.current
             val visibleInset = with(density) { 4.dp.toPx() }
             MxIconButton(

@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Wyłącznik czasowy</string>
+    <string name="sleep_track">Do końca utworu</string>
+    <string name="sleep_playlist">Do końca playlisty</string>
+    <string name="sleep_start">Uruchom</string>
+    <string name="sleep_cancel">Anuluj minutnik</string>
+    <string name="sleep_advanced">Ustawienia zaawansowane</string>
+    <string name="sleep_finishing">Dogrywanie utworu</string>
+    <string name="sleep_clock">Zatrzymaj o</string>
+    <string name="sleep_fade">Wyciszanie</string>
+    <string name="sleep_pause">Wstrzymaj minutnik razem z muzyką</string>
+    <string name="sleep_finish">Dokończ bieżący utwór</string>
+    <string name="sleep_show">Pokaż odliczanie w odtwarzaczu</string>
+    <string name="sleep_remember">Zapamiętaj ustawienia</string>
+    <string name="sleep_shake">Potrząśnij, aby wydłużyć</string>
+    <string name="sleep_extension">Wydłuż o</string>
+    <string name="sleep_sensitivity">Czułość</string>
+    <string name="sleep_low">Niska</string>
+    <string name="sleep_medium">Średnia</string>
+    <string name="sleep_high">Wysoka</string>
+    <string name="sleep_duration_hours">Godziny</string>
+    <string name="sleep_duration_minutes">Minuty</string>
+</resources>

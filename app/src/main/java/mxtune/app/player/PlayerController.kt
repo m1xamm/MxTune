@@ -256,6 +256,7 @@ class PlayerController private constructor(context: Context) : SpeedTarget {
     }
 
     init {
+        SleepTimer.initialize(appContext, this)
         scope.launch {
             var previous = options.value
             options.collect { value ->
@@ -505,13 +506,47 @@ class PlayerController private constructor(context: Context) : SpeedTarget {
         }
 
     private fun appliedRepeatMode(): Int =
-        if (finishingId != null && (queue.size == 1 || repeatMode == Player.REPEAT_MODE_ONE) ||
+        if (SleepTimer.playlist ||
+            finishingId != null && (queue.size == 1 || repeatMode == Player.REPEAT_MODE_ONE) ||
             shuffleEnabled && repeatMode != Player.REPEAT_MODE_ONE
         ) {
             Player.REPEAT_MODE_OFF
         } else {
             repeatMode
         }
+
+    internal fun syncSleepRepeat() {
+        controller?.repeatMode = appliedRepeatMode()
+    }
+
+    internal fun isLastSleepTrack(index: Int?): Boolean =
+        (index ?: currentP) >= currentCycleEndP
+
+    internal fun remainingSleepQueueMs(index: Int?, speed: Float, untilMs: Long? = null): Long {
+        val start = index ?: currentP
+        if (start !in playlistMap.indices || currentCycleEndP !in playlistMap.indices) return 0L
+        val playback = options.value
+        var previous = queue[playlistMap[start]].durationMs
+        if (untilMs != null && (repeatMode == Player.REPEAT_MODE_ONE ||
+                repeatMode == Player.REPEAT_MODE_ALL && queue.size == 1)
+        ) return repeatedTrackEndMs(previous, untilMs)
+        val wrap = untilMs != null && repeatMode == Player.REPEAT_MODE_ALL
+        val count = if (wrap) playlistMap.size else currentCycleEndP - start
+        var total = 0L
+        for (step in 1..count) {
+            val position = (start + step) % playlistMap.size
+            val duration = queue[playlistMap[position]].durationMs.coerceAtLeast(0L)
+            total += duration
+            if (playback.crossfade) {
+                val rate = if (step == 1) speed else 1f
+                val overlap = overlapDurationMs(playback.seconds, previous, rate, duration)
+                if (overlap >= 200L) total -= overlap
+            }
+            if (untilMs != null && total >= untilMs) return total
+            previous = duration
+        }
+        return total
+    }
 
     private fun recordTrack(index: Int) {
         val id = queue.getOrNull(index)?.id ?: return

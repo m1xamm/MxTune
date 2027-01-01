@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Schlaftimer</string>
+    <string name="sleep_track">Bis zum Titelende</string>
+    <string name="sleep_playlist">Bis zum Playlistende</string>
+    <string name="sleep_start">Starten</string>
+    <string name="sleep_cancel">Timer abbrechen</string>
+    <string name="sleep_advanced">Erweiterte Einstellungen</string>
+    <string name="sleep_finishing">Titel läuft zu Ende</string>
+    <string name="sleep_clock">Stoppen um</string>
+    <string name="sleep_fade">Ausblenden</string>
+    <string name="sleep_pause">Timer mit Musik pausieren</string>
+    <string name="sleep_finish">Aktuellen Titel zu Ende spielen</string>
+    <string name="sleep_show">Countdown im Player anzeigen</string>
+    <string name="sleep_remember">Einstellungen merken</string>
+    <string name="sleep_shake">Durch Schütteln verlängern</string>
+    <string name="sleep_extension">Verlängern um</string>
+    <string name="sleep_sensitivity">Empfindlichkeit</string>
+    <string name="sleep_low">Niedrig</string>
+    <string name="sleep_medium">Mittel</string>
+    <string name="sleep_high">Hoch</string>
+    <string name="sleep_duration_hours">Stunden</string>
+    <string name="sleep_duration_minutes">Minuten</string>
+</resources>

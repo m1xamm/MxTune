@@ -1,0 +1,23 @@
+<resources>
+    <string name="sleep_title">Ұйқы таймері</string>
+    <string name="sleep_track">Әннің соңына дейін</string>
+    <string name="sleep_playlist">Ойнату тізімінің соңына дейін</string>
+    <string name="sleep_start">Бастау</string>
+    <string name="sleep_cancel">Таймерден бас тарту</string>
+    <string name="sleep_advanced">Қосымша параметрлер</string>
+    <string name="sleep_finishing">Ән аяқталып жатыр</string>
+    <string name="sleep_clock">Тоқтату уақыты</string>
+    <string name="sleep_fade">Дыбысты біртіндеп азайту</string>
+    <string name="sleep_pause">Музыкамен бірге таймерді кідірту</string>
+    <string name="sleep_finish">Ағымдағы әнді соңына дейін ойнату</string>
+    <string name="sleep_show">Ойнатқышта қалған уақытты көрсету</string>
+    <string name="sleep_remember">Параметрлерді есте сақтау</string>
+    <string name="sleep_shake">Ұзарту үшін шайқау</string>
+    <string name="sleep_extension">Қосымша уақыт</string>
+    <string name="sleep_sensitivity">Сезімталдық</string>
+    <string name="sleep_low">Төмен</string>
+    <string name="sleep_medium">Орташа</string>
+    <string name="sleep_high">Жоғары</string>
+    <string name="sleep_duration_hours">Сағат</string>
+    <string name="sleep_duration_minutes">Минут</string>
+</resources>
