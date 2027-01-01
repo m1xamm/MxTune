@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Όριο καταγραφής — μισό κομμάτι</string>
     <string name="stats_empty_full">Λαμβάνονται υπόψη πλήρη κομμάτια</string>
     <string name="history_database_error">Δεν ήταν δυνατό το άνοιγμα του ιστορικού ακροάσεων</string>
+    <string name="playlist_total_time">Συνολικός χρόνος: %1$s</string>
 </resources>

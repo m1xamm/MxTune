@@ -600,4 +600,5 @@
     <string name="stats_empty_half">Праг бележења — половина нумере</string>
     <string name="stats_empty_full">Рачунају се целе нумере</string>
     <string name="history_database_error">Није могуће отворити историју слушања</string>
+    <string name="playlist_total_time">Укупно време: %1$s</string>
 </resources>

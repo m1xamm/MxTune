@@ -603,4 +603,5 @@
     <string name="stats_empty_half">Prah záznamu — polovica skladby</string>
     <string name="stats_empty_full">Počítajú sa celé skladby</string>
     <string name="history_database_error">Nepodarilo sa otvoriť históriu prehrávaní</string>
+    <string name="playlist_total_time">Celkový čas: %1$s</string>
 </resources>

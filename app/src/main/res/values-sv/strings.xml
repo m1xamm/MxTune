@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Inspelningströskel — halva låten</string>
     <string name="stats_empty_full">Hela låtar räknas</string>
     <string name="history_database_error">Det gick inte att öppna lyssningshistoriken</string>
+    <string name="playlist_total_time">Total tid: %1$s</string>
 </resources>

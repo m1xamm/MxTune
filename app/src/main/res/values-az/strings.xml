@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Qeyd həddi — trekin yarısı</string>
     <string name="stats_empty_full">Tam treklər nəzərə alınır</string>
     <string name="history_database_error">Dinləmə tarixçəsini açmaq alınmadı</string>
+    <string name="playlist_total_time">Ümumi vaxt: %1$s</string>
 </resources>

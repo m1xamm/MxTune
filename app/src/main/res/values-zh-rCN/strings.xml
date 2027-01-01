@@ -594,4 +594,5 @@
     <string name="stats_empty_half">播放过半后计入</string>
     <string name="stats_empty_full">仅统计完整播放</string>
     <string name="history_database_error">无法打开播放历史</string>
+    <string name="playlist_total_time">总时长：%1$s</string>
 </resources>

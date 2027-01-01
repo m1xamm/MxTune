@@ -597,4 +597,5 @@
     <string name="stats_empty_half">ჩაწერის ზღვარი — ტრეკის ნახევარი</string>
     <string name="stats_empty_full">ითვლება სრული ტრეკები</string>
     <string name="history_database_error">მოსმენის ისტორიის გახსნა ვერ მოხერხდა</string>
+    <string name="playlist_total_time">საერთო დრო: %1$s</string>
 </resources>

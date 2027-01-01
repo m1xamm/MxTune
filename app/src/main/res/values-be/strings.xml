@@ -603,4 +603,5 @@
     <string name="stats_empty_half">Парог запісу — палова трэка</string>
     <string name="stats_empty_full">Улічваюцца поўныя трэкі</string>
     <string name="history_database_error">Не ўдалося адкрыць гісторыю праслухоўванняў</string>
+    <string name="playlist_total_time">Агульны час: %1$s</string>
 </resources>

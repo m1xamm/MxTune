@@ -594,4 +594,5 @@
     <string name="stats_empty_half">Ambang pencatatan — setengah lagu</string>
     <string name="stats_empty_full">Hanya pemutaran penuh yang dihitung</string>
     <string name="history_database_error">Gagal membuka riwayat pemutaran</string>
+    <string name="playlist_total_time">Total waktu: %1$s</string>
 </resources>

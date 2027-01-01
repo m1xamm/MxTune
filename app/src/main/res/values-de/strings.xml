@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Aufzeichnungsschwelle — halber Titel</string>
     <string name="stats_empty_full">Nur vollständige Titel werden gezählt</string>
     <string name="history_database_error">Wiedergabeverlauf konnte nicht geöffnet werden</string>
+    <string name="playlist_total_time">Gesamtzeit: %1$s</string>
 </resources>

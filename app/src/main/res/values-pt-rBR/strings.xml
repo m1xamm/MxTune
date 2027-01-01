@@ -600,4 +600,5 @@
     <string name="stats_empty_half">A reprodução conta após metade da faixa</string>
     <string name="stats_empty_full">Só faixas completas contam</string>
     <string name="history_database_error">Não foi possível abrir o histórico de reprodução</string>
+    <string name="playlist_total_time">Tempo total: %1$s</string>
 </resources>

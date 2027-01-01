@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Drempel voor vastleggen — de helft van het nummer</string>
     <string name="stats_empty_full">Alleen volledig beluisterde nummers tellen mee</string>
     <string name="history_database_error">Luistergeschiedenis openen mislukt</string>
+    <string name="playlist_total_time">Totale tijd: %1$s</string>
 </resources>

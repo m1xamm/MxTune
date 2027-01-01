@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Գրանցման շեմը՝ երգի կեսը</string>
     <string name="stats_empty_full">Հաշվի են առնվում ամբողջական երգերը</string>
     <string name="history_database_error">Չհաջողվեց բացել ունկնդրումների պատմությունը</string>
+    <string name="playlist_total_time">Ընդհանուր տևողություն: %1$s</string>
 </resources>

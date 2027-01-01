@@ -600,4 +600,5 @@
     <string name="stats_empty_half">Prag de înregistrare — jumătatea piesei</string>
     <string name="stats_empty_full">Se iau în calcul piesele complete</string>
     <string name="history_database_error">Istoricul ascultărilor nu a putut fi deschis</string>
+    <string name="playlist_total_time">Timp total: %1$s</string>
 </resources>

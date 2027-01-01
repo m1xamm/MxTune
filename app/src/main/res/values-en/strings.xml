@@ -626,4 +626,5 @@
     <string name="mini_text">Show text</string>
     <string name="mini_size">Icon size</string>
     <string name="mini_shift">Mini player movement</string>
+    <string name="playlist_total_time">Total time: %1$s</string>
 </resources>

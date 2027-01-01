@@ -600,4 +600,5 @@
     <string name="stats_empty_half">Limite de registo — metade da faixa</string>
     <string name="stats_empty_full">Contam apenas faixas completas</string>
     <string name="history_database_error">Não foi possível abrir o histórico de reproduções</string>
+    <string name="playlist_total_time">Tempo total: %1$s</string>
 </resources>

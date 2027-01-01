@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Праг за запис — половината от песента</string>
     <string name="stats_empty_full">Отчитат се цели песни</string>
     <string name="history_database_error">Историята на слушанията не можа да се отвори</string>
+    <string name="playlist_total_time">Общо време: %1$s</string>
 </resources>

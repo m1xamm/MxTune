@@ -633,4 +633,5 @@
     <string name="mini_text">Показывать текст</string>
     <string name="mini_size">Размер значка</string>
     <string name="mini_shift">Смещение миниплеера</string>
+    <string name="playlist_total_time">Общее время: %1$s</string>
 </resources>

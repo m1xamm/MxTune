@@ -600,4 +600,5 @@
     <string name="stats_empty_half">Soglia di registrazione — metà del brano</string>
     <string name="stats_empty_full">Vengono conteggiati i brani completi</string>
     <string name="history_database_error">Impossibile aprire la cronologia degli ascolti</string>
+    <string name="playlist_total_time">Durata totale: %1$s</string>
 </resources>

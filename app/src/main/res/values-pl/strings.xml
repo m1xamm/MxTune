@@ -603,4 +603,5 @@
     <string name="stats_empty_half">Próg zapisu — połowa utworu</string>
     <string name="stats_empty_full">Uwzględniane są pełne utwory</string>
     <string name="history_database_error">Nie udało się otworzyć historii odsłuchań</string>
+    <string name="playlist_total_time">Łączny czas: %1$s</string>
 </resources>

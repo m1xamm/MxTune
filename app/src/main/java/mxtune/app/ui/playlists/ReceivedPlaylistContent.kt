@@ -160,13 +160,7 @@ internal fun LazyListScope.receivedPlaylistItems(
                         PlaylistLoading()
                     } else {
                         val label = when (status) {
-                            ReceivedPlaylistStatus.Available -> stringResource(
-                                R.string.library_copy_detail,
-                                pluralStringResource(R.plurals.received_playlist_track_count, entry.tracks.size, entry.tracks.size),
-                                remember(entry.tracks) {
-                                    mxtune.app.search.formatDuration(entry.tracks.sumOf { it.durationMs.coerceAtLeast(0L) })
-                                },
-                            )
+                            ReceivedPlaylistStatus.Available -> pluralStringResource(R.plurals.received_playlist_track_count, entry.tracks.size, entry.tracks.size)
                             ReceivedPlaylistStatus.Offline -> stringResource(R.string.received_playlist_offline)
                             ReceivedPlaylistStatus.Closed -> stringResource(R.string.received_playlist_closed)
                             ReceivedPlaylistStatus.Loading -> error("handled above")

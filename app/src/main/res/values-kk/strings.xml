@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Жазу шегі — тректің жартысы</string>
     <string name="stats_empty_full">Толық тректер есептеледі</string>
     <string name="history_database_error">Тыңдалым тарихын ашу мүмкін болмады</string>
+    <string name="playlist_total_time">Жалпы уақыт: %1$s</string>
 </resources>

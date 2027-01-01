@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Kayıt eşiği — parçanın yarısı</string>
     <string name="stats_empty_full">Yalnızca tam parçalar sayılır</string>
     <string name="history_database_error">Dinleme geçmişi açılamadı</string>
+    <string name="playlist_total_time">Toplam süre: %1$s</string>
 </resources>

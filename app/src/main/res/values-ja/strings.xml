@@ -594,4 +594,5 @@
     <string name="stats_empty_half">記録条件: 曲の半分</string>
     <string name="stats_empty_full">最後まで再生した曲が対象です</string>
     <string name="history_database_error">再生履歴を開けませんでした</string>
+    <string name="playlist_total_time">合計時間：%1$s</string>
 </resources>

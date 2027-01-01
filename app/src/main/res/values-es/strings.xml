@@ -600,4 +600,5 @@
     <string name="stats_empty_half">Umbral de escucha: mitad de la pista</string>
     <string name="stats_empty_full">Se cuentan las pistas completas</string>
     <string name="history_database_error">No se pudo abrir el historial de reproducciones</string>
+    <string name="playlist_total_time">Tiempo total: %1$s</string>
 </resources>

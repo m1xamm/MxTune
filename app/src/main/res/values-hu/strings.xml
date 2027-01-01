@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Rögzítési küszöb — a szám fele</string>
     <string name="stats_empty_full">A teljes számok számítanak</string>
     <string name="history_database_error">Nem sikerült megnyitni a hallgatási előzményeket</string>
+    <string name="playlist_total_time">Teljes idő: %1$s</string>
 </resources>

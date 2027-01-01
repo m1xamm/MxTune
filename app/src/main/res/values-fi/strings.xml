@@ -597,4 +597,5 @@
     <string name="stats_empty_half">Tallennusraja — puolet kappaleesta</string>
     <string name="stats_empty_full">Vain kokonaiset kappaleet lasketaan</string>
     <string name="history_database_error">Kuunteluhistorian avaaminen epäonnistui</string>
+    <string name="playlist_total_time">Kokonaisaika: %1$s</string>
 </resources>

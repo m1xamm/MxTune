@@ -597,4 +597,5 @@
     <string name="stats_empty_half">दर्ज करने की सीमा — आधा ट्रैक</string>
     <string name="stats_empty_full">पूरे ट्रैक दर्ज होते हैं</string>
     <string name="history_database_error">सुनने का इतिहास खोला नहीं जा सका</string>
+    <string name="playlist_total_time">कुल समय: %1$s</string>
 </resources>

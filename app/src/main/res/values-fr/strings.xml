@@ -600,4 +600,5 @@
     <string name="stats_empty_half">Seuil d\'enregistrement — la moitié du titre</string>
     <string name="stats_empty_full">Seuls les titres complets sont comptés</string>
     <string name="history_database_error">Impossible d\'ouvrir l\'historique d\'écoute</string>
+    <string name="playlist_total_time">Durée totale : %1$s</string>
 </resources>

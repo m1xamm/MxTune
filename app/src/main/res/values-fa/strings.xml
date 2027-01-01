@@ -597,4 +597,5 @@
     <string name="stats_empty_half">آستانه ثبت — نصف قطعه</string>
     <string name="stats_empty_full">قطعه‌های کامل در نظر گرفته می‌شوند</string>
     <string name="history_database_error">باز کردن تاریخچه پخش ناموفق بود</string>
+    <string name="playlist_total_time">زمان کل: %1$s</string>
 </resources>

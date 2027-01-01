@@ -609,4 +609,5 @@
     <string name="stats_empty_half">عتبة التسجيل — نصف المقطع</string>
     <string name="stats_empty_full">تُحتسب المقاطع كاملة</string>
     <string name="history_database_error">تعذّر فتح سجل الاستماع</string>
+    <string name="playlist_total_time">الوقت الإجمالي: %1$s</string>
 </resources>

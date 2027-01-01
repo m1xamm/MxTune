@@ -598,4 +598,5 @@
     <string name="stats_empty_half">Yozish chegarasi — trekning yarmi</string>
     <string name="stats_empty_full">Toʻliq ijro etilgan treklar hisobga olinadi</string>
     <string name="history_database_error">Tinglashlar tarixini ochib boʻlmadi</string>
+    <string name="playlist_total_time">Umumiy vaqt: %1$s</string>
 </resources>
