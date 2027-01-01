@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121410">
+  <meta name="description" content="How the MxTune Android app handles local data and uses online services.">
+  <title>Privacy Policy · MxTune</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="policy-body">
+<header class="wrap">
+  <a class="logo" href="./"><img src="mark.svg" alt="">MxTune</a>
+</header>
+<main class="policy wrap">
+  <h1>Privacy Policy</h1>
+  <p>This policy describes how the MxTune Android app handles data. You can play audio already on your device offline. MxTune also connects to external services for the features described below.</p>
+
+  <section>
+    <h2>Local library and app data</h2>
+    <p>MxTune uses Android's media library to find audio files and reads track information such as title, artist, duration and artwork. It stores app settings, playlists, favorites and playback state on your device.</p>
+    <p>Listening history is recorded locally by default. It includes track titles, artists, play start times and time listened. In the history settings, you can stop recording, pause it with Private Mode, limit how long records are kept or delete history.</p>
+    <p>You can export a <code>.mxtune</code> backup to a destination you choose. Depending on your selection, it can include settings, playlists, favorites, track metadata and listening history. Audio files are separate from this export. When restoring music, MxTune can search YouTube, SoundCloud and Bandcamp using the titles and artists of tracks missing from your device, then download matching audio. The app also allows Android to back up eligible app data through the system's backup settings.</p>
+  </section>
+
+  <section>
+    <h2>Android permissions</h2>
+    <ul>
+      <li><strong>Audio and storage.</strong> MxTune requests audio access on Android 13 and later or storage read access on older versions to find local music. On Android 9 and earlier it can also request storage write access for downloads and backup restoration.</li>
+      <li><strong>Network.</strong> The app declares internet access and network state permissions. It monitors connectivity for playlist sharing.</li>
+      <li><strong>Notifications and foreground services.</strong> MxTune uses foreground services for background playback and playlist sharing. It can request notification permission on Android 13 and later for notifications such as playback controls and playlist sharing status.</li>
+      <li><strong>Vibration.</strong> The app uses this permission for haptic feedback.</li>
+      <li><strong>Install unknown apps.</strong> Android may ask you to allow MxTune to open the system installer for an APK downloaded through the in-app updater.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Music search and recommendations</h2>
+    <p>Online search sends your search terms to YouTube, SoundCloud and Bandcamp through NewPipe Extractor, depending on the sources used. MxTune can also request result artwork, track details and audio from the source or its media hosts. Tracks you download are saved on your device.</p>
+    <p>Recommendations can use artist names from your local library and genres from Android's media library. MxTune uses this information to build search queries for the music sources above. It can also use preset queries and request stream information to check whether a result is playable.</p>
+  </section>
+
+  <section>
+    <h2>Lyrics</h2>
+    <p>When the lyrics view is open, MxTune first checks locally saved lyrics and then looks for lyrics embedded in the audio file. If it needs an online lookup, it sends the track title and, when available, the artist and duration to LRCLIB. If that lookup does not find lyrics, it can send the title and artist to lyrics.ovh. Lyrics found by the app are cached on your device.</p>
+  </section>
+
+  <section>
+    <h2>Playlist sharing</h2>
+    <p>When you share a playlist, MxTune creates an invitation link containing the sharing endpoint ID, share ID and the nickname you entered. Anyone who receives the link can pass it on. While the share is active and your device is reachable, people with the link can use MxTune to fetch the playlist name, track titles, artists, durations and available artwork, and stream or download the shared audio.</p>
+    <p>MxTune uses Iroh to connect the devices and its relay infrastructure to help establish the connection. You can revoke the link in MxTune. Files already saved by a recipient remain on their device.</p>
+  </section>
+
+  <section>
+    <h2>Update checks</h2>
+    <p>MxTune checks the GitHub Releases API automatically while the app is open and when you check manually. The request identifies MxTune and the installed app version in its user agent. MxTune compares the release version with your installed version on your device. If you choose to download an update, MxTune saves the APK from GitHub Releases in its cache and uses Android's package installer.</p>
+  </section>
+
+  <section>
+    <h2>Third-party services</h2>
+    <p>The providers named above receive the requests needed for their features and can see connection information such as the IP address used to reach them. Their own policies govern how they handle those requests.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>For questions about this policy, contact the MxTune developer, m1xamm, through the project's <a href="https://github.com/m1xamm/MxTune/issues/new">GitHub issue tracker</a>. Issues are public.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="logo" href="./"><img src="mark.svg" alt="">MxTune</a>
+  <a href="https://github.com/m1xamm/MxTune">Source code</a>
+</footer>
+</body>
+</html>

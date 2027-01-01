@@ -132,6 +132,8 @@ details[open] summary:after { transform: rotate(45deg) }
 details[open],details:hover { background: color-mix(in srgb,var(--panel) 60%,var(--high)) }
 details p { max-width: 82ch; line-height: 1.65; padding: 0 24px 24px; font-weight: 430; color: var(--muted) }
 footer { padding: 0 0 40px; color: var(--muted); font-size: 15px }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: clamp(12px,3vw,24px) }
+footer:has(.footer-links) { gap: 12px }
 html:has(dialog[open]) { overflow: hidden }
 dialog { border: none; color: var(--text); padding: 0; background: none; overflow: visible; max-width: 100vw; max-height: 100dvh }
 dialog::backdrop { background: #070907de; backdrop-filter: blur(16px) }
@@ -262,3 +264,16 @@ footer.wrap { background: var(--panel); border-radius: 32px 32px 0 0; padding: 2
   .panel h2 { font-size: 16px }
   .download .cta { padding-inline: 12px }
 }
+
+.policy { width: min(90%,760px); padding-block: clamp(28px,5vw,64px) }
+.policy-body .logo img { width: 1.6em; height: 1.6em }
+.policy h1 { display: block; margin: 0 0 16px; font-size: clamp(36px,7vw,64px) }
+.policy h2 { font-size: clamp(21px,4vw,28px); line-height: 1.2; margin-bottom: 10px }
+.policy section { margin-top: 2px; padding: clamp(18px,4vw,28px); background: var(--panel); border-radius: 4px }
+.policy section:first-of-type { margin-top: 24px; border-radius: 28px 28px 4px 4px }
+.policy section:last-of-type { border-radius: 4px 4px 28px 28px }
+.policy p,.policy ul { color: var(--muted) }
+.policy p + p,.policy ul { margin: 10px 0 0 }
+.policy ul { padding-inline-start: 22px }
+.policy li + li { margin-top: 6px }
+.policy a { display: inline; color: var(--accent); text-decoration: underline; text-underline-offset: .15em }
