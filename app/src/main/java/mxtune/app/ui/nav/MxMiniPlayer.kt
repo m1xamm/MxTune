@@ -151,6 +151,12 @@ internal fun MxMiniPlayer(
         click = vibrateClick,
     )
     val tapTarget = if (preview) Modifier else Modifier.miniTapTarget(feedback)
+    val insideHint = if (gestures.inside) feedback.hint?.takeUnless { it.opening } else null
+    val contentVisibility by animateFloatAsState(
+        targetValue = if (insideHint == null) 1f else 0f,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "mini-controls-visibility",
+    )
     Box(
         modifier =
             modifier
@@ -200,7 +206,11 @@ internal fun MxMiniPlayer(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(MiniHeight).padding(horizontal = MiniPadding)
-                    .graphicsLayer { alpha = if (gestures.inside && feedback.hint != null) 0f else 1f },
+                    .graphicsLayer {
+                        alpha = contentVisibility
+                        scaleX = 0.9f + 0.1f * contentVisibility
+                        scaleY = scaleX
+                    },
                 horizontalArrangement = Arrangement.spacedBy(MiniGap),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -254,9 +264,7 @@ internal fun MxMiniPlayer(
                 }
             }
             if (gestures.inside) {
-                feedback.hint?.takeUnless { it.opening }?.let { hint ->
-                    MiniGestureHint(hint, gestures, isPlaying, favorite, expanded && gestures.text)
-                }
+                MiniGestureHint(insideHint, gestures, isPlaying, favorite, expanded && gestures.text)
             }
         }
     }
