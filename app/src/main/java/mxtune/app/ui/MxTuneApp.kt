@@ -32,11 +32,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Snackbar
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableLongStateOf
+import mxtune.app.ui.nav.MiniUndoDuration
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -274,6 +271,7 @@ internal fun MxTuneApp(
     var miniGestures by remember { mutableStateOf(MiniGestures.load(miniPrefs)) }
     val miniFeedback = remember { MiniGestureFeedback() }
     var hiddenTrack by remember { mutableStateOf<Long?>(null) }
+    var undoUntil by remember { mutableLongStateOf(0L) }
     var resumeTrack by remember { mutableStateOf(false) }
     var showIdleMini by remember { mutableStateOf(false) }
     var overlayPreviewMode by remember { mutableStateOf(false) }
@@ -585,7 +583,7 @@ internal fun MxTuneApp(
     }
     LaunchedEffect(hiddenTrack, previewPlayer.miniHidden) {
         if (hiddenTrack != null || previewPlayer.miniHidden) {
-            delay(5000)
+            delay((undoUntil - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
             hiddenTrack = null
             if (previewPlayer.miniHidden) previewPlayer.stop()
         }
@@ -895,7 +893,11 @@ internal fun MxTuneApp(
     val miniFavorite = !previewActive && player.currentTrack?.id in favoriteIds
     val hasMainTrack = player.currentTrack != null
     val mainActive = hasMainTrack && (player.hasLoadedMedia || showIdleMini) && !miniHidden
-    val miniVisible = previewActive || mainActive || (collapseFromHeader && hasMainTrack && !overlayPreviewMode)
+    val pendingUndo = hiddenTrack != null || previewPlayer.miniHidden
+    val miniVisible = pendingUndo || previewActive || mainActive || (collapseFromHeader && hasMainTrack && !overlayPreviewMode)
+    LaunchedEffect(miniVisible, pendingUndo) {
+        if (miniVisible && !pendingUndo) undoUntil = 0L
+    }
     val navInsets = WindowInsets.navigationBars
     val layoutDirection = LocalLayoutDirection.current
     val horizontalInset = navInsets.getLeft(density, layoutDirection) + navInsets.getRight(density, layoutDirection)
@@ -1023,7 +1025,18 @@ internal fun MxTuneApp(
             onPlayPause = {
                 if (isPreview) previewPlayer.toggle() else player.toggle()
             },
+            undoUntil = if (pendingUndo || !miniVisible) undoUntil else 0L,
+            onUndo = {
+                if (previewPlayer.miniHidden) {
+                    previewPlayer.restoreMini()
+                } else if (hiddenTrack != null && hiddenTrack == player.currentTrack?.id) {
+                    miniHidden = false
+                    hiddenTrack = null
+                    if (resumeTrack && !player.isPlaying) player.toggle()
+                }
+            },
             onClose = {
+                undoUntil = android.os.SystemClock.elapsedRealtime() + MiniUndoDuration
                 if (isPreview) {
                     previewPlayer.hideMini()
                 } else {
@@ -1501,30 +1514,8 @@ internal fun MxTuneApp(
             FloatingMiniHint(
                 miniFeedback, miniGestures, miniBounds, navHazeState,
                 if (previewActive) previewPlayer.isPlaying else player.isPlaying,
-                miniFavorite, effectiveMiniPosition == MiniPlayerPosition.Above,
+                miniFavorite,
             )
-            if ((hiddenTrack != null || previewPlayer.miniHidden) && !overlayVisible && !miniOpeningDrag) {
-                Snackbar(
-                    modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = (navbarLayout.options.heightDp + navbarLayout.options.bottomDp + 12).dp +
-                            if (miniVisible && effectiveMiniPosition == MiniPlayerPosition.Above) ExpandedMiniPlayerBottomSpace else 0.dp),
-                    shape = RoundedCornerShape(24.dp),
-                    action = {
-                        TextButton(onClick = {
-                            if (previewPlayer.miniHidden) {
-                                previewPlayer.restoreMini()
-                            } else if (hiddenTrack != null && hiddenTrack == player.currentTrack?.id) {
-                                miniHidden = false
-                                hiddenTrack = null
-                                if (resumeTrack && !player.isPlaying) player.toggle()
-                            }
-                        }) {
-                            Text(stringResource(R.string.queue_undo), color = MaterialTheme.colorScheme.inversePrimary)
-                        }
-                    },
-                ) { Text(stringResource(R.string.mini_hidden)) }
-            }
             if (settingsOnPlayer) {
                 PlayerTouchBlocker {
                     PushPopLayers(

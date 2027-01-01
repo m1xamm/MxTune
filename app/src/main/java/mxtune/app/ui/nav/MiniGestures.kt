@@ -21,8 +21,8 @@ internal enum class MiniGesture(
     val default: MiniBinding,
     val range: IntRange = 16..96,
 ) {
-    Left(R.string.mini_left, MiniBinding(MiniAction.Next, 32)),
-    Right(R.string.mini_right, MiniBinding(MiniAction.Previous, 32)),
+    Left(R.string.mini_left, MiniBinding(MiniAction.Previous, 32)),
+    Right(R.string.mini_right, MiniBinding(MiniAction.Next, 32)),
     Up(R.string.mini_up, MiniBinding(MiniAction.Open, 32)),
     Down(R.string.mini_down, MiniBinding(MiniAction.Hide, 32)),
     DoubleTap(R.string.mini_double, MiniBinding(MiniAction.Off, 250), 150..400),
@@ -68,7 +68,7 @@ internal data class MiniGestures(
         copy(bindings = bindings + (gesture to binding.copy(threshold = binding.threshold.coerceIn(gesture.range))))
 
     fun save(prefs: SharedPreferences) {
-        val edit = prefs.edit()
+        val edit = prefs.edit().putBoolean("mini_swipe_defaults_v2", true)
         for ((gesture, binding) in bindings) {
             edit.putString("mini_action_${gesture.name}", binding.action.name)
             edit.putInt("mini_threshold_${gesture.name}", binding.threshold)
@@ -83,7 +83,7 @@ internal data class MiniGestures(
         fun load(prefs: SharedPreferences): MiniGestures {
             val defaults = MiniGestures()
             val color = prefs.getString("mini_color", null)
-            return MiniGestures(
+            val settings = MiniGestures(
                 bindings = MiniGesture.entries.associateWith { gesture ->
                     val name = prefs.getString("mini_action_${gesture.name}", null)
                     MiniBinding(
@@ -99,7 +99,17 @@ internal data class MiniGestures(
                 size = prefs.getInt("mini_size", defaults.size).coerceIn(18, 32),
                 shift = prefs.getInt("mini_shift", defaults.shift).coerceIn(0, 24),
             )
+            if (prefs.getBoolean("mini_swipe_defaults_v2", false)) return settings
+            return settings.migrateSwipeDefaults().also { it.save(prefs) }
         }
+    }
+
+    fun migrateSwipeDefaults(): MiniGestures {
+        val left = this[MiniGesture.Left]
+        val right = this[MiniGesture.Right]
+        if (left.action != MiniAction.Next || right.action != MiniAction.Previous) return this
+        return bind(MiniGesture.Left, left.copy(action = MiniAction.Previous))
+            .bind(MiniGesture.Right, right.copy(action = MiniAction.Next))
     }
 }
 

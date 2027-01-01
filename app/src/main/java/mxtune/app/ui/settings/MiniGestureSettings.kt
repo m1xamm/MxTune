@@ -216,7 +216,7 @@ private fun GesturePreview(settings: MiniGestures, track: Track?, appearance: Na
     var result by remember { mutableStateOf<Job?>(null) }
     fun showAction(action: MiniAction) {
         result?.cancel()
-        val hint = MiniHint(action, 1f)
+        val hint = MiniHint(action, 1f, feedback.lastSwipe)
         feedback.hint = hint
         result = scope.launch {
             delay(650)
@@ -244,7 +244,7 @@ private fun GesturePreview(settings: MiniGestures, track: Track?, appearance: Na
                 art = { TrackArtwork(track, Modifier.fillMaxSize(), iconSize = 12.dp) },
                 onBounds = { bounds = it },
                 onCoverBounds = {},
-                onOpen = { showAction(MiniAction.Open) },
+                onOpen = {},
                 onPlayPause = { playing = !playing },
                 onClose = { showAction(MiniAction.Hide) },
                 expanded = expanded,
@@ -260,6 +260,6 @@ private fun GesturePreview(settings: MiniGestures, track: Track?, appearance: Na
                 modifier = if (expanded) Modifier.fillMaxWidth() else Modifier,
             )
         }
-        FloatingMiniHint(feedback, settings, bounds?.translate(-origin), haze, playing, favorite, expanded)
+        FloatingMiniHint(feedback, settings, bounds?.translate(-origin), haze, playing, favorite)
     }
 }

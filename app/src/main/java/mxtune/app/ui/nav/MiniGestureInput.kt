@@ -22,11 +22,17 @@ import kotlinx.coroutines.launch
 internal data class MiniHint(
     val action: MiniAction,
     val fraction: Float,
-    val opening: Boolean = false,
+    val swipe: MiniGesture? = null,
 )
 
 internal class MiniGestureFeedback {
-    var hint by mutableStateOf<MiniHint?>(null)
+    private var shown by mutableStateOf<MiniHint?>(null)
+    var hint: MiniHint?
+        get() = shown
+        set(value) {
+            shown = value?.takeUnless { it.action == MiniAction.Open }
+        }
+    var lastSwipe: MiniGesture? = null
     var offset by mutableStateOf(Offset.Zero)
     var tapTime = -1L
 }
@@ -66,6 +72,7 @@ internal fun Modifier.miniInput(
                 val second = hasDouble && single?.isActive == true && down.uptimeMillis - lastUp in 0..double.threshold.toLong()
                 single?.cancel()
                 settle?.cancel()
+                feedback.lastSwipe = null
                 feedback.hint = null
                 feedback.offset = Offset.Zero
                 val canHold = tapTarget && !second && available(hold.action)
@@ -109,6 +116,7 @@ internal fun Modifier.miniInput(
                                 break
                             }
                             direction = MiniGesture.direction(delta.x, delta.y)
+                            feedback.lastSwipe = direction
                             feedback.hint = null
                         }
                         val swipe = direction
@@ -125,7 +133,7 @@ internal fun Modifier.miniInput(
                                 val shift = progress * settings.shift * density
                                 feedback.offset = Offset(swipe.distance(shift, 0f), swipe.distance(0f, shift))
                             }
-                            feedback.hint = MiniHint(binding.action, progress, opening)
+                            feedback.hint = MiniHint(binding.action, progress, swipe)
                             if (!armed && progress >= 1f && settings.vibrate) tick()
                             armed = progress >= 1f
                             reached = reached || armed

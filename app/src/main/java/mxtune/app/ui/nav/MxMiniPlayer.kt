@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,6 +60,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
@@ -77,6 +80,7 @@ import kotlin.math.exp
 import kotlin.math.sin
 
 internal val MiniHeight = 56.dp
+internal const val MiniUndoDuration = 5000L
 internal val MiniExpandedHeight = 64.dp
 private val MiniTouchHeight = 48.dp
 private val MiniPadding = 8.dp
@@ -119,6 +123,8 @@ internal fun MxMiniPlayer(
     gestureTarget: Any? = null,
     favorite: Boolean = false,
     onFavorite: (() -> Unit)? = null,
+    undoUntil: Long = 0L,
+    onUndo: () -> Unit = {},
 ) {
     val openLabel = stringResource(R.string.mini_open)
     val hideLabel = stringResource(R.string.mini_hide)
@@ -137,13 +143,15 @@ internal fun MxMiniPlayer(
         MiniAction.Favorite to onFavorite,
     )
     val currentActions by rememberUpdatedState(actions)
+    val undoing = undoUntil > 0L
+    val currentUndoing by rememberUpdatedState(undoing)
     val swipe = if (preview) Modifier else Modifier.miniInput(
         settings = gestures,
         feedback = feedback,
         returnSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         target = gestureTarget,
         canOpenDrag = onOpenDrag != null,
-        available = { currentActions[it] != null },
+        available = { !currentUndoing && currentActions[it] != null },
         perform = { currentActions[it]?.invoke() },
         openDrag = { currentOpenDrag?.invoke(it) },
         endOpen = { currentEndOpen(it) },
@@ -151,9 +159,9 @@ internal fun MxMiniPlayer(
         click = vibrateClick,
     )
     val tapTarget = if (preview) Modifier else Modifier.miniTapTarget(feedback)
-    val insideHint = if (gestures.inside) feedback.hint?.takeUnless { it.opening } else null
+    val insideHint = if (gestures.inside) feedback.hint else null
     val contentVisibility by animateFloatAsState(
-        targetValue = if (insideHint == null) 1f else 0f,
+        targetValue = if (insideHint == null && !undoing) 1f else 0f,
         animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "mini-controls-visibility",
     )
@@ -180,7 +188,7 @@ internal fun MxMiniPlayer(
                         }
                     }
                     .then(if (glassShape == null) Modifier else Modifier.navbarGlass(hazeState, appearance, glassShape))
-                    .then(if (preview) Modifier else Modifier.semantics {
+                    .then(if (preview || undoing) Modifier else Modifier.semantics {
                         customActions = buildList {
                             if (!expanded) {
                                 onPrevious?.let { previous ->
@@ -204,8 +212,9 @@ internal fun MxMiniPlayer(
                     }),
             contentAlignment = Alignment.Center,
         ) {
-            Row(
+            if (!undoing || contentVisibility > 0f) Row(
                 modifier = Modifier.fillMaxWidth().height(MiniHeight).padding(horizontal = MiniPadding)
+                    .then(if (undoing) Modifier.clearAndSetSemantics {} else Modifier)
                     .graphicsLayer {
                         alpha = contentVisibility
                         scaleX = 0.9f + 0.1f * contentVisibility
@@ -266,7 +275,48 @@ internal fun MxMiniPlayer(
             if (gestures.inside) {
                 MiniGestureHint(insideHint, gestures, isPlaying, favorite, expanded && gestures.text)
             }
+            AnimatedVisibility(
+                visible = undoing,
+                enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                    androidx.compose.animation.scaleIn(MaterialTheme.motionScheme.fastSpatialSpec(), initialScale = 0.82f),
+                exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+            ) {
+                MiniUndo(undoUntil, expanded, onUndo)
+            }
         }
+    }
+}
+
+@Composable
+private fun MiniUndo(until: Long, expanded: Boolean, onUndo: () -> Unit) {
+    val label = stringResource(R.string.queue_undo)
+    val interaction = remember { MutableInteractionSource() }
+    val remaining = remember { mutableFloatStateOf(1f) }
+    LaunchedEffect(until) {
+        if (until == 0L) return@LaunchedEffect
+        do {
+            remaining.floatValue = ((until - android.os.SystemClock.elapsedRealtime()) / MiniUndoDuration.toFloat()).coerceIn(0f, 1f)
+            withFrameNanos { }
+        } while (remaining.floatValue > 0f)
+    }
+    Row(
+        Modifier.fillMaxSize().clip(CircleShape)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, enabled = until != 0L, onClick = onUndo),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(MiniRingSize), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(
+                progress = { remaining.floatValue },
+                modifier = Modifier.fillMaxSize().clearAndSetSemantics {},
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                strokeWidth = 4.dp,
+            )
+            Icon(painterResource(R.drawable.ic_undo), if (expanded) null else label,
+                Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
+        }
+        if (expanded) Text(label, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge)
     }
 }
 

@@ -8,13 +8,33 @@ import org.junit.Test
 class MiniGesturesTest {
     private val settings = MiniGestures()
 
-    @Test fun defaultsKeepExistingSwipesAndImmediateSingleTap() {
-        assertEquals(MiniAction.Next, settings[MiniGesture.Left].action)
-        assertEquals(MiniAction.Previous, settings[MiniGesture.Right].action)
+    @Test fun forwardSwipeGoesRightAndSingleTapStaysImmediate() {
+        assertEquals(MiniAction.Next, settings[MiniGesture.direction(32f, 0f)].action)
+        assertEquals(MiniAction.Previous, settings[MiniGesture.direction(-32f, 0f)].action)
         assertEquals(MiniAction.Open, settings[MiniGesture.Up].action)
         assertEquals(MiniAction.Hide, settings[MiniGesture.Down].action)
         assertEquals(MiniAction.Off, settings[MiniGesture.DoubleTap].action)
         assertEquals(MiniAction.Off, settings[MiniGesture.Hold].action)
+    }
+
+    @Test fun migratingOldPairKeepsThresholdsAndCustomActions() {
+        val old = settings.bind(MiniGesture.Left, MiniBinding(MiniAction.Next, 58))
+            .bind(MiniGesture.Right, MiniBinding(MiniAction.Previous, 22))
+        val migrated = old.migrateSwipeDefaults()
+        assertEquals(MiniBinding(MiniAction.Previous, 58), migrated[MiniGesture.Left])
+        assertEquals(MiniBinding(MiniAction.Next, 22), migrated[MiniGesture.Right])
+        val custom = old.bind(MiniGesture.Right, MiniBinding(MiniAction.PlayPause, 29))
+        assertEquals(custom, custom.migrateSwipeDefaults())
+    }
+
+    @Test fun openActionHasNoHintRegardlessOfGesture() {
+        val feedback = MiniGestureFeedback()
+        for (gesture in MiniGesture.entries) {
+            feedback.hint = MiniHint(MiniAction.Next, 0.5f, gesture)
+            assertEquals(gesture, feedback.hint?.swipe)
+            feedback.hint = MiniHint(MiniAction.Open, 1f, gesture)
+            assertEquals(null, feedback.hint)
+        }
     }
 
     @Test fun reverseDragCannotTriggerOppositeDirection() {
@@ -33,7 +53,7 @@ class MiniGesturesTest {
     }
 
     @Test fun fastSwipeNeedsSpeedAndDistanceAndCanBeDisabled() {
-        val next = settings[MiniGesture.Left]
+        val next = settings[MiniGesture.Right]
         assertTrue(next.triggers(14f, 650f, true, false))
         assertFalse(next.triggers(14f, 650f, false, false))
         assertFalse(next.triggers(13f, 750f, true, false))

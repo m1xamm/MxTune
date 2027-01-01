@@ -28,10 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -60,10 +58,9 @@ internal fun FloatingMiniHint(
     haze: HazeState,
     playing: Boolean,
     favorite: Boolean,
-    expanded: Boolean,
 ) {
-    val hint = feedback.hint?.takeIf { bounds != null && (!settings.inside || it.opening) }
-    MiniGestureHint(hint, settings, playing, favorite, settings.text && (!settings.inside || expanded), bounds, haze)
+    val hint = feedback.hint?.takeIf { bounds != null && !settings.inside }
+    MiniGestureHint(hint, settings, playing, favorite, settings.text, bounds, haze)
 }
 
 private fun Modifier.anchorHint(bounds: Rect, inside: Boolean) = layout { measurable, constraints ->
@@ -106,13 +103,16 @@ internal fun MiniGestureHint(
     }
     val anchor = frame.bounds
     val position = if (anchor != null) Modifier.anchorHint(anchor, settings.inside) else Modifier
+    val swipe = frame.hint.swipe
     HintSurface(
         frame, settings, showText, haze,
         position.graphicsLayer {
             alpha = opacity.coerceIn(0f, 1f)
             scaleX = 0.78f + spatial * 0.22f
             scaleY = scaleX
-            if (!settings.inside) translationY = (1f - spatial) * 10.dp.toPx()
+            val travel = (spatial - 1f) * 14.dp.toPx()
+            translationX = swipe?.distance(travel, 0f) ?: 0f
+            translationY = swipe?.distance(0f, travel) ?: if (settings.inside) 0f else -travel
         },
         reveal = { ((spatial - 0.12f) / 0.88f).coerceIn(0f, 1f) },
     )
@@ -136,7 +136,7 @@ private fun HintSurface(
     }
     val ready = hint.fraction >= 1f
     val effect = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    val confirmation = remember(hint.action) { Animatable(0f) }
+    val confirmation = remember(hint.action, hint.swipe) { Animatable(0f) }
     LaunchedEffect(ready, confirmation) {
         confirmation.animateTo(if (ready) 1f else 0f, effect)
     }
@@ -153,19 +153,29 @@ private fun HintSurface(
     val surface = if (haze != null) colors.surfaceContainerHigh.copy(alpha = 0.72f) else colors.surfaceContainerHigh
     val progress = lerp(colors.surfaceContainerHigh, fill, 0.22f)
     val mask = remember { Path() }
+    val vertical = hint.swipe == MiniGesture.Up || hint.swipe == MiniGesture.Down
+    val fromRight = hint.swipe == MiniGesture.Left
     Box(
         modifier.widthIn(max = 296.dp)
+            .layout { measurable, constraints ->
+                val child = measurable.measure(constraints)
+                val width = if (showText && !vertical && hint.swipe != null) {
+                    measurable.maxIntrinsicWidth(constraints.maxHeight).coerceIn(child.width, constraints.maxWidth)
+                } else child.width
+                layout(width, child.height) {
+                    child.place(if (fromRight) width - child.width else 0, 0)
+                }
+            }
             .clip(CircleShape)
             .then(if (haze == null) Modifier else Modifier.interfaceGlass(haze))
             .drawBehind {
                 drawRect(surface)
-                val width = size.width * hint.fraction
-                val start = if (layoutDirection == LayoutDirection.Ltr) 0f else size.width - width
-                drawRect(progress, Offset(start, 0f), Size(width, size.height))
+                val region = hint.progressBounds(size.width, size.height, layoutDirection)
+                drawRect(progress, region.topLeft, region.size)
             }
             .layout { measurable, constraints ->
                 val child = measurable.measure(constraints)
-                val fraction = if (showText) reveal() else 1f
+                val fraction = if (showText && !vertical) reveal() else 1f
                 val width = child.height + (child.width - child.height) * fraction
                 layout(width.roundToInt().coerceIn(constraints.minWidth, child.width), child.height) {
                     child.placeRelative(-(6.dp.toPx() * (1f - fraction)).roundToInt(), 0)
@@ -186,7 +196,7 @@ private fun HintSurface(
                         val pulse = sin(confirmation.value * Math.PI).toFloat()
                         scaleX = 1f + 0.16f * pulse
                         scaleY = scaleX
-                    }.rotate(if (hint.action == MiniAction.Open) 180f else 0f),
+                    },
                     tint = ink,
                 )
                 if (showText) Text(
@@ -204,14 +214,33 @@ private fun HintSurface(
                 drawRect(fill)
                 drawContent()
             } else {
-                val start = if (layoutDirection == LayoutDirection.Ltr) size.height / 2 else size.width - size.height / 2
+                val right = fromRight || (hint.swipe == null && layoutDirection == LayoutDirection.Rtl)
+                val origin = when (hint.swipe) {
+                    MiniGesture.Down -> Offset(size.width / 2, 0f)
+                    MiniGesture.Up -> Offset(size.width / 2, size.height)
+                    else -> Offset(if (right) size.width - size.height / 2 else size.height / 2, size.height / 2)
+                }
+                val radius = size.width * amount
                 mask.reset()
-                mask.addOval(Rect(Offset(start, size.height / 2), size.width * amount))
+                mask.addOval(if (vertical) {
+                    val height = size.height * amount * 1.16f
+                    Rect(origin.x - radius, origin.y - height, origin.x + radius, origin.y + height)
+                } else Rect(origin, radius))
                 clipPath(mask) {
                     drawRect(fill)
                     this@drawWithContent.drawContent()
                 }
             }
         })
+    }
+}
+
+internal fun MiniHint.progressBounds(width: Float, height: Float, layout: LayoutDirection): Rect {
+    val direction = swipe ?: if (layout == LayoutDirection.Rtl) MiniGesture.Left else MiniGesture.Right
+    return when (direction) {
+        MiniGesture.Left -> Rect(width * (1f - fraction), 0f, width, height)
+        MiniGesture.Up -> Rect(0f, height * (1f - fraction), width, height)
+        MiniGesture.Down -> Rect(0f, 0f, width, height * fraction)
+        else -> Rect(0f, 0f, width * fraction, height)
     }
 }
