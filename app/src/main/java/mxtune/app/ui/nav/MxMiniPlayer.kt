@@ -3,7 +3,7 @@
 package mxtune.app.ui.nav
 
 import mxtune.app.theme.pressTarget
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animate
@@ -419,7 +419,6 @@ private fun MiniPlayButton(
     onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
     val touchWidth by animateDpAsState(
         targetValue = if (expanded) MiniTouchHeight else MiniRingSize,
         animationSpec = if (preview) motionTween(PreviewTrackMotionMillis, easing = FastOutSlowInEasing)
@@ -427,12 +426,6 @@ private fun MiniPlayButton(
         label = "mini-play-width",
     )
     PressHaptics(interactionSource)
-    val pressScale by
-        animateFloatAsState(
-            targetValue = if (pressed) pressTarget(0.86f) else 1f,
-            animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-            label = "mini-play-press",
-        )
     val waveLevel by
         animateFloatAsState(
             targetValue = if (isPlaying) 1f else 0f,
@@ -477,22 +470,13 @@ private fun MiniPlayButton(
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
     val activePath = remember { Path() }
     val trackPath = remember { Path() }
-    val iconAnimation = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    val iconScale = remember { Animatable(1f) }
-    var previousPlaying by remember { mutableStateOf(isPlaying) }
-    LaunchedEffect(isPlaying) {
-        if (isPlaying != previousPlaying) {
-            previousPlaying = isPlaying
-            iconScale.snapTo(0.6f)
-            iconScale.animateTo(1f, iconAnimation)
-        }
-    }
     val playLabel = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play)
     Box(
         modifier =
             Modifier
                 .width(touchWidth)
                 .height(MiniTouchHeight)
+                .semantics { contentDescription = playLabel }
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
@@ -559,21 +543,18 @@ private fun MiniPlayButton(
                     }
                 }
             }
-            Icon(
-                painter =
-                    painterResource(
-                        if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow,
-                    ),
-                contentDescription = playLabel,
-                modifier =
-                    Modifier
-                        .size(MiniPlayIconSize)
-                        .graphicsLayer {
-                            scaleX = pressScale * iconScale.value
-                            scaleY = pressScale * iconScale.value
-                        },
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
+            Crossfade(
+                targetState = isPlaying,
+                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                label = "mini-play-icon",
+            ) { playing ->
+                Icon(
+                    painter = painterResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play_arrow),
+                    contentDescription = null,
+                    modifier = Modifier.size(MiniPlayIconSize),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
         }
     }
 }

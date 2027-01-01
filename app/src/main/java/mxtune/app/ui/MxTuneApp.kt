@@ -139,6 +139,30 @@ import mxtune.app.ui.topbar.MxTopBarAction
 import mxtune.app.ui.topbar.TopBarContent
 
 internal val SheetCorner = 24.dp
+internal val pageMotion get() = motionSpring<Float>(dampingRatio = 0.9f, stiffness = 650f)
+
+@Composable
+internal fun TransitionPage(
+    bar: TopBarContent?,
+    contentModifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Column(Modifier.fillMaxSize()) {
+        if (bar != null) {
+            MxTopBar(
+                title = bar.title,
+                subtitle = bar.subtitle,
+                leftAction = bar.leftAction,
+                rightActions = bar.rightActions,
+            )
+        }
+        val sheet = if (bar == null) Modifier else Modifier
+            .clip(RoundedCornerShape(topStart = SheetCorner, topEnd = SheetCorner))
+            .themedBackground(MaterialTheme.colorScheme.surfaceContainer, GradientArea.Surfaces)
+        Box(Modifier.fillMaxWidth().weight(1f).then(sheet).then(contentModifier)) { content() }
+    }
+}
+
 private val SwoopEasing = CubicBezierEasing(0.85f, 0f, 0.15f, 1f)
 private const val PlayerMorphDurationMs = 560
 
@@ -259,11 +283,10 @@ internal fun MxTuneApp(
     val searchTransition = rememberNavTransition<SearchPage?>(null)
     val playlistsTransition = rememberNavTransition(false)
     val playlistShareTransition = rememberNavTransition<PlaylistSharePage?>(null)
-    val playlistBackPreview = selectedTab == MainTab.Playlists &&
-        (playlistsTransition.active && playlistsTransition.predictiveBack ||
-            playlistShareTransition.active && playlistShareTransition.predictiveBack)
-    var playlistsRootTopBar by remember { mutableStateOf<TopBarContent?>(null) }
-    var playlistsBrowsingTopBar by remember { mutableStateOf<TopBarContent?>(null) }
+    val playlistTransitionActive = selectedTab == MainTab.Playlists &&
+        (playlistsTransition.active || playlistShareTransition.active)
+    val pageTransitionActive = playlistTransitionActive ||
+        (selectedTab == MainTab.Search && searchTransition.active)
     val activePlaylist = player.activePlaylist
     var favoriteIds by remember { mutableStateOf(store.loadFavorites()) }
     var externalPickPlaylist by remember { mutableStateOf<String?>(null) }
@@ -317,8 +340,7 @@ internal fun MxTuneApp(
     val navHazeState = remember { HazeState() }
     val backdropHazeState = remember { HazeState() }
     val overlayHost = remember { OverlayHost() }
-    val spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    val cardSpec = motionSpring<Float>(dampingRatio = 0.9f, stiffness = 650f)
+    val cardSpec = pageMotion
 
     val morph = remember { Animatable(0f) }
     val morphVisible by remember { derivedStateOf { morph.value > 0f } }
@@ -835,29 +857,6 @@ internal fun MxTuneApp(
         } else {
             listOf(settingsAction)
         }
-    val baseBlendFrom: TopBarContent?
-    val baseBlendTo: TopBarContent?
-    val baseBlendProgress: Float
-    val baseBlendEnterFromRight: Boolean
-    if (selectedTab == MainTab.Search && searchTransition.active) {
-        baseBlendFrom = searchSpecOf(searchTransition.from)
-        baseBlendTo = searchSpecOf(searchTransition.to)
-        baseBlendProgress = searchTransition.progress
-        baseBlendEnterFromRight = searchTransition.enterFromRight
-    } else if (selectedTab == MainTab.Playlists && playlistsTransition.active && !playlistBackPreview) {
-        val fromSpec =
-            if (playlistsTransition.from) playlistsBrowsingTopBar else playlistsRootTopBar
-        val toSpec = if (playlistsTransition.to) playlistsBrowsingTopBar else playlistsRootTopBar
-        baseBlendFrom = fromSpec
-        baseBlendTo = toSpec
-        baseBlendProgress = playlistsTransition.progress
-        baseBlendEnterFromRight = playlistsTransition.enterFromRight
-    } else {
-        baseBlendFrom = null
-        baseBlendTo = null
-        baseBlendProgress = 1f
-        baseBlendEnterFromRight = true
-    }
     LaunchedEffect(selectedTab, playerExpanded, searchPage, settingsLayer.current) {
         if (
             selectedTab != MainTab.Search ||
@@ -1008,7 +1007,6 @@ internal fun MxTuneApp(
                 transition = stack,
                 modifier = Modifier.fillMaxSize(),
                 layerBackground = MaterialTheme.colorScheme.surfaceDim,
-                card = true,
                 contentKey = { it },
             ) { page ->
                 val pageSearching = settingsSearching && stack === backSettingsStack && page == stack.current
@@ -1136,23 +1134,18 @@ internal fun MxTuneApp(
                         settingsLayer,
                         Modifier.fillMaxSize(),
                         layerBackground = MaterialTheme.colorScheme.surfaceDim,
-                        card = true,
                         contentKey = { it },
                     ) { showSettings ->
                         if (showSettings) {
                             settingsContent(settingsLayer, settingsStack, SettingsPage.Main)
                         } else {
                             Column(Modifier.fillMaxSize()) {
-                                if (!playlistBackPreview) {
+                                if (!pageTransitionActive) {
                                     MxTopBar(
                                         title = baseTitle,
                                         subtitle = baseSubtitle,
                                         leftAction = baseLeftAction,
                                         rightActions = baseRightActions,
-                                        transitionFrom = baseBlendFrom,
-                                        transitionTo = baseBlendTo,
-                                        transitionProgress = baseBlendProgress,
-                                        transitionEnterFromRight = baseBlendEnterFromRight,
                                         onRightActionBounds = { bounds ->
                                             if (selectedTab == MainTab.Search) searchMenuAnchor = bounds
                                             if (selectedTab == MainTab.Playlists) {
@@ -1169,7 +1162,7 @@ internal fun MxTuneApp(
                                         },
                                     )
                                 }
-                                val sheet = if (playlistBackPreview) Modifier else Modifier
+                                val sheet = if (pageTransitionActive) Modifier else Modifier
                                     .clip(RoundedCornerShape(topStart = SheetCorner, topEnd = SheetCorner))
                                     .themedBackground(MaterialTheme.colorScheme.surfaceContainer, GradientArea.Surfaces)
                                 Box(
@@ -1265,17 +1258,13 @@ internal fun MxTuneApp(
                                                         topBarActionBounds = playlistsActionBounds,
                                                         browsingTransition = playlistsTransition,
                                                         shareTransition = playlistShareTransition,
-                                                        backPreview = playlistBackPreview,
+                                                        transitionActive = playlistTransitionActive,
                                                         active =
                                                             selectedTab == MainTab.Playlists &&
                                                                 !settingsLayer.current &&
                                                                 !overlayVisible,
                                                         rootTitle = stringResource(R.string.nav_playlists),
                                                         updatesAction = updatesAction,
-                                                        onTopBarSpecs = { root, browsing ->
-                                                            playlistsRootTopBar = root
-                                                            playlistsBrowsingTopBar = browsing
-                                                        },
                                                     )
                                                 MainTab.Search ->
                                                     SearchScreen(
@@ -1288,6 +1277,7 @@ internal fun MxTuneApp(
                                                                 !settingsLayer.current,
                                                         previewExpanded = previewExpanded && selectedTab == MainTab.Search,
                                                         transition = searchTransition,
+                                                        topBar = searchSpecOf,
                                                         onExpandPreview = { _, card, art, origin ->
                                                             previewCardBounds = card
                                                             previewArtBounds = art
@@ -1473,7 +1463,6 @@ internal fun MxTuneApp(
                     PushPopLayers(
                         transition = playerSettingsLayer,
                         modifier = Modifier.fillMaxSize(),
-                        card = true,
                         contentKey = { it },
                     ) { showSettings ->
                         if (showSettings) {

@@ -20,11 +20,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -45,7 +44,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
-private const val ParallaxFraction = 0.22f
 private const val ScrimAlpha = 0.32f
 private const val CardShrink = 0.147f
 internal const val BackPreviewShrink = 0.10f
@@ -54,8 +52,6 @@ internal const val CardScrim = 0.62f
 private const val CardExitMillis = 280
 private const val CardExitDelayMs = 60
 private const val BackFadeThreshold = 0.35f
-private val PageCorner = 28.dp
-private val PageBlur = 14.dp
 internal val CardBlur = 16.dp
 private val DefaultDisplayCorner = 28.dp
 private val BackPreviewEasing = CubicBezierEasing(0f, 0f, 0f, 1f)
@@ -306,138 +302,75 @@ fun <T> PushPopLayers(
     transition: NavTransition<T>,
     modifier: Modifier = Modifier,
     layerBackground: Color = Color.Unspecified,
-    card: Boolean = false,
-    backPreviewBlur: Dp = if (card) CardBlur else PageBlur,
     contentKey: ((T) -> Any)? = null,
     content: @Composable (T) -> Unit,
 ) {
     val context = LocalContext.current
     val cardCorner = remember(context) { displayCornerRadius(context) }
-    val pageContent = if (contentKey == null) content else rememberPageContent(contentKey, content)
+    val stateHolder = rememberSaveableStateHolder()
     BoxWithConstraints(modifier.clipToBounds()) {
-        val density = LocalDensity.current
-        val widthPx = with(density) { maxWidth.toPx() }
         val from = transition.from
         val to = transition.to
-        if (from == to) {
-            LayerSurface(layerBackground) { pageContent(to) }
-            return@BoxWithConstraints
-        }
         val p = transition.progress.coerceIn(0f, 1f)
-        val enterFromRight = transition.enterFromRight
-        if (transition.predictiveBack && !transition.incomingOnTop) {
-            val settle = transition.exit
-            val exposure = p * (1f - settle)
-            val offset = backPreviewOffset(
+        val showBackPreview = transition.active && transition.predictiveBack && !transition.incomingOnTop
+        val pushing = transition.active && transition.incomingOnTop
+        val fadingBack = transition.active && !pushing && !showBackPreview
+        val exit = if (showBackPreview) transition.exit else 0f
+        val offset = if (showBackPreview) {
+            val density = LocalDensity.current
+            backPreviewOffset(
                 p,
-                enterFromRight,
+                transition.enterFromRight,
                 transition.backDragY,
-                widthPx,
+                with(density) { maxWidth.toPx() },
                 with(density) { maxHeight.toPx() },
                 density,
             )
-            PageLayer(
-                blur = backPreviewBlur * exposure,
-                dim = ScrimAlpha * exposure,
-                layerBackground = layerBackground,
-            ) { pageContent(to) }
-            PageLayer(
-                offsetX = offset.x,
-                offsetY = offset.y,
-                scale = 1f - BackPreviewShrink * p,
-                alpha = 1f - settle,
-                cornerRadius = cardCorner,
-                allCorners = true,
-                layerBackground = layerBackground,
-            ) { pageContent(from) }
-            return@BoxWithConstraints
+        } else Offset.Zero
+        val pages = when {
+            showBackPreview -> listOf(to, from)
+            pushing -> listOf(from, to)
+            fadingBack && p < BackFadeThreshold -> listOf(from)
+            else -> listOf(to)
         }
-        if (card) {
-            if (transition.incomingOnTop) {
-                PageLayer(
-                    blur = CardBlur * p,
-                    dim = CardScrim * p,
-                    layerBackground = layerBackground,
-                ) {
-                    pageContent(from)
-                }
-                PageLayer(
-                    scale = 1f - CardShrink * (1f - p),
-                    alpha = p,
-                    cornerRadius = cardCorner,
-                    allCorners = true,
-                    layerBackground = layerBackground,
-                ) {
-                    pageContent(to)
-                }
-            } else {
-                LayerSurface(layerBackground) {
-                    if (p < BackFadeThreshold) {
-                        PageLayer(alpha = 1f - p / BackFadeThreshold) { pageContent(from) }
-                    } else {
-                        PageLayer(alpha = (p - BackFadeThreshold) / (1f - BackFadeThreshold)) {
-                            pageContent(to)
+        LayerSurface(if (fadingBack) layerBackground else Color.Unspecified) {
+            for (page in pages) {
+                val pageKey = contentKey?.invoke(page)
+                key(pageKey ?: page) {
+                    val incomingCard = pushing && page == to
+                    val outgoingCard = showBackPreview && page == from
+                    val backExposure = if (showBackPreview && page == to) p * (1f - exit) else 0f
+                    val pushExposure = if (pushing && page == from) p else 0f
+                    val alpha = when {
+                        incomingCard -> p
+                        outgoingCard -> 1f - exit
+                        fadingBack && page == from -> 1f - p / BackFadeThreshold
+                        fadingBack -> (p - BackFadeThreshold) / (1f - BackFadeThreshold)
+                        else -> 1f
+                    }
+                    PageLayer(
+                        offsetX = if (outgoingCard) offset.x else 0f,
+                        offsetY = if (outgoingCard) offset.y else 0f,
+                        scale = when {
+                            incomingCard -> 1f - CardShrink * (1f - p)
+                            outgoingCard -> 1f - BackPreviewShrink * p
+                            else -> 1f
+                        },
+                        alpha = alpha,
+                        dim = CardScrim * pushExposure + ScrimAlpha * backExposure,
+                        blur = CardBlur * (pushExposure + backExposure),
+                        cornerRadius = if (incomingCard || outgoingCard) cardCorner else 0.dp,
+                        layerBackground = if (fadingBack) Color.Unspecified else layerBackground,
+                    ) {
+                        if (pageKey != null) {
+                            stateHolder.SaveableStateProvider(pageKey) { content(page) }
+                        } else {
+                            content(page)
                         }
                     }
                 }
             }
-            return@BoxWithConstraints
         }
-        val direction = if (enterFromRight) 1f else -1f
-        if (transition.incomingOnTop) {
-            PageLayer(
-                offsetX = -direction * widthPx * ParallaxFraction * p,
-                dim = ScrimAlpha * p,
-                blur = PageBlur * p,
-                layerBackground = layerBackground,
-            ) {
-                pageContent(from)
-            }
-            PageLayer(
-                offsetX = direction * widthPx * (1f - p),
-                cornerLeft = direction > 0f,
-                cornerRadius = PageCorner * (1f - p),
-                layerBackground = layerBackground,
-            ) {
-                pageContent(to)
-            }
-        } else {
-            PageLayer(
-                offsetX = direction * widthPx * ParallaxFraction * (1f - p),
-                dim = ScrimAlpha * (1f - p),
-                blur = PageBlur * (1f - p),
-                layerBackground = layerBackground,
-            ) {
-                pageContent(to)
-            }
-            PageLayer(
-                offsetX = -direction * widthPx * p,
-                cornerLeft = -direction > 0f,
-                cornerRadius = PageCorner * p,
-                layerBackground = layerBackground,
-            ) {
-                pageContent(from)
-            }
-        }
-    }
-}
-
-@Composable
-private fun <T> rememberPageContent(
-    contentKey: (T) -> Any,
-    content: @Composable (T) -> Unit,
-): @Composable (T) -> Unit {
-    val stateHolder = rememberSaveableStateHolder()
-    val currentContent by rememberUpdatedState(content)
-    val pages = remember { mutableMapOf<Any, @Composable (T) -> Unit>() }
-    return { page ->
-        val key = contentKey(page)
-        val render = pages.getOrPut(key) {
-            movableContentOf { value: T ->
-                stateHolder.SaveableStateProvider(key) { currentContent(value) }
-            }
-        }
-        render(page)
     }
 }
 
@@ -471,8 +404,6 @@ private fun PageLayer(
     dim: Float = 0f,
     blur: Dp = 0.dp,
     cornerRadius: Dp = 0.dp,
-    cornerLeft: Boolean = false,
-    allCorners: Boolean = false,
     layerBackground: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
@@ -491,20 +422,7 @@ private fun PageLayer(
                         this.alpha = alpha.coerceIn(0f, 1f)
                         if (cornerRadius > 0.05.dp) {
                             val localCorner = (cornerRadius.value / scale.coerceAtLeast(0.01f)).dp
-                            shape =
-                                if (allCorners) {
-                                    RoundedCornerShape(localCorner)
-                                } else if (cornerLeft) {
-                                    RoundedCornerShape(
-                                        topStart = localCorner,
-                                        bottomStart = localCorner,
-                                    )
-                                } else {
-                                    RoundedCornerShape(
-                                        topEnd = localCorner,
-                                        bottomEnd = localCorner,
-                                    )
-                                }
+                            shape = RoundedCornerShape(localCorner)
                             clip = true
                         }
                     }

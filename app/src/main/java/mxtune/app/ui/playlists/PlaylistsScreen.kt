@@ -135,18 +135,17 @@ import mxtune.app.ui.ClusterMorphShape
 import mxtune.app.ui.ClusterPosition
 import mxtune.app.ui.ClusterRow
 import mxtune.app.ui.DialogButtonPosition
-import mxtune.app.ui.CardBlur
+import mxtune.app.ui.pageMotion
 import mxtune.app.ui.LocalOverlayHost
 import mxtune.app.ui.MxDialog
 import mxtune.app.ui.MxDialogButton
 import mxtune.app.ui.NavTransition
 import mxtune.app.ui.PressHaptics
 import mxtune.app.ui.PushPopLayers
-import mxtune.app.ui.SheetCorner
+import mxtune.app.ui.TransitionPage
 import mxtune.app.ui.TrackArtwork
 import mxtune.app.ui.nav.LocalMiniPlayerBottomSpace
 import mxtune.app.ui.rememberClickHaptics
-import mxtune.app.ui.topbar.MxTopBar
 import mxtune.app.ui.topbar.MxTopBarAction
 import mxtune.app.ui.topbar.TopBarContent
 import kotlinx.coroutines.delay
@@ -214,20 +213,6 @@ private sealed interface PlaylistMenuTarget {
 internal data class PlaylistSharePage(val id: String, val name: String)
 
 @Composable
-private fun PlaylistBackFrame(bar: TopBarContent?, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        if (bar != null) {
-            MxTopBar(title = bar.title, leftAction = bar.leftAction, rightActions = bar.rightActions)
-        }
-        val sheet = if (bar == null) Modifier else Modifier
-            .clip(RoundedCornerShape(topStart = SheetCorner, topEnd = SheetCorner))
-            .themedBackground(MaterialTheme.colorScheme.surfaceContainer, GradientArea.Surfaces)
-            .padding(16.dp)
-        Box(Modifier.fillMaxWidth().weight(1f).then(sheet)) { content() }
-    }
-}
-
-@Composable
 private fun PlaylistPages(
     shareTransition: NavTransition<PlaylistSharePage?>,
     browsingTransition: NavTransition<Boolean>,
@@ -244,7 +229,6 @@ private fun PlaylistPages(
         shareTransition,
         modifier,
         layerBackground = background,
-        backPreviewBlur = CardBlur,
         contentKey = { it?.id.orEmpty() },
     ) { page ->
         if (page == null) {
@@ -252,13 +236,13 @@ private fun PlaylistPages(
                 browsingTransition,
                 Modifier.fillMaxSize(),
                 layerBackground = background,
-                backPreviewBlur = CardBlur,
                 contentKey = { it },
             ) { details ->
-                PlaylistBackFrame(if (details) browsingBar else rootBar) { content(details) }
+                val bar = if (details) browsingBar else rootBar
+                TransitionPage(bar, if (bar == null) Modifier else Modifier.padding(16.dp)) { content(details) }
             }
         } else {
-            PlaylistBackFrame(shareBar) {
+            TransitionPage(shareBar, if (shareBar == null) Modifier else Modifier.padding(16.dp)) {
                 PlaylistShareScreen(page, playlists, ListBottomPadding + LocalMiniPlayerBottomSpace.current)
             }
         }
@@ -292,15 +276,14 @@ internal fun PlaylistsScreen(
     topBarActionBounds: Rect? = null,
     browsingTransition: NavTransition<Boolean>,
     shareTransition: NavTransition<PlaylistSharePage?>,
-    backPreview: Boolean,
+    transitionActive: Boolean,
     active: Boolean,
     rootTitle: String,
     updatesAction: MxTopBarAction,
-    onTopBarSpecs: (TopBarContent, TopBarContent?) -> Unit,
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
-    val spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val cardSpec = pageMotion
     val sharingPage = shareTransition.current
     val sharingLayerVisible = sharingPage != null || shareTransition.active
     val scope = rememberCoroutineScope()
@@ -467,7 +450,8 @@ internal fun PlaylistsScreen(
                 target = false,
                 enterFromRight = false,
                 incomingOnTop = false,
-                spec = spatialSpec,
+                spec = cardSpec,
+                cardExit = true,
                 onDone = clearBrowsingFlags,
             )
         } else {
@@ -486,7 +470,7 @@ internal fun PlaylistsScreen(
         openedReceivedId = entry.id
         if (!browsingTransition.current) {
             browsingTransition.navigateTo(
-                target = true, enterFromRight = true, incomingOnTop = true, spec = spatialSpec,
+                target = true, enterFromRight = true, incomingOnTop = true, spec = cardSpec,
             )
         } else if (browsingTransition.active) {
             browsingTransition.snap(true)
@@ -515,7 +499,7 @@ internal fun PlaylistsScreen(
     }
     val shareLabel = stringResource(R.string.playlist_share)
     val closeSharing: () -> Unit = {
-        shareTransition.navigateTo(null, enterFromRight = false, incomingOnTop = false, spec = spatialSpec)
+        shareTransition.navigateTo(null, enterFromRight = false, incomingOnTop = false, spec = cardSpec, cardExit = true)
     }
     val playlistTitle =
         when {
@@ -560,7 +544,7 @@ internal fun PlaylistsScreen(
                     page,
                     enterFromRight = true,
                     incomingOnTop = true,
-                    spec = spatialSpec,
+                    spec = cardSpec,
                 )
             }
         }
@@ -637,7 +621,7 @@ internal fun PlaylistsScreen(
             null
         }
 
-    val shareSpec = sharingPage?.let {
+    val shareSpec = (sharingPage ?: shareTransition.from)?.let {
         TopBarContent(
             title = shareLabel,
             leftAction = MxTopBarAction(R.drawable.ic_close, closeLabel) { closeSharing() },
@@ -667,7 +651,7 @@ internal fun PlaylistsScreen(
                 target = true,
                 enterFromRight = true,
                 incomingOnTop = true,
-                spec = spatialSpec,
+                spec = cardSpec,
             )
         }
     }
@@ -688,31 +672,6 @@ internal fun PlaylistsScreen(
         onTitleChange(currentTitle)
         onTopBarActions(currentLeftAction, currentRightActions)
     }
-    LaunchedEffect(
-        browsing,
-        playlistSelectionMode,
-        trackSelectionMode,
-        picking,
-        favoritesOpen,
-        allTracksOpen,
-        openedPlaylist?.name,
-        sharingPage,
-        currentTitle,
-        selectionCountText,
-        trackSelectionCountText,
-        rootTitle,
-        updatesAction.label,
-        updatesAction.showBadge,
-        addTracksLabel,
-        createLabel,
-        closeLabel,
-        sortLabel,
-        actionsLabel,
-        searchLabel,
-        exitSelectionLabel,
-    ) {
-        onTopBarSpecs(rootSpec, browsingSpec)
-    }
     val canPopBrowsing =
         browsing && !sharingLayerVisible && !searchActive && !playlistSelectionMode && !trackSelectionMode && !picking
     PredictiveBackHandler(enabled = active && sharingPage != null) { events ->
@@ -725,7 +684,7 @@ internal fun PlaylistsScreen(
             committed = false
         }
         if (!shareTransition.isToken(token)) return@PredictiveBackHandler
-        shareTransition.finishBack(token, committed, spatialSpec) {
+        shareTransition.finishBack(token, committed, cardSpec) {
             onTitleChange(playlistTitle)
             onTopBarActions(playlistLeftAction, playlistRightActions)
         }
@@ -741,7 +700,7 @@ internal fun PlaylistsScreen(
             committed = false
         }
         if (!browsingTransition.isToken(token)) return@PredictiveBackHandler
-        browsingTransition.finishBack(token, committed, spatialSpec) {
+        browsingTransition.finishBack(token, committed, cardSpec) {
             clearBrowsingFlags()
             onTitleChange(null)
             onTopBarActions(null, rootRightActions)
@@ -949,7 +908,7 @@ internal fun PlaylistsScreen(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .padding(if (backPreview) 0.dp else 16.dp),
+                    .padding(if (transitionActive) 0.dp else 16.dp),
         ) {
             if (!granted && receivedEntries.isEmpty()) {
                 PermissionRow(onGrant = { launcher.launch(permission) })
@@ -957,9 +916,9 @@ internal fun PlaylistsScreen(
                 PlaylistPages(
                     shareTransition,
                     browsingTransition,
-                    rootSpec.takeIf { backPreview },
-                    browsingSpec.takeIf { backPreview },
-                    shareSpec.takeIf { backPreview },
+                    rootSpec.takeIf { transitionActive },
+                    browsingSpec.takeIf { transitionActive },
+                    shareSpec.takeIf { transitionActive },
                     sortedPlaylists,
                     Modifier.weight(1f).fillMaxWidth(),
                 ) { showBrowsing ->
@@ -1127,7 +1086,7 @@ internal fun PlaylistsScreen(
                                     target = true,
                                     enterFromRight = true,
                                     incomingOnTop = true,
-                                    spec = spatialSpec,
+                                    spec = cardSpec,
                                 )
                             },
                             onFavorites = {
@@ -1140,7 +1099,7 @@ internal fun PlaylistsScreen(
                                     target = true,
                                     enterFromRight = true,
                                     incomingOnTop = true,
-                                    spec = spatialSpec,
+                                    spec = cardSpec,
                                 )
                             },
                             onOpenPlaylist = { name ->
@@ -1152,7 +1111,7 @@ internal fun PlaylistsScreen(
                                     target = true,
                                     enterFromRight = true,
                                     incomingOnTop = true,
-                                    spec = spatialSpec,
+                                    spec = cardSpec,
                                 )
                             },
                             onTogglePlaylist = { name ->

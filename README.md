@@ -15,6 +15,11 @@
 </p>
 
 <p>
+  <picture><img src="assets/download.svg" width="32" height="32" align="center" alt=""></picture>&nbsp; <strong>Track downloads</strong><br>
+  Search for music online and download tracks directly in MxTune for offline listening.
+</p>
+
+<p>
   <picture><img src="assets/sharing.svg" width="32" height="32" align="center" alt=""></picture>&nbsp; <strong>Playlist sharing</strong><br>
   Share a link so friends can stream or download tracks straight from your phone.
 </p>

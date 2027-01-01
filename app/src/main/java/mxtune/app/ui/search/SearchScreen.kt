@@ -80,6 +80,9 @@ import mxtune.app.ui.MxPullRefreshBox
 import mxtune.app.ui.NavTransition
 import mxtune.app.ui.PressHaptics
 import mxtune.app.ui.PushPopLayers
+import mxtune.app.ui.TransitionPage
+import mxtune.app.ui.pageMotion
+import mxtune.app.ui.topbar.TopBarContent
 import mxtune.app.ui.rememberClickHaptics
 
 private val SearchFieldHeight = 40.dp
@@ -99,11 +102,12 @@ fun SearchScreen(
     active: Boolean,
     previewExpanded: Boolean,
     transition: NavTransition<SearchPage?>,
+    topBar: (SearchPage?) -> TopBarContent,
     onExpandPreview: (RemoteTrack, Rect?, Rect?, PreviewOrigin) -> Unit,
     onDownloadReady: ((RemoteTrack) -> Unit) -> Unit = {},
 ) {
     val context = LocalContext.current
-    val spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val cardSpec = pageMotion
     val downloads = controller.downloads
     val downloaded by downloads.downloaded.collectAsState()
     val states by downloads.states.collectAsState()
@@ -155,7 +159,8 @@ fun SearchScreen(
                 target = page,
                 enterFromRight = push,
                 incomingOnTop = push,
-                spec = spatialSpec,
+                spec = cardSpec,
+                cardExit = !push,
             )
         }
     }
@@ -172,7 +177,7 @@ fun SearchScreen(
             committed = false
         }
         if (!transition.isToken(token)) return@PredictiveBackHandler
-        transition.finishBack(token, committed, spatialSpec) {
+        transition.finishBack(token, committed, cardSpec) {
             stopPreview()
             controller.closePage()
         }
@@ -287,42 +292,45 @@ fun SearchScreen(
     PushPopLayers(
         transition,
         Modifier.fillMaxSize(),
-        layerBackground = MaterialTheme.colorScheme.surfaceContainer,
+        layerBackground = if (transition.active) MaterialTheme.colorScheme.surfaceDim else MaterialTheme.colorScheme.surfaceContainer,
+        contentKey = { it?.key.orEmpty() },
     ) { page ->
-        if (page == null) {
-            SearchRootContent(
-                controller = controller,
-                previewKey = previewKey,
-                previewPlaying = previewPlaying,
-                previewLoading = previewLoading,
-                states = states,
-                downloaded = downloaded,
-                tracksListState = tracksListState,
-                artistsListState = artistsListState,
-                albumsListState = albumsListState,
-                onPlay = playTrack,
-                onDownload = startDownload,
-                onOpenPreview = openTrackPlayer,
-                onStopPreview = stopPreview,
-            )
-        } else {
-            val listState =
-                remember(page.key) {
-                    pageListStates.getOrPut(page.key) { LazyListState() }
-                }
-            SearchPageBody(
-                page = page,
-                controller = controller,
-                listState = listState,
-                previewKey = previewKey,
-                previewPlaying = previewPlaying,
-                previewLoading = previewLoading,
-                states = states,
-                downloaded = downloaded,
-                onPlay = playTrack,
-                onDownload = startDownload,
-                onOpenPreview = openTrackPlayer,
-            )
+        TransitionPage(if (transition.active) topBar(page) else null) {
+            if (page == null) {
+                SearchRootContent(
+                    controller = controller,
+                    previewKey = previewKey,
+                    previewPlaying = previewPlaying,
+                    previewLoading = previewLoading,
+                    states = states,
+                    downloaded = downloaded,
+                    tracksListState = tracksListState,
+                    artistsListState = artistsListState,
+                    albumsListState = albumsListState,
+                    onPlay = playTrack,
+                    onDownload = startDownload,
+                    onOpenPreview = openTrackPlayer,
+                    onStopPreview = stopPreview,
+                )
+            } else {
+                val listState =
+                    remember(page.key) {
+                        pageListStates.getOrPut(page.key) { LazyListState() }
+                    }
+                SearchPageBody(
+                    page = page,
+                    controller = controller,
+                    listState = listState,
+                    previewKey = previewKey,
+                    previewPlaying = previewPlaying,
+                    previewLoading = previewLoading,
+                    states = states,
+                    downloaded = downloaded,
+                    onPlay = playTrack,
+                    onDownload = startDownload,
+                    onOpenPreview = openTrackPlayer,
+                )
+            }
         }
     }
 }

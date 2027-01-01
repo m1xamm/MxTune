@@ -48,6 +48,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -172,15 +173,16 @@ internal fun MxBottomNav(
         label = "navbar-floating-width",
     )
     val buttonsEnabled = !preview || previewTabsInteractive
+    var modernDragging by remember { mutableStateOf(false) }
     val startEdgePadding by
         animateDpAsState(
-            targetValue = if (selected == MainTab.Home) 0.dp else BarEndPadding,
+            targetValue = if (selected == MainTab.Home && !modernDragging) 0.dp else BarEndPadding,
             animationSpec = spatialSpring(),
             label = "nav-start-edge",
         )
     val endEdgePadding by
         animateDpAsState(
-            targetValue = if (selected == MainTab.Search) 0.dp else BarEndPadding,
+            targetValue = if (selected == MainTab.Search && !modernDragging) 0.dp else BarEndPadding,
             animationSpec = spatialSpring(),
             label = "nav-end-edge",
         )
@@ -303,6 +305,7 @@ internal fun MxBottomNav(
                                 enabled = interactive,
                                 onSelect = onSelect,
                                 spacing = variantOptions.spacingDp.dp,
+                                onDragFrameChange = { modernDragging = it },
                                 modifier = Modifier.padding(
                                     start = startEdgePadding,
                                     end = endEdgePadding,
@@ -415,26 +418,13 @@ private fun ModernNavbarTabs(
     enabled: Boolean,
     onSelect: (MainTab) -> Unit,
     spacing: Dp,
+    onDragFrameChange: (Boolean) -> Unit,
     modifier: Modifier,
 ) {
     val tabs = remember { MainTab.entries.filter { it.inNav } }
-    if (!flow) {
-        Box(modifier) {
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing), verticalAlignment = Alignment.CenterVertically) {
-                tabs.forEach { tab ->
-                    FloatingNavItem(
-                        tab = tab,
-                        selected = tab == selected,
-                        highlighted = tab == selected,
-                        enabled = enabled,
-                        appearanceIndicator = true,
-                        onClick = { onSelect(tab) },
-                    )
-                }
-            }
-        }
-        return
-    }
+    var previousTab by remember { mutableStateOf(selected) }
+    val fromSettings = remember(selected) { previousTab == MainTab.Settings && selected.inNav }
+    SideEffect { previousTab = selected }
     val lastIndex = tabs.lastIndex
     val selectedIndex = tabs.indexOf(selected)
     val target = selectedIndex.coerceAtLeast(0).toFloat()
@@ -459,20 +449,15 @@ private fun ModernNavbarTabs(
         .coerceIn(0f, lastIndex.toFloat())
     val moving = dragFrame && selectedIndex >= 0 && (draggedTo != null || position != target)
 
+    val collapsed = moving || !selected.inNav
     val openness by animateFloatAsState(
-        targetValue = if (moving) 0f else 1f,
-        animationSpec = motionTween(if (moving) 100 else 190, easing = FastOutSlowInEasing),
+        targetValue = if (collapsed) 0f else 1f,
+        animationSpec = motionTween(if (collapsed) 100 else 190, easing = FastOutSlowInEasing),
         label = "modern-navbar-indicator-width",
     )
-    SideEffect {
-        if (!moving) {
-            expanded = selected
-            if (openness == 1f || selectedIndex < 0) releasedIndex = null
-        }
-    }
     val labelAlpha by animateFloatAsState(
-        targetValue = if (moving) 0f else 1f,
-        animationSpec = motionTween(if (moving) 75 else 150, delayMillis = if (moving) 0 else 65),
+        targetValue = if (collapsed) 0f else 1f,
+        animationSpec = motionTween(if (collapsed) 75 else 150, delayMillis = if (collapsed) 0 else 65),
         label = "modern-navbar-label",
     )
     val leftIndex = position.toInt()
@@ -485,15 +470,32 @@ private fun ModernNavbarTabs(
     val fullPill = itemBounds[labelTab]
     val distance = abs(position - tabs.indexOf(labelTab))
     val widthFraction = openness.coerceAtMost((1f - 2f * distance).coerceIn(0f, 1f))
-    val compactPill = center?.let {
-        val compact = Rect(it.x - radius, it.y - radius, it.x + radius, it.y + radius)
+    val compactCircle = center?.let {
+        Rect(it.x - radius, it.y - radius, it.x + radius, it.y + radius)
+    }
+    val fullCoversCompact = compactCircle?.let { compact ->
+        fullPill?.let { full ->
+            full.left <= compact.left + 0.5f && full.right >= compact.right - 0.5f
+        }
+    } == true
+    val compactPill = compactCircle?.let { compact ->
         fullPill?.let { full ->
             val expansion = full.copy(left = minOf(compact.left, full.left), right = maxOf(compact.right, full.right))
             lerp(compact, expansion, widthFraction)
         } ?: compact
     } ?: fullPill
+    SideEffect { onDragFrameChange(dragFrame) }
+    DisposableEffect(Unit) {
+        onDispose { onDragFrameChange(false) }
+    }
+    SideEffect {
+        if (!moving) {
+            expanded = selected
+            if (selectedIndex < 0 || (openness == 1f && fullCoversCompact)) releasedIndex = null
+        }
+    }
     var previousPill by remember { mutableStateOf<Rect?>(null) }
-    val tapStart = remember(selected) { previousPill.takeUnless { dragFrame } }
+    val tapStart = remember(selected) { previousPill.takeIf { flow && selected.inNav && !fromSettings && !dragFrame } }
     val tapProgress = remember(selected) { Animatable(if (tapStart == null) 1f else 0f) }
     LaunchedEffect(tapProgress) {
         if (tapStart != null) tapProgress.animateTo(1f, motionTween(310, easing = FastOutSlowInEasing, overshoot = true))
@@ -502,9 +504,10 @@ private fun ModernNavbarTabs(
     val widePill = if (tapStart != null && destinationPill != null) {
         lerp(tapStart, destinationPill, tapProgress.value)
     } else destinationPill ?: tapStart
-    val pill = if (dragFrame) compactPill else widePill
+    val restoring = fromSettings && !dragFrame && (openness < 1f || labelAlpha < 1f || !fullCoversCompact)
+    val pill = if (dragFrame || restoring) compactPill else widePill
     SideEffect { if (pill != null) previousPill = pill }
-    val gesture = if (enabled) Modifier.pointerInput(radius, spacing, tick) {
+    val gesture = if (flow && enabled) Modifier.pointerInput(radius, spacing, tick) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
             val start = currentTab
@@ -540,7 +543,7 @@ private fun ModernNavbarTabs(
         }
     }
     Box(modifier.onGloballyPositioned { owner = it }.then(gesture)) {
-        if (selectedIndex >= 0 && pill != null) {
+        if ((flow || restoring) && selectedIndex >= 0 && pill != null) {
             NavbarIndicator(MaterialTheme.colorScheme.primary, Modifier.matchParentSize()) { pill }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(spacing), verticalAlignment = Alignment.CenterVertically) {
@@ -552,10 +555,11 @@ private fun ModernNavbarTabs(
                     else tab == selected,
                     moving = moving,
                     enabled = enabled,
-                    appearanceIndicator = false,
+                    appearanceIndicator = !flow,
+                    restoring = restoring && tab == selected,
                     expanded = !moving && tab == selected,
                     labelAlpha = when {
-                        !dragFrame -> 1f
+                        !dragFrame && !restoring -> 1f
                         tab == labelTab -> labelAlpha.coerceAtMost(widthFraction)
                         else -> 0f
                     },
@@ -589,6 +593,7 @@ private fun FloatingNavItem(
     highlighted: Boolean,
     enabled: Boolean,
     appearanceIndicator: Boolean,
+    restoring: Boolean,
     moving: Boolean = false,
     expanded: Boolean = selected,
     labelAlpha: Float = 1f,
@@ -617,13 +622,12 @@ private fun FloatingNavItem(
             label = "nav-item-padding-${tab.name}",
         )
     val targetPillPadding = if (expanded) ActivePillPadding else 0.dp
-    val pillPadding = if (onIconLayout != null) {
-        animateDpAsState(
-            targetPillPadding,
-            spatialSpring(),
-            label = "modern-navbar-pill-padding",
-        ).value
-    } else targetPillPadding
+    val animatedPillPadding by animateDpAsState(
+        targetPillPadding,
+        spatialSpring(),
+        label = "modern-navbar-pill-padding",
+    )
+    val pillPadding = if (appearanceIndicator && !restoring) targetPillPadding else animatedPillPadding
     val label = stringResource(tab.labelRes)
     val interactionSource = remember { MutableInteractionSource() }
     PressHaptics(interactionSource)
@@ -656,7 +660,9 @@ private fun FloatingNavItem(
                     }
                     .clip(CircleShape)
                     .then(
-                        if (selected && appearanceIndicator) {
+                        if (restoring) {
+                            Modifier
+                        } else if (selected && appearanceIndicator) {
                             Modifier.themedBackground(container, GradientArea.Accents)
                         } else {
                             Modifier.background(container)
