@@ -1527,7 +1527,16 @@ internal fun PlayerMorphOverlay(
 
                     PlayerSubHeader(
                         title = if (previewMode) stringResource(R.string.preview_title) else playlistName,
-                        subtitle = trackPosition,
+                        subtitle =
+                            if (queueMode && trackPosition != null) {
+                                stringResource(
+                                    R.string.library_copy_detail,
+                                    trackPosition,
+                                    remember(queue) {
+                                        mxtune.app.search.formatDuration(queue.sumOf { it.durationMs.coerceAtLeast(0L) })
+                                    },
+                                )
+                            } else trackPosition,
                         closeLabel = closeLabel,
                         moreLabel = moreLabel,
                         onClose = onClose,

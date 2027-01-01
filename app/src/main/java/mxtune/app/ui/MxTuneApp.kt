@@ -340,6 +340,7 @@ internal fun MxTuneApp(
         it != FAVORITES_PLAYLIST_KEY && player.currentTrack?.streamUri == null
     }
     var playlistsTitle by remember { mutableStateOf<String?>(null) }
+    var playlistsDuration by remember { mutableStateOf<String?>(null) }
     var playlistsLeftAction by remember { mutableStateOf<MxTopBarAction?>(null) }
     var playlistsRightActions by remember { mutableStateOf<List<MxTopBarAction>?>(null) }
     var playlistsActionBounds by remember { mutableStateOf<Rect?>(null) }
@@ -785,6 +786,7 @@ internal fun MxTuneApp(
         if (selectedTab != MainTab.Playlists) {
             playlistShareTransition.snap(null)
             playlistsTitle = null
+            playlistsDuration = null
             selection = emptySet()
             playlistsSearching = false
             playlistsSearchQuery = ""
@@ -862,7 +864,11 @@ internal fun MxTuneApp(
                 else -> stringResource(selectedTab.labelRes)
             }
         }
-    val baseSubtitle = if (selectedTab == MainTab.Search) searchTopBar.subtitle else null
+    val baseSubtitle = when (selectedTab) {
+        MainTab.Search -> searchTopBar.subtitle
+        MainTab.Playlists -> playlistsDuration
+        else -> null
+    }
     val baseLeftAction =
         if (selectedTab == MainTab.Search) {
             searchTopBar.leftAction
@@ -1278,7 +1284,10 @@ internal fun MxTuneApp(
                                                         player = player,
                                                         favoriteIds = favoriteIds,
                                                         revision = playlistRevision,
-                                                        onTitleChange = { playlistsTitle = it },
+                                                        onTitleChange = { title, duration ->
+                                                            playlistsTitle = title
+                                                            playlistsDuration = duration
+                                                        },
                                                         activePlaylist = activePlaylist,
                                                         onPlaylistSelected = selectPlaylist,
                                                         selection = selection,

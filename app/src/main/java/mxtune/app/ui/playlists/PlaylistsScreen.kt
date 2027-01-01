@@ -255,7 +255,7 @@ internal fun PlaylistsScreen(
     player: PlayerController,
     favoriteIds: Set<Long>,
     revision: Int = 0,
-    onTitleChange: (String?) -> Unit,
+    onTitleChange: (String?, String?) -> Unit,
     activePlaylist: String?,
     onPlaylistSelected: (String?) -> Unit,
     selection: Set<Long>,
@@ -511,6 +511,17 @@ internal fun PlaylistsScreen(
             allTracksOpen -> allTracksTitle
             else -> openedPlaylist?.name
         }
+    val playlistDuration =
+        when {
+            !browsing || picking || trackSelectionMode -> null
+            openedReceived != null ->
+                if (openedReceived.status == ReceivedPlaylistStatus.Available) {
+                    remember(openedReceived.tracks) {
+                        mxtune.app.search.formatDuration(openedReceived.tracks.sumOf { it.durationMs.coerceAtLeast(0L) })
+                    }
+                } else null
+            else -> remember(queue) { mxtune.app.search.formatDuration(queue.sumOf { it.durationMs.coerceAtLeast(0L) }) }
+        }
     val moreTracksAction =
         MxTopBarAction(R.drawable.ic_more_vert, actionsLabel) {
             playlistMenu =
@@ -614,6 +625,7 @@ internal fun PlaylistsScreen(
         if (browsing) {
             TopBarContent(
                 title = playlistTitle ?: rootTitle,
+                subtitle = playlistDuration,
                 leftAction = playlistLeftAction ?: rootLeftAction,
                 rightActions = playlistRightActions,
             )
@@ -629,6 +641,7 @@ internal fun PlaylistsScreen(
         )
     }
     val currentTitle = shareSpec?.title ?: playlistTitle
+    val currentDuration = if (shareSpec == null) playlistDuration else null
     val currentLeftAction = shareSpec?.leftAction ?: playlistLeftAction
     val currentRightActions = shareSpec?.rightActions ?: playlistRightActions
 
@@ -665,11 +678,12 @@ internal fun PlaylistsScreen(
     }
     LaunchedEffect(
         currentTitle,
+        currentDuration,
         currentLeftAction?.iconRes,
         currentLeftAction?.label,
         currentRightActions.map { it.iconRes to it.label },
     ) {
-        onTitleChange(currentTitle)
+        onTitleChange(currentTitle, currentDuration)
         onTopBarActions(currentLeftAction, currentRightActions)
     }
     val canPopBrowsing =
@@ -685,7 +699,7 @@ internal fun PlaylistsScreen(
         }
         if (!shareTransition.isToken(token)) return@PredictiveBackHandler
         shareTransition.finishBack(token, committed, cardSpec) {
-            onTitleChange(playlistTitle)
+            onTitleChange(playlistTitle, playlistDuration)
             onTopBarActions(playlistLeftAction, playlistRightActions)
         }
     }
@@ -702,7 +716,7 @@ internal fun PlaylistsScreen(
         if (!browsingTransition.isToken(token)) return@PredictiveBackHandler
         browsingTransition.finishBack(token, committed, cardSpec) {
             clearBrowsingFlags()
-            onTitleChange(null)
+            onTitleChange(null, null)
             onTopBarActions(null, rootRightActions)
         }
     }
@@ -1073,8 +1087,9 @@ internal fun PlaylistsScreen(
                             receivedEntries = receivedEntries,
                             receivedTitles = receivedTitles,
                             onOpenReceived = ::openReceived,
-                            trackCount = tracks.size,
-                            favoriteCount = favoritesTracks.size,
+                            tracks = tracks,
+                            tracksById = tracksById,
+                            favorites = favoritesTracks,
                             playlistSelection = playlistSelection,
                             onAllTracks = {
                                 playlistSelection = emptySet()
@@ -1519,8 +1534,9 @@ private fun PlaylistsList(
     receivedEntries: List<ReceivedPlaylist>,
     receivedTitles: Map<String, String>,
     onOpenReceived: (ReceivedPlaylist) -> Unit,
-    trackCount: Int,
-    favoriteCount: Int,
+    tracks: List<Track>,
+    tracksById: Map<Long, Track>,
+    favorites: List<Track>,
     playlistSelection: Set<String>,
     onAllTracks: () -> Unit,
     onFavorites: () -> Unit,
@@ -1550,10 +1566,9 @@ private fun PlaylistsList(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = trackCount.toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                PlaylistStats(
+                    tracks.size,
+                    remember(tracks) { tracks.sumOf { it.durationMs.coerceAtLeast(0L) } },
                 )
             }
         }
@@ -1572,10 +1587,9 @@ private fun PlaylistsList(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = favoriteCount.toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                PlaylistStats(
+                    favorites.size,
+                    remember(favorites) { favorites.sumOf { it.durationMs.coerceAtLeast(0L) } },
                 )
             }
         }
@@ -1634,15 +1648,27 @@ private fun PlaylistsList(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = playlist.trackIds.size.toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                PlaylistStats(
+                    playlist.trackIds.size,
+                    remember(playlist.trackIds, tracksById) {
+                        playlist.trackIds.sumOf { id -> tracksById[id]?.durationMs?.coerceAtLeast(0L) ?: 0L }
+                    },
                 )
             }
         }
         receivedPlaylistItems(receivedEntries, receivedTitles, !selectionMode, onOpenReceived)
     }
+}
+
+@Composable
+private fun PlaylistStats(count: Int, durationMs: Long) {
+    Text(
+        text = stringResource(R.string.library_copy_detail, count.toString(), mxtune.app.search.formatDuration(durationMs)),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        modifier = Modifier.padding(start = 8.dp),
+    )
 }
 
 @Composable
