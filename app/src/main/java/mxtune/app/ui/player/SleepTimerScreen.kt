@@ -5,6 +5,7 @@
 
 package mxtune.app.ui.player
 
+import android.os.SystemClock
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,6 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,11 +39,13 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.time.ZonedDateTime
+import kotlinx.coroutines.flow.drop
 import mxtune.app.R
 import mxtune.app.player.SleepMode
 import mxtune.app.player.SleepSettings
@@ -52,6 +54,7 @@ import mxtune.app.theme.GradientArea
 import mxtune.app.theme.themedBackground
 import mxtune.app.ui.ClusterPosition
 import mxtune.app.ui.MxIconButton
+import mxtune.app.ui.rememberTickHaptics
 import mxtune.app.ui.settings.ConnectedToggleButton
 import mxtune.app.ui.settings.EffectGroup
 import mxtune.app.ui.settings.LibrarySwitch
@@ -69,6 +72,7 @@ internal fun SleepTimerScreen(initialMinutes: Int?, onBack: () -> Unit, onStarte
         )
     }
     val clock = rememberTimePickerState(options.hour, options.minute)
+    val tick = rememberSleepSettingTick()
     val selected = options.copy(hour = clock.hour, minute = clock.minute)
     val scheme = MaterialTheme.colorScheme
     Column(
@@ -93,6 +97,9 @@ internal fun SleepTimerScreen(initialMinutes: Int?, onBack: () -> Unit, onStarte
             Spacer(Modifier.height(12.dp))
             when (options.mode) {
                 SleepMode.Clock -> {
+                    LaunchedEffect(clock) {
+                        snapshotFlow { clock.hour to clock.minute }.drop(1).collect { tick() }
+                    }
                     TimePicker(state = clock, layoutType = TimePickerLayoutType.Vertical)
                     Spacer(Modifier.height(16.dp))
                 }
@@ -107,18 +114,16 @@ internal fun SleepTimerScreen(initialMinutes: Int?, onBack: () -> Unit, onStarte
             SleepControls(selected) { options = it }
         }
         val height = ButtonDefaults.MediumContainerHeight
-        Button(
+        val active = SleepTimer.active
+        SleepTimerAction(
+            active = active,
             onClick = {
-                SleepTimer.start(selected)
+                if (active) SleepTimer.cancel() else SleepTimer.start(selected)
                 onStarted()
             },
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
                 .heightIn(min = height),
-            shapes = ButtonDefaults.shapesFor(height),
-            contentPadding = ButtonDefaults.contentPaddingFor(height),
-        ) {
-            Text(stringResource(R.string.sleep_start), style = MaterialTheme.typography.titleMedium)
-        }
+        )
     }
 }
 
@@ -157,8 +162,10 @@ private fun SleepModeSelector(mode: SleepMode, select: (SleepMode) -> Unit) {
 private fun SleepDuration(total: Int, change: (Int) -> Unit) {
     val hours = total / 60
     val minutes = total % 60
+    val tick = rememberSleepSettingTick()
     SettingsCard(bottomPadding = 8.dp) {
         NavbarSlider(stringResource(R.string.sleep_duration_hours), hours.toString(), hours, 24) {
+            tick()
             change((it * 60 + minutes).coerceIn(1, 1440))
         }
         key(hours == 0) {
@@ -166,19 +173,26 @@ private fun SleepDuration(total: Int, change: (Int) -> Unit) {
                 stringResource(R.string.sleep_duration_minutes), minutes.toString(), minutes, 59,
                 minimum = if (hours == 0) 1 else 0,
                 enabled = hours < 24,
-            ) { change(hours * 60 + it) }
+            ) {
+                tick()
+                change(hours * 60 + it)
+            }
         }
     }
 }
 
 @Composable
 private fun SleepControls(options: SleepSettings, change: (SleepSettings) -> Unit) {
+    val tick = rememberSleepSettingTick()
     Column(
         Modifier.padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         SettingsCard(bottomPadding = 8.dp, shape = libraryShape(ClusterPosition.Top)) {
-            SleepFadeSlider(options) { change(options.copy(fadeSeconds = it)) }
+            SleepFadeSlider(options) {
+                tick()
+                change(options.copy(fadeSeconds = it))
+            }
         }
         if (options.timed) {
             LibrarySwitch(R.string.sleep_pause, options.pauseWithMusic, ClusterPosition.Middle) {
@@ -201,7 +215,10 @@ private fun SleepControls(options: SleepSettings, change: (SleepSettings) -> Uni
                     stringResource(R.string.sleep_extension),
                     stringResource(R.string.stats_minutes, options.shakeMinutes),
                     options.shakeMinutes, 60, minimum = 1,
-                ) { change(options.copy(shakeMinutes = it)) }
+                ) {
+                    tick()
+                    change(options.copy(shakeMinutes = it))
+                }
                 val sensitivity = when (options.sensitivity) {
                     1 -> R.string.sleep_low
                     3 -> R.string.sleep_high
@@ -210,10 +227,29 @@ private fun SleepControls(options: SleepSettings, change: (SleepSettings) -> Uni
                 NavbarSlider(
                     stringResource(R.string.sleep_sensitivity), stringResource(sensitivity),
                     options.sensitivity, 3, minimum = 1,
-                ) { change(options.copy(sensitivity = it)) }
+                ) {
+                    tick()
+                    change(options.copy(sensitivity = it))
+                }
             }
         }
         Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun rememberSleepSettingTick(): () -> Unit {
+    val tick = rememberTickHaptics()
+    return remember(tick) {
+        var last = 0L
+        val pulse: () -> Unit = {
+            val now = SystemClock.uptimeMillis()
+            if (now - last >= 40L) {
+                last = now
+                tick()
+            }
+        }
+        pulse
     }
 }
 

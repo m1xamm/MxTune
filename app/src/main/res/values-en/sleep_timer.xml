@@ -3,7 +3,7 @@
     <string name="sleep_track">End of track</string>
     <string name="sleep_playlist">End of playlist</string>
     <string name="sleep_start">Start</string>
-    <string name="sleep_cancel">Cancel timer</string>
+    <string name="sleep_cancel">Stop timer</string>
     <string name="sleep_advanced">Advanced settings</string>
     <string name="sleep_finishing">Finishing track</string>
     <string name="sleep_clock">Stop at</string>

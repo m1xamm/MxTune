@@ -182,7 +182,7 @@ internal fun PlayerContextMenu(
                 PlayerMenuPage.Main -> mainHeight
                 PlayerMenuPage.Playlists -> playlistsHeight
                 PlayerMenuPage.Details -> detailsHeight
-                PlayerMenuPage.Sleep -> sleepMenuHeight(SleepTimer.active)
+                PlayerMenuPage.Sleep -> sleepMenuHeight
             }
         val availableHeightPx =
             (constraints.maxHeight - anchorRect.top - with(density) { 12.dp.toPx() })
@@ -465,6 +465,7 @@ private fun PlayerMenuMain(
                 first = false,
                 last = false,
                 selected = SleepTimer.active,
+                morphOnPress = true,
                 onClick = onSleep,
             )
             GlassMenuRow(

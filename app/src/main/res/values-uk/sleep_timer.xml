@@ -3,7 +3,7 @@
     <string name="sleep_track">До кінця треку</string>
     <string name="sleep_playlist">До кінця плейліста</string>
     <string name="sleep_start">Запустити</string>
-    <string name="sleep_cancel">Скасувати таймер</string>
+    <string name="sleep_cancel">Зупинити таймер</string>
     <string name="sleep_advanced">Розширені налаштування</string>
     <string name="sleep_finishing">Дограємо трек</string>
     <string name="sleep_clock">До часу</string>

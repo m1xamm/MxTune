@@ -4,6 +4,7 @@ import mxtune.app.theme.pressTarget
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import mxtune.app.theme.motionSpring
 import mxtune.app.theme.motionTween
@@ -78,6 +79,7 @@ internal fun GlassMenuRow(
     tint: Color? = null,
     rowHeight: Dp = GlassMenuRowHeight,
     labelMaxLines: Int = 1,
+    morphOnPress: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -116,8 +118,16 @@ internal fun GlassMenuRow(
             animationSpec = motionTween(170),
             label = "glass-menu-row-content",
         )
-    val outer = GlassMenuOuterCorner.value
-    val inner = GlassMenuInnerCorner.value
+    val outerCorner by animateDpAsState(
+        if (morphOnPress && pressed && enabled) 12.dp else GlassMenuOuterCorner,
+        animationSpec = motionTween(160),
+    )
+    val innerCorner by animateDpAsState(
+        if (morphOnPress && pressed && enabled) 8.dp else GlassMenuInnerCorner,
+        animationSpec = motionTween(160),
+    )
+    val outer = outerCorner.value
+    val inner = innerCorner.value
     val pill = rowHeight.value / 2f
     val topStart = if (first) outer else inner
     val topEnd = if (first) outer else inner
