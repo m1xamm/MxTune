@@ -63,6 +63,9 @@ class PreviewPlayer(context: Context) : SpeedTarget {
     private val tasks = PreviewTasks(scope)
     private val exo = ExoPlayer.Builder(appContext).build()
     private var seekHoldUntil = 0L
+    var miniHidden by mutableStateOf(false)
+        private set
+    private var resumeOnUndo = false
 
     var key by mutableStateOf<String?>(null)
         private set
@@ -158,11 +161,24 @@ class PreviewPlayer(context: Context) : SpeedTarget {
             }
             exo.setMediaItem(mediaItem)
             exo.prepare()
-            exo.playWhenReady = true
+            exo.playWhenReady = !miniHidden
         }
     }
 
+    internal fun hideMini() {
+        resumeOnUndo = exo.playWhenReady || (isLoading && exo.playbackState == Player.STATE_IDLE)
+        miniHidden = true
+        exo.pause()
+    }
+
+    internal fun restoreMini() {
+        if (!miniHidden) return
+        miniHidden = false
+        if (resumeOnUndo) exo.play()
+    }
+
     fun toggle() {
+        miniHidden = false
         if (track == null) return
         when {
             exo.isPlaying -> exo.pause()
@@ -209,6 +225,7 @@ class PreviewPlayer(context: Context) : SpeedTarget {
     }
 
     private fun reset() {
+        miniHidden = false
         tasks.stop()
         seekHoldUntil = 0L
         key = null

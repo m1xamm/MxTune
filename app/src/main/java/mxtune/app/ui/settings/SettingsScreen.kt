@@ -45,6 +45,7 @@ import mxtune.app.ui.history.StatisticsScreen
 import mxtune.app.ui.nav.ActiveTrackSettings
 import mxtune.app.ui.nav.LocalMiniPlayerBottomSpace
 import mxtune.app.ui.nav.NavbarAppearance
+import mxtune.app.ui.nav.MiniGestures
 import mxtune.app.ui.nav.NavbarLayoutSettings
 
 private val SeamGap = 2.dp
@@ -80,6 +81,7 @@ enum class SettingsPage(
     Navbar(R.string.settings_navbar, Appearance, R.drawable.ic_drag_handle, R.string.settings_navbar_desc),
     NavbarLayout(R.string.settings_navbar_layout, Navbar, R.drawable.ic_nav_settings),
     NavbarActiveTrack(R.string.settings_navbar_active_track, Navbar, R.drawable.ic_music_note),
+    MiniGestures(R.string.mini_gestures, Navbar, R.drawable.ic_tune, R.string.mini_gestures_desc),
     NavbarGlass(R.string.settings_navbar_glass, Navbar, R.drawable.ic_palette, R.string.settings_navbar_glass_desc),
     Colors(R.string.settings_colors, Appearance, R.drawable.ic_colorize, R.string.settings_colors_desc),
     CustomTheme(R.string.settings_custom_theme, Colors, R.drawable.ic_palette),
@@ -106,6 +108,8 @@ internal fun SettingsScreen(
     onPlayerSettingsChange: (PlayerSettings) -> Unit,
     currentTrack: Track?,
     activeTrackSettings: ActiveTrackSettings,
+    miniGestures: MiniGestures,
+    onMiniGesturesChange: (MiniGestures) -> Unit,
     onActiveTrackSettingsChange: (ActiveTrackSettings) -> Unit,
     navbarAppearance: NavbarAppearance,
     onNavbarAppearanceChange: (NavbarAppearance) -> Unit,
@@ -186,6 +190,15 @@ internal fun SettingsScreen(
                                 onClick = { onNavigate(SettingsPage.NavbarActiveTrack) },
                             )
                             SettingsRow(
+                                label = stringResource(R.string.mini_gestures),
+                                description = stringResource(R.string.mini_gestures_desc),
+                                iconRes = SettingsPage.MiniGestures.iconRes,
+                                iconShape = CircleShape,
+                                position = ClusterPosition.Middle,
+                                showChevron = true,
+                                onClick = { onNavigate(SettingsPage.MiniGestures) },
+                            )
+                            SettingsRow(
                                 label = stringResource(SettingsPage.NavbarGlass.labelRes),
                                 description = stringResource(R.string.settings_navbar_glass_desc),
                                 iconRes = SettingsPage.NavbarGlass.iconRes,
@@ -215,6 +228,11 @@ internal fun SettingsScreen(
                             navbarAvailableWidth,
                             onActiveTrackSettingsChange,
                         )
+                    SettingsPage.MiniGestures -> MiniGestureSettings(
+                        miniGestures, currentTrack, navbarAppearance,
+                        navbarLayout.effectivePosition(activeTrackSettings.position, activeTrackSettings.style, navbarAvailableWidth),
+                        onMiniGesturesChange,
+                    )
                     SettingsPage.NavbarGlass ->
                         NavbarGlassSettings(
                             activeTrackSettings,

@@ -324,7 +324,7 @@ internal fun ActiveTrackPositionSettings(
 }
 
 @Composable
-private fun <T> NavbarChoices(
+internal fun <T> NavbarChoices(
     title: String,
     options: List<T>,
     selected: T,

@@ -6,7 +6,6 @@ import mxtune.app.theme.pressTarget
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import mxtune.app.theme.motionTween
@@ -16,10 +15,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -43,9 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -61,12 +54,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.positionChange
-import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -76,9 +65,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import mxtune.app.R
 import mxtune.app.ui.PressHaptics
 import mxtune.app.ui.rememberClickHaptics
@@ -99,10 +85,6 @@ private val MiniCoverSize = 40.dp
 private val MiniRingSize = 40.dp
 private val MiniPlayIconSize = 24.dp
 internal val MiniWidth = MiniPadding * 2 + MiniCoverSize + MiniGap + MiniRingSize
-private val MiniSwipeDistance = 32.dp
-private val MiniFlingDistance = 14.dp
-private val MiniFlingVelocity = 650.dp
-private val MiniSwipeShift = 14.dp
 private val MiniWaveAmplitude = 1.4.dp
 private const val MiniWaveCycles = 8
 private const val TWO_PI = (2.0 * PI).toFloat()
@@ -132,6 +114,11 @@ internal fun MxMiniPlayer(
     replacedByMorph: () -> Boolean = { false },
     onOpenDrag: ((Float) -> Unit)? = null,
     onOpenDragEnd: (Boolean) -> Unit = {},
+    gestures: MiniGestures = MiniGestures(),
+    feedback: MiniGestureFeedback = remember { MiniGestureFeedback() },
+    gestureTarget: Any? = null,
+    favorite: Boolean = false,
+    onFavorite: (() -> Unit)? = null,
 ) {
     val openLabel = stringResource(R.string.mini_open)
     val hideLabel = stringResource(R.string.mini_hide)
@@ -139,102 +126,31 @@ internal fun MxMiniPlayer(
     val nextLabel = stringResource(R.string.action_next)
     val vibrateClick = rememberClickHaptics()
     val vibrateTick = rememberTickHaptics()
-    val scope = rememberCoroutineScope()
-    val currentOnOpen by rememberUpdatedState(onOpen)
-    val currentOnOpenDrag by rememberUpdatedState(onOpenDrag)
-    val currentOnOpenDragEnd by rememberUpdatedState(onOpenDragEnd)
-    val currentOnClose by rememberUpdatedState(onClose)
-    val currentOnPrevious by rememberUpdatedState(onPrevious)
-    val currentOnNext by rememberUpdatedState(onNext)
-    val returnSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    val shiftLimitPx = with(LocalDensity.current) { MiniSwipeShift.toPx() }
-    val swipeDistancePx = with(LocalDensity.current) { MiniSwipeDistance.toPx() }
-    var swipeOffset by remember { mutableStateOf(Offset.Zero) }
-    val swipe = if (preview) Modifier else Modifier.pointerInput(swipeDistancePx, returnSpec) {
-        val flingDistance = MiniFlingDistance.toPx()
-        val flingVelocity = MiniFlingVelocity.toPx()
-        val tracker = VelocityTracker()
-        var settle: Job? = null
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false)
-            var horizontal = false
-            var distance = 0f
-            val slop = awaitTouchSlopOrCancellation(down.id) { change, over ->
-                horizontal = abs(over.x) > abs(over.y)
-                if (!horizontal || currentOnPrevious != null || currentOnNext != null) {
-                    distance = if (horizontal) over.x else over.y
-                    change.consume()
-                }
-            } ?: return@awaitEachGesture
-
-            settle?.cancel()
-            tracker.resetTracking()
-            val openingDrag = !horizontal && distance < 0f && currentOnOpenDrag != null
-            var armed = false
-            fun updateSwipe() {
-                swipeOffset = when {
-                    openingDrag -> Offset.Zero
-                    horizontal -> Offset(distance, 0f)
-                    else -> Offset(0f, distance)
-                }
-                if (openingDrag) currentOnOpenDrag?.invoke((-distance).coerceAtLeast(0f))
-                val available = !horizontal || if (distance < 0f) currentOnNext != null else currentOnPrevious != null
-                val reached = available && (!openingDrag || distance < 0f) && abs(distance) >= swipeDistancePx
-                if (reached && !armed) vibrateTick()
-                armed = reached
-            }
-            updateSwipe()
-            tracker.addPosition(slop.uptimeMillis, if (horizontal) Offset(distance, 0f) else Offset(0f, distance))
-            val released = try {
-                drag(slop.id) { change ->
-                    val delta = change.positionChange()
-                    distance += if (horizontal) delta.x else delta.y
-                    updateSwipe()
-                    tracker.addPosition(
-                        change.uptimeMillis,
-                        if (horizontal) Offset(distance, 0f) else Offset(0f, distance),
-                    )
-                    change.consume()
-                }
-            } catch (cancelled: CancellationException) {
-                if (openingDrag) currentOnOpenDragEnd(false)
-                throw cancelled
-            }
-            currentEvent.changes.firstOrNull { it.id == slop.id }?.let { up ->
-                tracker.addPosition(up.uptimeMillis, if (horizontal) Offset(distance, 0f) else Offset(0f, distance))
-            }
-            val velocity = tracker.calculateVelocity()
-            val speed = if (horizontal) velocity.x else velocity.y
-            val commit = released && (
-                armed || (abs(distance) >= flingDistance && abs(speed) >= flingVelocity && distance * speed > 0f)
-            )
-            if (openingDrag) {
-                val open = commit && distance < 0f
-                if (open) vibrateClick()
-                currentOnOpenDragEnd(open)
-                return@awaitEachGesture
-            }
-            val action = if (!commit) null else when {
-                horizontal && distance < 0f -> currentOnNext
-                horizontal -> currentOnPrevious
-                distance < 0f -> currentOnOpen
-                else -> currentOnClose
-            }
-            if (action != null) {
-                vibrateClick()
-                action()
-            }
-            val start = swipeOffset
-            val hidesPlayer = action != null && !horizontal && distance > 0f
-            if (!hidesPlayer) {
-                settle = scope.launch {
-                    animate(1f, 0f, animationSpec = returnSpec) { remaining, _ ->
-                        swipeOffset = start * remaining
-                    }
-                }
-            }
-        }
-    }
+    val currentOpenDrag by rememberUpdatedState(onOpenDrag)
+    val currentEndOpen by rememberUpdatedState(onOpenDragEnd)
+    val actions = mapOf(
+        MiniAction.Open to onOpen,
+        MiniAction.Hide to onClose,
+        MiniAction.Previous to onPrevious,
+        MiniAction.Next to onNext,
+        MiniAction.PlayPause to onPlayPause,
+        MiniAction.Favorite to onFavorite,
+    )
+    val currentActions by rememberUpdatedState(actions)
+    val swipe = if (preview) Modifier else Modifier.miniInput(
+        settings = gestures,
+        feedback = feedback,
+        returnSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        target = gestureTarget,
+        canOpenDrag = onOpenDrag != null,
+        available = { currentActions[it] != null },
+        perform = { currentActions[it]?.invoke() },
+        openDrag = { currentOpenDrag?.invoke(it) },
+        endOpen = { currentEndOpen(it) },
+        tick = vibrateTick,
+        click = vibrateClick,
+    )
+    val tapTarget = if (preview) Modifier else Modifier.miniTapTarget(feedback)
     Box(
         modifier =
             modifier
@@ -248,13 +164,13 @@ internal fun MxMiniPlayer(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer {
-                        translationX = (swipeOffset.x * 0.35f).coerceIn(-shiftLimitPx, shiftLimitPx)
-                        translationY = (swipeOffset.y * 0.4f).coerceIn(0f, shiftLimitPx)
-                        val dismissFraction = (swipeOffset.y / swipeDistancePx).coerceIn(0f, 1f)
-                        alpha = if (replacedByMorph()) {
-                            0f
-                        } else {
-                            1f - 0.25f * dismissFraction
+                        translationX = feedback.offset.x
+                        translationY = feedback.offset.y
+                        val hint = feedback.hint
+                        alpha = when {
+                            replacedByMorph() -> 0f
+                            hint?.action == MiniAction.Hide -> 1f - 0.25f * hint.fraction
+                            else -> 1f
                         }
                     }
                     .then(if (glassShape == null) Modifier else Modifier.navbarGlass(hazeState, appearance, glassShape))
@@ -283,7 +199,8 @@ internal fun MxMiniPlayer(
             contentAlignment = Alignment.Center,
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().height(MiniHeight).padding(horizontal = MiniPadding),
+                modifier = Modifier.fillMaxWidth().height(MiniHeight).padding(horizontal = MiniPadding)
+                    .graphicsLayer { alpha = if (gestures.inside && feedback.hint != null) 0f else 1f },
                 horizontalArrangement = Arrangement.spacedBy(MiniGap),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -291,6 +208,8 @@ internal fun MxMiniPlayer(
                     label = openLabel,
                     art = art,
                     onBounds = onCoverBounds,
+                    modifier = tapTarget,
+                    vibrate = gestures.vibrate,
                     onClick = onOpen,
                 )
                 AnimatedVisibility(
@@ -300,7 +219,8 @@ internal fun MxMiniPlayer(
                     exit = fadeOut(),
                 ) {
                     Column(
-                        Modifier.fillMaxWidth().heightIn(min = MiniTouchHeight).clickable(onClickLabel = openLabel, onClick = onOpen),
+                        Modifier.fillMaxWidth().heightIn(min = MiniTouchHeight).then(tapTarget)
+                            .clickable(onClickLabel = openLabel, onClick = onOpen),
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
@@ -320,16 +240,22 @@ internal fun MxMiniPlayer(
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    MiniSkipButton(expanded, R.drawable.ic_skip_previous, R.string.action_previous, onPrevious, preview)
+                    MiniSkipButton(expanded, R.drawable.ic_skip_previous, R.string.action_previous, onPrevious, preview, gestures.vibrate)
                     MiniPlayButton(
                         isPlaying = isPlaying,
                         loading = loading,
                         progress = progress,
                         expanded = expanded,
                         preview = preview,
+                        vibrate = gestures.vibrate,
                         onClick = onPlayPause,
                     )
-                    MiniSkipButton(expanded, R.drawable.ic_skip_next, R.string.action_next, onNext, preview)
+                    MiniSkipButton(expanded, R.drawable.ic_skip_next, R.string.action_next, onNext, preview, gestures.vibrate)
+                }
+            }
+            if (gestures.inside) {
+                feedback.hint?.takeUnless { it.opening }?.let { hint ->
+                    MiniGestureHint(hint, gestures, isPlaying, favorite, expanded && gestures.text)
                 }
             }
         }
@@ -337,7 +263,7 @@ internal fun MxMiniPlayer(
 }
 
 @Composable
-private fun MiniSkipButton(visible: Boolean, icon: Int, label: Int, action: (() -> Unit)?, preview: Boolean) {
+private fun MiniSkipButton(visible: Boolean, icon: Int, label: Int, action: (() -> Unit)?, preview: Boolean, vibrate: Boolean) {
     AnimatedVisibility(
         visible = visible,
         enter = (if (preview) expandHorizontally(motionTween(PreviewTrackMotionMillis, easing = FastOutSlowInEasing))
@@ -346,7 +272,7 @@ private fun MiniSkipButton(visible: Boolean, icon: Int, label: Int, action: (() 
             else shrinkHorizontally()) + fadeOut(),
     ) {
         val interaction = remember { MutableInteractionSource() }
-        PressHaptics(interaction)
+        if (vibrate) PressHaptics(interaction)
         IconButton(
             onClick = { action?.invoke() },
             enabled = action != null,
@@ -368,11 +294,13 @@ private fun MiniCover(
     label: String,
     art: @Composable () -> Unit,
     onBounds: (Rect) -> Unit,
+    modifier: Modifier,
+    vibrate: Boolean,
     onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    PressHaptics(interactionSource)
+    if (vibrate) PressHaptics(interactionSource)
     val scale by
         animateFloatAsState(
             targetValue = if (pressed) pressTarget(0.92f) else 1f,
@@ -381,7 +309,7 @@ private fun MiniCover(
         )
     Box(
         modifier =
-            Modifier
+            modifier
                 .width(MiniCoverSize)
                 .height(MiniTouchHeight)
                 .semantics { contentDescription = label }
@@ -416,6 +344,7 @@ private fun MiniPlayButton(
     progress: Float,
     expanded: Boolean,
     preview: Boolean,
+    vibrate: Boolean,
     onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -425,7 +354,7 @@ private fun MiniPlayButton(
             else MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "mini-play-width",
     )
-    PressHaptics(interactionSource)
+    if (vibrate) PressHaptics(interactionSource)
     val waveLevel by
         animateFloatAsState(
             targetValue = if (isPlaying) 1f else 0f,

@@ -300,7 +300,7 @@ private fun PlayerHueControls(hue: Float, onHue: (Float) -> Unit) {
 }
 
 @Composable
-private fun PlayerSettingsList(
+internal fun PlayerSettingsList(
     preview: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
